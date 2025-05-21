@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import Statistics from "./pages/Statistics";
 
 const queryClient = new QueryClient();
 
@@ -17,8 +18,8 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/stats/:category?" element={<Statistics />} />
           {/* These routes will be implemented later as needed */}
-          <Route path="/stats/:category?" element={<Index />} />
           <Route path="/about" element={<Index />} />
           <Route path="/methodology" element={<Index />} />
           <Route path="/sources" element={<Index />} />
