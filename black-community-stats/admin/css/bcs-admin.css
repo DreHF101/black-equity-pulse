@@ -1,0 +1,147 @@
+
+/* Admin Dashboard Styles */
+.bcs-dashboard {
+    max-width: 1200px;
+}
+
+.bcs-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.bcs-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-gap: 20px;
+    margin: 20px 0;
+}
+
+.bcs-update-info {
+    margin-bottom: 20px;
+}
+
+.bcs-spinner {
+    float: none;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.bcs-chart-container {
+    width: 100%;
+    height: 300px;
+    margin: 15px 0;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Statistics Page Styles */
+.bcs-statistics .bcs-subcategory-section {
+    margin-bottom: 30px;
+}
+
+.bcs-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+    grid-gap: 20px;
+    margin: 20px 0;
+}
+
+.bcs-stat-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.bcs-stat-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* Data Manager Styles */
+.bcs-data-manager .bcs-category-updates {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.bcs-data-manager .bcs-category-updates button {
+    margin: 5px;
+}
+
+/* Settings Page Styles */
+.bcs-settings .form-table th {
+    width: 200px;
+}
+
+/* Chart Styles */
+.bcs-d3-chart .axis path,
+.bcs-d3-chart .axis line {
+    stroke: #ccc;
+}
+
+.bcs-d3-chart .axis text {
+    font-size: 11px;
+}
+
+.bcs-d3-chart .bar {
+    fill: #3498db;
+}
+
+.bcs-d3-chart .bar:hover {
+    fill: #2980b9;
+}
+
+.bcs-d3-chart .line {
+    fill: none;
+    stroke: #3498db;
+    stroke-width: 2px;
+}
+
+.bcs-d3-chart .area {
+    fill: #3498db;
+    opacity: 0.1;
+}
+
+.bcs-d3-chart .dot {
+    fill: #3498db;
+    stroke: #fff;
+}
+
+/* Export Section */
+.bcs-export-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+/* No Data Message */
+.bcs-no-data {
+    text-align: center;
+    padding: 40px 0;
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 782px) {
+    .bcs-dashboard-grid,
+    .bcs-stats-grid {
+        display: block;
+    }
+    
+    .bcs-card,
+    .bcs-stat-card {
+        margin-bottom: 15px;
+    }
+}

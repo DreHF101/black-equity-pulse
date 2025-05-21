@@ -1,0 +1,224 @@
+
+/* Black Community Statistics - Public Styles */
+
+/* Container */
+.bcs-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+/* Category & Subcategory Titles */
+.bcs-category-title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #333;
+    color: #111;
+}
+
+.bcs-subcategory-title {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+/* Stats Container - Grid Layout */
+.bcs-layout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-gap: 20px;
+    margin: 20px 0;
+}
+
+/* Stats Container - List Layout */
+.bcs-layout-list .bcs-stat-item {
+    margin-bottom: 30px;
+}
+
+/* Stat Item */
+.bcs-stat-item {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.bcs-stat-title {
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    color: #333;
+}
+
+.bcs-stat-description {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.bcs-stat-meta {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 1rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #eee;
+}
+
+/* Chart Container */
+.bcs-chart-container {
+    width: 100%;
+    height: 300px;
+    margin: 15px 0;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Data Tables */
+.bcs-table-container {
+    margin: 15px 0;
+    overflow-x: auto;
+}
+
+.bcs-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+    font-size: 0.9rem;
+}
+
+.bcs-data-table th,
+.bcs-data-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.bcs-data-table th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
+
+.bcs-data-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.bcs-data-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Export Button */
+.bcs-export {
+    margin-top: 30px;
+    text-align: right;
+}
+
+.bcs-export-button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.bcs-export-button:hover {
+    background-color: #2980b9;
+}
+
+/* No Data Message */
+.bcs-no-data {
+    text-align: center;
+    padding: 40px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #666;
+}
+
+/* Themes */
+.bcs-theme-default {
+    /* Default theme is already defined above */
+}
+
+.bcs-theme-dark {
+    background-color: #333;
+    color: #f5f5f5;
+}
+
+.bcs-theme-dark .bcs-category-title {
+    color: #fff;
+    border-bottom-color: #555;
+}
+
+.bcs-theme-dark .bcs-subcategory-title,
+.bcs-theme-dark .bcs-stat-title {
+    color: #eee;
+}
+
+.bcs-theme-dark .bcs-stat-item {
+    background: #444;
+    border-color: #555;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.bcs-theme-dark .bcs-stat-description {
+    color: #ccc;
+}
+
+.bcs-theme-dark .bcs-stat-meta {
+    color: #aaa;
+    border-top-color: #555;
+}
+
+.bcs-theme-dark .bcs-chart-container {
+    border-color: #555;
+    background: #444;
+}
+
+.bcs-theme-dark .bcs-data-table {
+    border-color: #555;
+}
+
+.bcs-theme-dark .bcs-data-table th {
+    background-color: #555;
+    color: #eee;
+}
+
+.bcs-theme-dark .bcs-data-table td {
+    border-bottom-color: #555;
+}
+
+.bcs-theme-dark .bcs-data-table tr:nth-child(even) {
+    background-color: #3a3a3a;
+}
+
+.bcs-theme-dark .bcs-data-table tr:hover {
+    background-color: #4a4a4a;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 768px) {
+    .bcs-layout-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .bcs-category-title {
+        font-size: 1.5rem;
+    }
+    
+    .bcs-subcategory-title {
+        font-size: 1.25rem;
+    }
+    
+    .bcs-chart-container {
+        height: 250px;
+    }
+}
