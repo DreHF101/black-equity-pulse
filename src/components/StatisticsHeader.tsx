@@ -27,14 +27,13 @@ const StatisticsHeader = ({ activeCategory, onCategoryChange }: StatisticsHeader
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4">Black Community Statistics</h1>
-        <p className="text-lg text-gray-600 max-w-3xl">
-          Comprehensive data analysis exploring key metrics and trends affecting the Black community
-          across various sectors of society.
+        <h1 className="text-3xl md:text-4xl font-bold mb-2">Black Community Statistics</h1>
+        <p className="text-gray-600">
+          Comprehensive data analysis exploring key metrics and trends affecting the Black community.
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2 mt-6">
+      <div className="flex flex-wrap gap-2 mt-4">
         {categories.map((category) => {
           const Icon = category.icon;
           const isActive = category.id === activeCategory;
@@ -44,12 +43,10 @@ const StatisticsHeader = ({ activeCategory, onCategoryChange }: StatisticsHeader
               key={category.id}
               onClick={() => onCategoryChange(category.id)}
               variant={isActive ? "default" : "outline"}
-              className={`flex items-center gap-2 ${
-                isActive ? "bg-green-700 hover:bg-green-800" : ""
-              }`}
+              className={isActive ? "bg-green-700 hover:bg-green-800" : ""}
             >
-              <Icon size={16} />
-              <span>{category.name}</span>
+              <Icon size={16} className="mr-2" />
+              {category.name}
             </Button>
           );
         })}
