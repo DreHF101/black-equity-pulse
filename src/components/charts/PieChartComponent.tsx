@@ -21,6 +21,9 @@ const PieChartComponent = ({ data, colors }: PieChartComponentProps) => {
     setActiveIndex(index);
   };
 
+  // Add debug logging to check data being received
+  console.log("PieChart receiving data:", data);
+
   return (
     <ResponsiveContainer width="100%" height="100%">
       <RechartsPieChart>

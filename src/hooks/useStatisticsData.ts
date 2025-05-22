@@ -15,17 +15,17 @@ export const useStatisticsData = (activeCategory: string) => {
       setError(null);
       
       try {
-        // In a real implementation, this would fetch from an API
-        // For now, we'll use mock data
+        // Get mock data for the selected category
         const mockData = getMockDataForCategory(activeCategory);
         
-        // Debug: Log the fetched data to see if it's properly structured
+        // Debug: Log the fetched data to verify structure
         console.log(`Fetched data for category: ${activeCategory}`, mockData);
         
+        // Add a small delay to simulate API fetch
         setTimeout(() => {
           setStats(mockData);
           setIsLoading(false);
-        }, 700); // Simulate API call
+        }, 700);
       } catch (error) {
         console.error("Error fetching statistics:", error);
         setError("Failed to load statistics data");

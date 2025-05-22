@@ -1,5 +1,4 @@
 
-import { useState } from "react";
 import { ChartData } from "@/types/charts";
 import ChartWrapper from "./ChartWrapper";
 import ChartIcon from "./ChartIcon";
@@ -13,7 +12,12 @@ interface StatisticChartProps {
 }
 
 const StatisticChart = ({ chartData }: StatisticChartProps) => {
+  // Debug logging
+  console.log("StatisticChart - Rendering chart with data:", chartData);
+  
+  // Format data for the specific chart type
   const data = formatDataForRecharts(chartData);
+  console.log("StatisticChart - Formatted data:", data);
 
   const renderChart = () => {
     switch (chartData.type) {
@@ -24,6 +28,7 @@ const StatisticChart = ({ chartData }: StatisticChartProps) => {
       case "pie":
         return <PieChartComponent data={data} colors={CHART_COLORS} />;
       default:
+        console.warn(`Unknown chart type: ${chartData.type}, defaulting to bar`);
         return <BarChartComponent data={data} colors={CHART_COLORS} chartData={chartData} />;
     }
   };
