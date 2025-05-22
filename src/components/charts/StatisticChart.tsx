@@ -35,12 +35,12 @@ const StatisticChart = ({ chartData }: StatisticChartProps) => {
         const datasetName: string = dataset.name ?? 'Unnamed Series';
         
         // Explicitly check if datasetName is an object and has the _type property
-        const name = typeof datasetName === 'object' && 
+        const isMaxDepthReached = typeof datasetName === 'object' && 
                     datasetName !== null &&
                     '_type' in datasetName && 
-                    (datasetName as any)._type === 'MaxDepthReached'
-          ? 'Data Series'
-          : datasetName;
+                    (datasetName as any)._type === 'MaxDepthReached';
+                    
+        const name = isMaxDepthReached ? 'Data Series' : datasetName;
           
         // Handle data being a MaxDepthReached object with proper type checking
         let data: number[] = [];
