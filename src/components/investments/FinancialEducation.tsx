@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Book, Video, Users, Calculator } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Link } from "react-router-dom";
 
 const FinancialEducation = () => {
   const courses = [
@@ -97,8 +98,10 @@ const FinancialEducation = () => {
               </div>
             </CardContent>
             <CardFooter>
-              <Button variant="outline" className="w-full">
-                Enroll Now
+              <Button variant="outline" className="w-full" asChild>
+                <Link to={`/investments/enroll/${course.id}`}>
+                  Enroll Now
+                </Link>
               </Button>
             </CardFooter>
           </Card>
