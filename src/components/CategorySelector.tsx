@@ -9,13 +9,13 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Link } from "react-router-dom";
 
 interface CategorySelectorProps {
   activeCategory?: string;
+  onCategoryChange: (category: string) => void;
 }
 
-const CategorySelector = ({ activeCategory }: CategorySelectorProps) => {
+const CategorySelector = ({ activeCategory, onCategoryChange }: CategorySelectorProps) => {
   const categories = [
     { id: "education", name: "Education", icon: GraduationCap },
     { id: "employment", name: "Employment", icon: BriefcaseBusiness },
@@ -36,16 +36,14 @@ const CategorySelector = ({ activeCategory }: CategorySelectorProps) => {
           return (
             <Button
               key={category.id}
-              asChild
               variant={isActive ? "default" : "ghost"}
               className={`w-full justify-start ${
                 isActive ? "bg-green-700 hover:bg-green-800" : ""
               }`}
+              onClick={() => onCategoryChange(category.id)}
             >
-              <Link to={`/statistics`}>
-                <Icon className="mr-2 h-4 w-4" />
-                {category.name}
-              </Link>
+              <Icon className="mr-2 h-4 w-4" />
+              {category.name}
             </Button>
           );
         })}

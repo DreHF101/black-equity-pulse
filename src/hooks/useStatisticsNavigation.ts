@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getSubcategoriesForCategory } from "@/constants/statistics";
 
@@ -33,8 +33,20 @@ export const useStatisticsNavigation = () => {
     }
   }, [activeCategory, activeSubcategory]);
 
+  // Set the initial category (useful for query parameters)
+  const setInitialCategory = useCallback((newCategory: string) => {
+    console.log(`Setting initial category to ${newCategory}`);
+    setActiveCategory(newCategory);
+    
+    // Reset subcategory when category changes
+    const availableSubcategories = getSubcategoriesForCategory(newCategory);
+    const firstSubcategory = Object.keys(availableSubcategories)[0] || "overview";
+    setActiveSubcategory(firstSubcategory);
+  }, []);
+
   const handleCategoryChange = (newCategory: string) => {
-    navigate(`/stats/${newCategory}`);
+    navigate(`/statistics`);
+    setActiveCategory(newCategory);
   };
 
   const handleSubcategoryChange = (subcategory: string) => {
@@ -46,6 +58,7 @@ export const useStatisticsNavigation = () => {
     activeCategory,
     activeSubcategory,
     handleCategoryChange,
-    handleSubcategoryChange
+    handleSubcategoryChange,
+    setInitialCategory
   };
 };

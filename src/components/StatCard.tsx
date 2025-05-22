@@ -28,7 +28,7 @@ const StatCard = ({ title, description, category, icon = <BarChart3 /> }: StatCa
         </CardDescription>
       </CardContent>
       <CardFooter className="border-t bg-gray-50 flex justify-between">
-        <Link to={`/statistics`}>
+        <Link to={`/statistics?category=${category}`}>
           <Button variant="ghost" className="text-sm flex items-center gap-1 text-black hover:text-black/70">
             View statistics <ArrowRight size={16} />
           </Button>

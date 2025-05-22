@@ -1,17 +1,29 @@
 
 import { useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import StatisticsLayout from "@/components/statistics/StatisticsLayout";
 import StatisticsContainer from "@/components/statistics/StatisticsContainer";
 import { useStatisticsNavigation } from "@/hooks/useStatisticsNavigation";
 import StatisticsTabs from "@/components/statistics/StatisticsTabs";
 
 const Statistics = () => {
+  const [searchParams] = useSearchParams();
+  const categoryParam = searchParams.get("category");
+  
   const {
     activeCategory,
     activeSubcategory,
     handleCategoryChange,
-    handleSubcategoryChange
+    handleSubcategoryChange,
+    setInitialCategory
   } = useStatisticsNavigation();
+
+  // Set initial category from URL parameters if present
+  useEffect(() => {
+    if (categoryParam) {
+      setInitialCategory(categoryParam);
+    }
+  }, [categoryParam, setInitialCategory]);
 
   // Debug logging
   useEffect(() => {
