@@ -2,6 +2,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import StatisticChart from "@/components/charts/StatisticChart";
 import { getMockCrimeData } from "@/utils/statistics";
+import { ChartData } from "@/types/charts";
 
 const ForumCommunityStats = () => {
   // Get mock data for crime statistics with flattened charts structure
@@ -10,11 +11,11 @@ const ForumCommunityStats = () => {
   // Find relevant charts for police statistics using the flattened charts array
   const policeStopsChart = crimeData.charts?.find(chart => 
     chart.title?.includes("Police Stops")
-  );
+  ) as ChartData | undefined;
   
   const arrestRatesChart = crimeData.charts?.find(chart => 
     chart.title?.includes("Arrest Rates")
-  );
+  ) as ChartData | undefined;
   
   return (
     <div className="space-y-8">

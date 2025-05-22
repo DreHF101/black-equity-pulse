@@ -1,182 +1,281 @@
+// Import type definitions
+import { ChartData } from "@/types/charts";
 
-import { generateStatId } from './utils';
-
+// Mock data for crime statistics
 export const getMockCrimeData = () => {
   return {
     'policing-disparities': {
       title: 'Policing Disparities',
-      description: 'Analysis of racial disparities in police interactions',
+      description: 'Statistical analysis of racial disparities in policing practices',
       charts: [
         {
-          id: generateStatId('crime'),
-          title: 'Traffic Stop Rates by Race (2023)',
-          description: 'Likelihood of being stopped by police while driving',
-          type: 'bar',
+          id: 'police-stops',
+          title: 'Police Stops by Race',
+          description: 'Percentage of traffic stops by race compared to population',
+          type: "bar" as const, // Type assertion to literal type
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian', 'Other'],
             datasets: [
               {
-                name: 'Stops per 1,000 drivers',
-                data: [86, 192, 115, 63]
+                name: 'Population %',
+                data: [13.4, 60.1, 18.5, 5.9, 2.1]
+              },
+              {
+                name: 'Traffic Stops %',
+                data: [28.3, 42.7, 22.3, 4.6, 2.1]
               }
             ]
           }
         },
         {
-          id: generateStatId('crime'),
-          title: 'Search Rates During Traffic Stops (2023)',
-          description: 'Percentage of traffic stops resulting in vehicle or personal search',
-          type: 'bar',
+          id: 'search-rates',
+          title: 'Search Rates by Race',
+          description: 'Percentage of searches conducted during traffic stops by race',
+          type: "bar" as const,
           data: {
-            labels: ['White drivers', 'Black drivers', 'Hispanic drivers', 'Asian drivers'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian', 'Other'],
             datasets: [
               {
-                name: 'Search Rate (%)',
-                data: [3.7, 9.8, 7.6, 2.1]
-              },
+                name: 'Search Rate %',
+                data: [8.2, 3.7, 5.9, 2.1, 1.5]
+              }
+            ]
+          }
+        },
+        {
+          id: 'vehicle-stops',
+          title: 'Vehicle Stops by Race',
+          description: 'Number of vehicle stops per 1,000 residents by race',
+          type: "line" as const,
+          data: {
+            labels: ['Black', 'White', 'Hispanic', 'Asian', 'Other'],
+            datasets: [
               {
-                name: 'Contraband Found (%)',
-                data: [32.5, 27.3, 28.1, 24.6]
+                name: 'Stops per 1,000',
+                data: [120, 85, 95, 60, 70]
               }
             ]
           }
         }
       ],
       sources: [
-        'Stanford Open Policing Project (2023)',
-        'Bureau of Justice Statistics, Contacts Between Police and Public (2023)',
-        'Center for Policing Equity, Justice Database (2023)'
+        'Bureau of Justice Statistics, 2022',
+        'Stanford Open Policing Project'
       ]
     },
     'use-of-force': {
-      title: 'Use of Force Incidents',
-      description: 'Analysis of police use of force across different demographics',
+      title: 'Use of Force',
+      description: 'Analysis of racial disparities in police use of force incidents',
       charts: [
         {
-          id: generateStatId('crime'),
-          title: 'Fatal Police Shootings by Race (2023)',
-          description: 'Rate of fatal police shootings per million population',
-          type: 'bar',
+          id: 'use-of-force-race',
+          title: 'Use of Force Incidents by Race',
+          description: 'Rate of police use of force incidents per 10,000 population',
+          type: "bar" as const, // Type assertion to literal type
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian', 'Other'],
             datasets: [
               {
-                name: 'Rate per million',
-                data: [13, 34, 26, 5, 30]
+                name: 'Rate per 10,000',
+                data: [46.3, 20.6, 31.2, 13.4, 22.5]
               }
             ]
           }
         },
         {
-          id: generateStatId('crime'),
-          title: 'Use of Force by Race (2023)',
-          description: 'Non-fatal use of force incidents per 10,000 police encounters',
-          type: 'bar',
+          id: 'use-of-force-type',
+          title: 'Types of Force Used by Race',
+          description: 'Percentage breakdown of different types of force used by race',
+          type: "pie" as const,
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Other'],
+            labels: ['Physical', 'Taser', 'Chemical', 'Firearm'],
             datasets: [
               {
-                name: 'Incidents per 10,000 encounters',
-                data: [46, 112, 83, 37]
+                name: 'Black %',
+                data: [42, 28, 15, 15]
+              },
+              {
+                name: 'White %',
+                data: [35, 30, 20, 15]
+              },
+              {
+                name: 'Hispanic %',
+                data: [38, 29, 18, 15]
+              }
+            ]
+          }
+        },
+        {
+          id: 'use-of-force-outcome',
+          title: 'Outcomes of Use of Force Incidents by Race',
+          description: 'Percentage of incidents resulting in injury, hospitalization, etc.',
+          type: "line" as const,
+          data: {
+            labels: ['Injury', 'Hospitalization', 'Fatality', 'No Injury'],
+            datasets: [
+              {
+                name: 'Black %',
+                data: [30, 12, 3, 55]
+              },
+              {
+                name: 'White %',
+                data: [25, 10, 2, 63]
+              },
+              {
+                name: 'Hispanic %',
+                data: [28, 11, 2.5, 58.5]
               }
             ]
           }
         }
       ],
       sources: [
-        'Washington Post, Fatal Force Database (2023)',
-        'Police Violence Tracking Database (2023)',
-        'National Institute of Justice, Use of Force Studies (2023)'
+        'FBI National Use-of-Force Data Collection, 2023',
+        'Department of Justice Civil Rights Division'
       ]
     },
-    'incarceration': {
-      title: 'Incarceration Rates',
-      description: 'Analysis of prison and jail populations across different demographics',
+    incarceration: {
+      title: 'Incarceration',
+      description: 'Statistics on racial disparities in incarceration rates and sentencing',
       charts: [
         {
-          id: generateStatId('crime'),
-          title: 'Incarceration Rates by Race (2023)',
-          description: 'Imprisonment rate per 100,000 population',
-          type: 'bar',
+          id: 'incarceration-rates',
+          title: 'Incarceration Rates by Race',
+          description: 'Number of incarcerated individuals per 100,000 population by race',
+          type: "bar" as const, // Type assertion to literal type
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian', 'Native American'],
             datasets: [
               {
                 name: 'Rate per 100,000',
-                data: [263, 1352, 614, 169, 895]
+                data: [1501, 268, 797, 96, 895]
               }
             ]
           }
         },
         {
-          id: generateStatId('crime'),
-          title: 'Incarceration Trends (2015-2023)',
-          description: 'Incarceration rates over time by race',
-          type: 'line',
+          id: 'incarceration-offense-type',
+          title: 'Imprisonment by Offense Type',
+          description: 'Percentage of incarcerated individuals by offense and race',
+          type: "line" as const, // Type assertion to literal type
           data: {
-            labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'],
+            labels: ['Violent', 'Property', 'Drug', 'Public Order', 'Other'],
             datasets: [
               {
-                name: 'White',
-                data: [275, 272, 270, 268, 266, 264, 264, 263, 263]
+                name: 'Black %',
+                data: [38.2, 30.5, 25.7, 38.9, 29.6]
               },
               {
-                name: 'Black',
-                data: [1478, 1455, 1432, 1401, 1380, 1365, 1360, 1355, 1352]
+                name: 'White %',
+                data: [31.3, 41.2, 45.6, 38.2, 42.1]
+              },
+              {
+                name: 'Hispanic %',
+                data: [24.5, 21.3, 24.8, 18.9, 21.4]
+              }
+            ]
+          }
+        },
+        {
+          id: 'recidivism-rates',
+          title: 'Recidivism Rates by Race',
+          description: 'Percentage of released prisoners rearrested within 3 years',
+          type: "bar" as const,
+          data: {
+            labels: ['Black', 'White', 'Hispanic', 'Asian', 'Native American'],
+            datasets: [
+              {
+                name: 'Recidivism Rate %',
+                data: [68, 59, 64, 42, 72]
               }
             ]
           }
         }
       ],
       sources: [
-        'Bureau of Justice Statistics, Prisoners in America (2023)',
-        'The Sentencing Project, Trends in U.S. Corrections (2023)',
-        'Prison Policy Initiative, Mass Incarceration Report (2023)'
+        'Bureau of Justice Statistics, 2023',
+        'The Sentencing Project',
+        'Prison Policy Initiative'
       ]
     },
-    'sentencing': {
+    sentencing: {
       title: 'Sentencing Disparities',
-      description: 'Analysis of criminal sentencing outcomes across different demographics',
+      description: 'Analysis of racial disparities in criminal sentencing',
       charts: [
         {
-          id: generateStatId('crime'),
-          title: 'Average Sentences for Similar Crimes (2023)',
-          description: 'Average prison sentence length in months by race for similar offenses',
-          type: 'bar',
+          id: 'sentence-length',
+          title: 'Average Sentence Length by Race',
+          description: 'Average sentence length in months for similar crimes by race',
+          type: "bar" as const, // Type assertion to literal type
           data: {
-            labels: ['Drug Possession', 'Drug Distribution', 'Burglary', 'Robbery', 'Assault'],
+            labels: ['Drug Offenses', 'Property Crimes', 'Violent Crimes', 'Weapons Charges'],
             datasets: [
               {
-                name: 'White Defendants',
-                data: [14, 48, 22, 65, 37]
+                name: 'Black',
+                data: [105, 83, 178, 98]
               },
               {
-                name: 'Black Defendants',
-                data: [19, 76, 30, 83, 48]
+                name: 'White',
+                data: [78, 62, 153, 75]
+              },
+              {
+                name: 'Hispanic',
+                data: [92, 76, 165, 85]
               }
             ]
           }
         },
         {
-          id: generateStatId('crime'),
-          title: 'Federal Sentencing Disparities (2023)',
-          description: 'Average federal sentence length by race',
-          type: 'pie',
+          id: 'arrest-rates',
+          title: 'Arrest Rates by Race',
+          description: 'Arrests per 1,000 population by race for similar offenses',
+          type: "bar" as const, // Type assertion to literal type
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Other'],
+            labels: ['Drug Possession', 'Disorderly Conduct', 'Marijuana Possession', 'Loitering'],
             datasets: [
               {
-                name: 'Average Months',
-                data: [65, 97, 82, 68]
+                name: 'Black',
+                data: [18.5, 9.8, 12.5, 7.2]
+              },
+              {
+                name: 'White',
+                data: [5.2, 3.7, 4.1, 2.3]
+              },
+              {
+                name: 'Hispanic',
+                data: [8.1, 5.4, 6.9, 3.8]
+              }
+            ]
+          }
+        },
+        {
+          id: 'conviction-rates',
+          title: 'Conviction Rates by Race',
+          description: 'Conviction rates for different types of crimes by race',
+          type: "line" as const,
+          data: {
+            labels: ['Drug Offenses', 'Property Crimes', 'Violent Crimes', 'Weapons Charges'],
+            datasets: [
+              {
+                name: 'Black %',
+                data: [75, 68, 82, 79]
+              },
+              {
+                name: 'White %',
+                data: [62, 55, 70, 65]
+              },
+              {
+                name: 'Hispanic %',
+                data: [68, 61, 75, 72]
               }
             ]
           }
         }
       ],
       sources: [
-        'U.S. Sentencing Commission, Demographic Differences in Sentencing (2023)',
-        'Vera Institute of Justice, Incarceration Trends (2023)',
-        'Bureau of Justice Statistics, Federal Justice Statistics (2023)'
+        'U.S. Sentencing Commission, 2023',
+        'Bureau of Justice Statistics',
+        'Vera Institute of Justice'
       ]
     }
   };
