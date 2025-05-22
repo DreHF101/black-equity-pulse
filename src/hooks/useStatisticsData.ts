@@ -1,12 +1,14 @@
-
 import { useState, useEffect } from "react";
 import { getMockDataForCategory } from "@/utils/statistics";
 import { getSubcategoriesForCategory } from "@/constants/statistics";
 
 // Map subcategory keys to actual data keys
 const getDataKeyForSubcategory = (category: string, subcategory: string): string => {
+  // Handle legacy "justice" category references
+  const normalizedCategory = category === "justice" ? "crime" : category;
+  
   // Mapping for education category
-  if (category === 'education') {
+  if (normalizedCategory === 'education') {
     switch (subcategory) {
       case 'overview': return 'graduation-rates'; // Default to graduation rates for overview
       case 'graduation': return 'graduation-rates';
@@ -19,7 +21,7 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
   }
   
   // Mapping for employment category
-  if (category === 'employment') {
+  if (normalizedCategory === 'employment') {
     switch (subcategory) {
       case 'overview': return 'unemployment-rates'; // Default to unemployment rates for overview
       case 'unemployment': return 'unemployment-rates';
@@ -30,7 +32,7 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
   }
   
   // Mapping for housing category
-  if (category === 'housing') {
+  if (normalizedCategory === 'housing') {
     switch (subcategory) {
       case 'overview': return 'homeownership'; // Default to homeownership for overview
       case 'ownership': return 'homeownership';
@@ -43,7 +45,7 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
   }
   
   // Mapping for crime category
-  if (category === 'crime') {
+  if (normalizedCategory === 'crime') {
     switch (subcategory) {
       case 'overview': return 'policing-disparities'; // Default to policing disparities for overview
       case 'arrests': return 'policing-disparities'; // Match to closest data we have
@@ -56,7 +58,7 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
   }
   
   // Mapping for income category
-  if (category === 'income') {
+  if (normalizedCategory === 'income') {
     switch (subcategory) {
       case 'overview': return 'income-inequality'; // Default to income inequality for overview
       case 'household': return 'income-distribution'; // Map household to income-distribution
@@ -68,7 +70,7 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
   }
   
   // Mapping for demographics category
-  if (category === 'demographics') {
+  if (normalizedCategory === 'demographics') {
     switch (subcategory) {
       case 'overview': return 'population'; // Default to population for overview
       case 'population': return 'population';
@@ -80,7 +82,7 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
   }
 
   // Mapping for wealth category
-  if (category === 'wealth') {
+  if (normalizedCategory === 'wealth') {
     switch (subcategory) {
       case 'overview': return 'net-worth'; // Default to net-worth for overview
       case 'net_worth': return 'net-worth';
@@ -93,7 +95,7 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
   }
   
   // Mapping for health category
-  if (category === 'health') {
+  if (normalizedCategory === 'health') {
     switch (subcategory) {
       case 'overview': return 'overview'; // Default to overview for health
       case 'health-insurance': return 'health-insurance';
@@ -121,14 +123,17 @@ export const useStatisticsData = (activeCategory: string) => {
       setError(null);
       
       try {
+        // Normalize category (convert "justice" to "crime" for backwards compatibility)
+        const normalizedCategory = activeCategory === "justice" ? "crime" : activeCategory;
+        
         // Get mock data for the selected category
-        const mockData = getMockDataForCategory(activeCategory);
+        const mockData = getMockDataForCategory(normalizedCategory);
         
         // Debug: Log the fetched data to verify structure
-        console.log(`Fetched data for category: ${activeCategory}`, mockData);
+        console.log(`Fetched data for category: ${normalizedCategory}`, mockData);
         
         if (Object.keys(mockData).length === 0) {
-          setError(`No data available for category: ${activeCategory}`);
+          setError(`No data available for category: ${normalizedCategory}`);
         }
         
         // Add a small delay to simulate API fetch
@@ -147,7 +152,9 @@ export const useStatisticsData = (activeCategory: string) => {
   }, [activeCategory]);
 
   // Get available subcategories for current category
-  const subcategories = getSubcategoriesForCategory(activeCategory);
+  // Normalize category (convert "justice" to "crime") for subcategories
+  const normalizedCategory = activeCategory === "justice" ? "crime" : activeCategory;
+  const subcategories = getSubcategoriesForCategory(normalizedCategory);
 
   return {
     stats,

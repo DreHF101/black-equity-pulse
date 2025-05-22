@@ -21,7 +21,9 @@ const Statistics = () => {
   // Set initial category from URL parameters if present
   useEffect(() => {
     if (categoryParam) {
-      setInitialCategory(categoryParam);
+      // Convert potential "justice" param to "crime" for backwards compatibility
+      const normalizedCategory = categoryParam === "justice" ? "crime" : categoryParam;
+      setInitialCategory(normalizedCategory);
     }
   }, [categoryParam, setInitialCategory]);
 
