@@ -42,7 +42,7 @@ const CategorySelector = ({ activeCategory }: CategorySelectorProps) => {
                 isActive ? "bg-green-700 hover:bg-green-800" : ""
               }`}
             >
-              <Link to={`/stats/${category.id}`}>
+              <Link to={`/statistics`}>
                 <Icon className="mr-2 h-4 w-4" />
                 {category.name}
               </Link>
