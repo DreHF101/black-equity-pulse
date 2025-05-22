@@ -11,11 +11,11 @@ import {
   getPostsByTopicId, 
   getRecentTopics 
 } from "@/data/forumData";
-import { ForumPost, ForumTopic } from "@/types/forum";
+import type { ForumPost, ForumTopic as ForumTopicType } from "@/types/forum";
 
 const ForumTopic = () => {
   const { topicId } = useParams<{ topicId: string }>();
-  const [topic, setTopic] = useState<ForumTopic | null>(null);
+  const [topic, setTopic] = useState<ForumTopicType | null>(null);
   const [posts, setPosts] = useState<ForumPost[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   

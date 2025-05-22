@@ -4,10 +4,10 @@ import StatisticChart from "@/components/charts/StatisticChart";
 import { getMockCrimeData } from "@/utils/statistics";
 
 const ForumCommunityStats = () => {
-  // Get mock data for crime statistics
+  // Get mock data for crime statistics with flattened charts structure
   const crimeData = getMockCrimeData();
   
-  // Find relevant charts for police statistics
+  // Find relevant charts for police statistics using the flattened charts array
   const policeStopsChart = crimeData.charts?.find(chart => 
     chart.title?.includes("Police Stops")
   );
