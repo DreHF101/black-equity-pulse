@@ -1,6 +1,6 @@
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
 const EquityInitiatives = () => {
@@ -57,7 +57,7 @@ const EquityInitiatives = () => {
       impact: "Facilitated $28M in contracts for Black-owned businesses",
     },
   ];
-
+  
   return (
     <div className="space-y-10">
       <div>
@@ -93,35 +93,6 @@ const EquityInitiatives = () => {
         </CardContent>
       </Card>
 
-      <div className="mt-12">
-        <h3 className="text-xl font-bold mb-8">Our Key Initiatives</h3>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {equityInitiatives.map((initiative) => (
-            <Card key={initiative.id} className="hover:shadow-md transition-shadow">
-              <CardHeader>
-                <CardTitle className="text-lg">{initiative.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">{initiative.description}</p>
-                
-                <div className="space-y-3">
-                  <div>
-                    <span className="text-sm font-medium text-gray-500">Goal:</span>
-                    <div className="text-sm">{initiative.goal}</div>
-                  </div>
-                  
-                  <div>
-                    <span className="text-sm font-medium text-gray-500">Impact:</span>
-                    <div className="text-sm">{initiative.impact}</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
         <div className="bg-green-50 p-6 rounded-lg border border-green-200">
           <h3 className="text-lg font-bold text-green-800 mb-4">Our Approach to Equity</h3>
@@ -143,15 +114,21 @@ const EquityInitiatives = () => {
             There are multiple ways to participate in our equity initiatives:
           </p>
           <div className="space-y-4">
-            <Button className="w-full bg-green-700 hover:bg-green-800">
-              Become an Investor
-            </Button>
-            <Button variant="outline" className="w-full">
-              Apply for Investment
-            </Button>
-            <Button variant="outline" className="w-full">
-              Partner With Us
-            </Button>
+            <Link to="/investments/invest-now">
+              <Button className="w-full bg-green-700 hover:bg-green-800">
+                Become an Investor
+              </Button>
+            </Link>
+            <Link to="/investments/submit-project">
+              <Button variant="outline" className="w-full">
+                Apply for Investment
+              </Button>
+            </Link>
+            <Link to="/about">
+              <Button variant="outline" className="w-full">
+                Partner With Us
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
@@ -162,9 +139,11 @@ const EquityInitiatives = () => {
           Together, we can close the racial wealth gap and create a more equitable economic future. 
           Join our community of investors, entrepreneurs, and advocates working toward lasting change.
         </p>
-        <Button className="text-lg px-8 py-6 bg-green-700 hover:bg-green-800">
-          Start Your Investment Journey
-        </Button>
+        <Link to="/investments/invest-now">
+          <Button className="text-lg px-8 py-6 bg-green-700 hover:bg-green-800">
+            Start Your Investment Journey
+          </Button>
+        </Link>
       </div>
     </div>
   );
