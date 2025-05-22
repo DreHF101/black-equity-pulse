@@ -27,8 +27,8 @@ const investmentSchema = z.object({
   organizationName: z.string().optional(),
   referralSource: z.string().optional(),
   additionalInfo: z.string().optional(),
-  termsAgreed: z.literal(true, {
-    errorMap: () => ({ message: "You must agree to the terms" }),
+  termsAgreed: z.boolean().refine((val) => val === true, {
+    message: "You must agree to the terms",
   }),
 });
 
