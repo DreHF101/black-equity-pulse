@@ -109,8 +109,8 @@ const allTopics = [
 
 const NewsletterFullArchive = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedTopic, setSelectedTopic] = useState("");
-  const [selectedYear, setSelectedYear] = useState("");
+  const [selectedTopic, setSelectedTopic] = useState("all-topics");
+  const [selectedYear, setSelectedYear] = useState("all-years");
   
   // Extract unique years from newsletter dates
   const years = [...new Set(allNewsletters.map(newsletter => {
@@ -124,10 +124,10 @@ const NewsletterFullArchive = () => {
       newsletter.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       newsletter.description.toLowerCase().includes(searchQuery.toLowerCase());
       
-    const matchesTopic = selectedTopic === "" || 
+    const matchesTopic = selectedTopic === "all-topics" || 
       newsletter.topics.includes(selectedTopic);
       
-    const matchesYear = selectedYear === "" || 
+    const matchesYear = selectedYear === "all-years" || 
       newsletter.date.includes(selectedYear);
       
     return matchesSearch && matchesTopic && matchesYear;
@@ -159,7 +159,7 @@ const NewsletterFullArchive = () => {
                   <SelectValue placeholder="Filter by topic" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Topics</SelectItem>
+                  <SelectItem value="all-topics">All Topics</SelectItem>
                   {allTopics.sort().map((topic) => (
                     <SelectItem key={topic} value={topic}>
                       {topic}
@@ -174,7 +174,7 @@ const NewsletterFullArchive = () => {
                   <SelectValue placeholder="Filter by year" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Years</SelectItem>
+                  <SelectItem value="all-years">All Years</SelectItem>
                   {years.map((year) => (
                     <SelectItem key={year} value={year}>
                       {year}
