@@ -27,7 +27,7 @@ const Header = () => {
             <Link to="/" className="text-white hover:text-green-400 font-medium">Home</Link>
             <Link to="/about" className="text-white hover:text-green-400 font-medium">About</Link>
             <Button asChild className="bg-green-600 hover:bg-green-700">
-              <Link to="/investments/invest-now">Contribute</Link>
+              <Link to="/contribute">Contribute</Link>
             </Button>
           </nav>
           
@@ -70,7 +70,7 @@ const Header = () => {
             <Link to="/about" className="block py-2 text-gray-800 hover:text-green-700" onClick={toggleMenu}>About</Link>
             <div className="pt-2">
               <Button asChild className="w-full bg-green-600 hover:bg-green-700">
-                <Link to="/investments/invest-now" onClick={toggleMenu}>Contribute</Link>
+                <Link to="/contribute" onClick={toggleMenu}>Contribute</Link>
               </Button>
             </div>
           </nav>
