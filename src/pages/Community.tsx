@@ -2,7 +2,7 @@
 import { useState } from "react";
 import CommunityHero from "@/components/community/CommunityHero";
 import CommunityImpactStats from "@/components/community/CommunityImpactStats";
-import DisparitiessVisualization from "@/components/community/DisparitiessVisualization";
+import DisparitiesVisualization from "@/components/community/DisparitiesVisualization";
 import CommunityTabs from "@/components/community/CommunityTabs";
 import CommunityGuidelines from "@/components/community/CommunityGuidelines";
 import CommunityCallToAction from "@/components/community/CommunityCallToAction";
@@ -25,7 +25,7 @@ const Community = () => {
         <CommunityImpactStats />
         
         {/* Data visualization section */}
-        <DisparitiessVisualization />
+        <DisparitiesVisualization />
       </div>
       
       {/* Tabs for Community Features */}
