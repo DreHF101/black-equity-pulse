@@ -1,3 +1,4 @@
+
 export const STATISTICS_CATEGORIES = [
   { 
     id: 'education', 

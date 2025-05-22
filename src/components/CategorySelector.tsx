@@ -3,7 +3,7 @@ import {
   GraduationCap, 
   BriefcaseBusiness, 
   Building2, 
-  Scale, 
+  Gavel, 
   Wallet, 
   LineChart 
 } from "lucide-react";
@@ -20,7 +20,7 @@ const CategorySelector = ({ activeCategory, onCategoryChange }: CategorySelector
     { id: "education", name: "Education", icon: GraduationCap },
     { id: "employment", name: "Employment", icon: BriefcaseBusiness },
     { id: "housing", name: "Housing", icon: Building2 },
-    { id: "justice", name: "Criminal Justice", icon: Scale },
+    { id: "crime", name: "Criminal Justice", icon: Gavel },
     { id: "income", name: "Income & Wealth", icon: Wallet },
     { id: "health", name: "Health", icon: LineChart },
   ];

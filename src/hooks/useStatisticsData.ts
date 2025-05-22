@@ -92,6 +92,19 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
     }
   }
   
+  // Mapping for health category
+  if (category === 'health') {
+    switch (subcategory) {
+      case 'overview': return 'overview'; // Default to overview for health
+      case 'health-insurance': return 'health-insurance';
+      case 'life-expectancy': return 'life-expectancy';
+      case 'maternal-health': return 'maternal-health';
+      case 'chronic-diseases': return 'chronic-diseases';
+      case 'healthcare-access': return 'healthcare-access';
+      default: return subcategory.replace(/_/g, '-');
+    }
+  }
+  
   // For other categories, handle similar mappings if needed
   return subcategory.replace(/-/g, '_').replace(/_/g, '-');
 };
