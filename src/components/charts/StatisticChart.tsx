@@ -30,19 +30,27 @@ const StatisticChart = ({ chartData }: StatisticChartProps) => {
     data: {
       ...chartData.data,
       datasets: chartData.data.datasets.map(dataset => {
-        // Handle name being a MaxDepthReached object or null/undefined
-        const name = dataset.name && typeof dataset.name === 'object' && 
-                    '_type' in dataset.name && dataset.name._type === 'MaxDepthReached'
+        // Handle name being a MaxDepthReached object or null/undefined with safe checks
+        const datasetName = dataset.name || 'Unnamed Series';
+        const name = typeof datasetName === 'object' && datasetName !== null && 
+                    '_type' in datasetName && (datasetName as any)._type === 'MaxDepthReached'
           ? 'Data Series'
-          : dataset.name || 'Unnamed Series';
+          : datasetName;
           
-        // Handle data being a MaxDepthReached object
-        const data = Array.isArray(dataset.data) ? dataset.data : 
-                    (typeof dataset.data === 'object' && dataset.data && 
-                     '_type' in dataset.data && dataset.data._type === 'MaxDepthReached'
-                     ? chartData.data.labels.map(() => Math.floor(Math.random() * 100)) // Fallback to random data
-                     : []);
-          
+        // Handle data being a MaxDepthReached object with proper type checking
+        let data: number[] = [];
+        
+        if (Array.isArray(dataset.data)) {
+          data = dataset.data;
+        } else if (dataset.data && typeof dataset.data === 'object') {
+          // Check if data object has '_type' property safely
+          if (dataset.data !== null && '_type' in (dataset.data as any) && 
+              (dataset.data as any)._type === 'MaxDepthReached') {
+            // Fallback to random data
+            data = chartData.data.labels.map(() => Math.floor(Math.random() * 100));
+          }
+        }
+        
         return {
           ...dataset,
           name,
