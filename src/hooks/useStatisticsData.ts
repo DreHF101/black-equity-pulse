@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { getMockDataForCategory } from "@/utils/statisticsData";
+import { getSubcategoriesForCategory } from "@/constants/statistics";
 
 export const useStatisticsData = (activeCategory: string) => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -11,7 +12,7 @@ export const useStatisticsData = (activeCategory: string) => {
     const fetchStatistics = async () => {
       setIsLoading(true);
       try {
-        // In a real implementation, this would fetch from Supabase
+        // In a real implementation, this would fetch from an API
         // For now, we'll use mock data
         const mockData = getMockDataForCategory(activeCategory);
         setTimeout(() => {
@@ -28,12 +29,7 @@ export const useStatisticsData = (activeCategory: string) => {
   }, [activeCategory]);
 
   // Get available subcategories for current category
-  const subcategories = stats ? 
-    Object.keys(stats).reduce((acc, key) => {
-      acc[key] = stats[key]?.title || key.charAt(0).toUpperCase() + key.slice(1);
-      return acc;
-    }, {} as Record<string, string>) : 
-    {};
+  const subcategories = getSubcategoriesForCategory(activeCategory);
 
   return {
     stats,

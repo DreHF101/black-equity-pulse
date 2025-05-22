@@ -1,6 +1,5 @@
 
-import CategorySelector from "@/components/CategorySelector";
-import SubcategorySelector from "@/components/SubcategorySelector";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface StatisticsSidebarProps {
   activeCategory: string;
@@ -16,16 +15,27 @@ const StatisticsSidebar = ({
   onSubcategoryChange
 }: StatisticsSidebarProps) => {
   return (
-    <div className="space-y-6">
-      <CategorySelector activeCategory={activeCategory} />
-      
-      <SubcategorySelector 
-        activeCategory={activeCategory}
-        activeSubcategory={activeSubcategory}
-        subcategories={subcategories}
-        onSubcategoryChange={onSubcategoryChange}
-      />
-    </div>
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-lg">Topics</CardTitle>
+      </CardHeader>
+      <CardContent className="p-0">
+        <ul className="space-y-1">
+          {Object.entries(subcategories).map(([id, name]) => (
+            <li key={id}>
+              <button
+                onClick={() => onSubcategoryChange(id)}
+                className={`w-full text-left px-4 py-2 rounded-sm hover:bg-gray-100 transition-colors ${
+                  activeSubcategory === id ? 'bg-gray-100 font-medium' : ''
+                }`}
+              >
+                {name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
   );
 };
 

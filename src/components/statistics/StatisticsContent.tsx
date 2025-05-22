@@ -4,12 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Download, Share2 } from "lucide-react";
 import StatisticChart from "@/components/StatisticChart";
 import { toast } from "sonner";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 interface StatisticsContentProps {
   currentSubcategoryData: {
     title: string;
     description: string;
     charts: any[];
+    sources?: string[];
   } | null;
 }
 
@@ -34,7 +36,16 @@ const StatisticsContent = ({ currentSubcategoryData }: StatisticsContentProps) =
       });
   };
 
-  if (!currentSubcategoryData) return null;
+  if (!currentSubcategoryData) {
+    return (
+      <Alert>
+        <AlertTitle>No data available</AlertTitle>
+        <AlertDescription>
+          No statistical data is currently available for this category. Please select another category or check back later.
+        </AlertDescription>
+      </Alert>
+    );
+  }
 
   return (
     <Card className="border-none shadow-sm">
@@ -68,13 +79,28 @@ const StatisticsContent = ({ currentSubcategoryData }: StatisticsContentProps) =
           </Button>
         </div>
       </CardHeader>
+      
       <CardContent className="space-y-8">
-        {currentSubcategoryData?.charts.map((chart: any) => (
+        {currentSubcategoryData?.charts?.map((chart: any) => (
           <StatisticChart 
             key={chart.id}
             chartData={chart}
           />
         ))}
+        
+        {currentSubcategoryData.sources && (
+          <div className="mt-10 pt-4 border-t border-gray-200">
+            <h3 className="text-sm font-medium text-gray-500">Data Sources:</h3>
+            <ul className="mt-2 text-sm text-gray-500 list-disc pl-5 space-y-1">
+              {currentSubcategoryData.sources.map((source, index) => (
+                <li key={index}>{source}</li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-gray-400">
+              Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+            </p>
+          </div>
+        )}
       </CardContent>
     </Card>
   );

@@ -4,6 +4,7 @@ import StatisticsSidebar from "@/components/statistics/StatisticsSidebar";
 import StatisticsContent from "@/components/statistics/StatisticsContent";
 import LoadingSpinner from "@/components/statistics/LoadingSpinner";
 import { useStatisticsData } from "@/hooks/useStatisticsData";
+import { Card } from "@/components/ui/card";
 
 interface StatisticsContainerProps {
   activeCategory: string;
@@ -25,10 +26,12 @@ const StatisticsContainer = ({
   return (
     <>
       {isLoading ? (
-        <LoadingSpinner />
+        <Card className="p-16 flex justify-center items-center">
+          <LoadingSpinner />
+        </Card>
       ) : (
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-4 gap-6">
-          {/* Left sidebar with category and subcategory selectors */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          {/* Left sidebar with subcategory selector */}
           <div>
             <StatisticsSidebar 
               activeCategory={activeCategory}

@@ -2,6 +2,7 @@
 import StatisticsLayout from "@/components/statistics/StatisticsLayout";
 import StatisticsContainer from "@/components/statistics/StatisticsContainer";
 import { useStatisticsNavigation } from "@/hooks/useStatisticsNavigation";
+import StatisticsTabs from "@/components/statistics/StatisticsTabs";
 
 const Statistics = () => {
   const {
@@ -12,10 +13,11 @@ const Statistics = () => {
   } = useStatisticsNavigation();
 
   return (
-    <StatisticsLayout
-      activeCategory={activeCategory}
-      onCategoryChange={handleCategoryChange}
-    >
+    <StatisticsLayout>
+      <StatisticsTabs 
+        activeCategory={activeCategory}
+        onCategoryChange={handleCategoryChange}
+      />
       <StatisticsContainer
         activeCategory={activeCategory}
         activeSubcategory={activeSubcategory}
