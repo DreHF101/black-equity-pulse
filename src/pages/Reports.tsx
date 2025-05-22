@@ -14,11 +14,50 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ReportsList from "@/components/reports/ReportsList";
 import ReportDetail from "@/components/reports/ReportDetail";
 import ReportFilter from "@/components/reports/ReportFilter";
+import StatisticChart from "@/components/StatisticChart";
 
 const Reports = () => {
   const { reportId } = useParams<{ reportId?: string }>();
   const [activeTab, setActiveTab] = useState<string>("all");
   
+  // Chart data for wealth gap projection
+  const wealthGapChartData = {
+    id: "wealth-gap-chart",
+    title: "Black-White Wealth Gap Projection",
+    description: "Projected wealth gap between Black and White households through 2040",
+    type: "line" as const,
+    data: {
+      labels: ["2000", "2005", "2010", "2015", "2020", "2025", "2030", "2035", "2040"],
+      datasets: [
+        {
+          name: "Wealth Gap (Current Trend)",
+          data: [7, 8, 10, 11, 12, 13, 14, 15, 16]
+        },
+        {
+          name: "Wealth Gap (With Intervention)",
+          data: [7, 8, 10, 11, 10, 8, 6, 3, 1]
+        }
+      ]
+    }
+  };
+
+  // Chart data for investment distribution
+  const investmentChartData = {
+    id: "investment-chart",
+    title: "Investment Distribution",
+    description: "Distribution of investments across various sectors in the Black community",
+    type: "pie" as const,
+    data: {
+      labels: ["Real Estate", "Business", "Education", "Stocks", "Bonds", "Other"],
+      datasets: [
+        {
+          name: "Percentage",
+          data: [35, 25, 15, 12, 8, 5]
+        }
+      ]
+    }
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-8">
@@ -82,15 +121,15 @@ const Reports = () => {
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="border rounded-lg p-6 bg-white shadow-sm">
                   <h3 className="text-xl font-semibold mb-4">Black-White Wealth Gap Projection</h3>
-                  <div className="h-64 bg-gray-100 rounded flex items-center justify-center">
-                    [Wealth Gap Chart Placeholder]
+                  <div className="h-64">
+                    <StatisticChart chartData={wealthGapChartData} />
                   </div>
                 </div>
                 
                 <div className="border rounded-lg p-6 bg-white shadow-sm">
                   <h3 className="text-xl font-semibold mb-4">Investment Distribution</h3>
-                  <div className="h-64 bg-gray-100 rounded flex items-center justify-center">
-                    [Investment Chart Placeholder]
+                  <div className="h-64">
+                    <StatisticChart chartData={investmentChartData} />
                   </div>
                 </div>
               </div>
