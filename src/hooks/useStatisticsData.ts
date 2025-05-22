@@ -28,6 +28,19 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
     }
   }
   
+  // Mapping for housing category
+  if (category === 'housing') {
+    switch (subcategory) {
+      case 'overview': return 'homeownership'; // Default to homeownership for overview
+      case 'ownership': return 'homeownership';
+      case 'values': return 'housing-costs';
+      case 'segregation': return 'residential-segregation';
+      case 'discrimination': return 'mortgage-lending'; // Match closest data we have
+      case 'affordability': return 'housing-costs';
+      default: return subcategory.replace(/_/g, '-');
+    }
+  }
+  
   // For other categories, handle similar mappings if needed
   return subcategory.replace(/-/g, '_').replace(/_/g, '-');
 };
