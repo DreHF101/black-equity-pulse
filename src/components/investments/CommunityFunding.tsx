@@ -138,8 +138,10 @@ const CommunityFunding = () => {
       </div>
 
       <div className="text-center mt-6">
-        <Button variant="outline">
-          View All Projects
+        <Button variant="outline" className="mr-4" asChild>
+          <Link to="/investments/projects">
+            View All Projects
+          </Link>
         </Button>
       </div>
 
