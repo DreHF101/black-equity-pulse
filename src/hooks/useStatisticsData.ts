@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { getMockDataForCategory } from "@/utils/statisticsData";
+import { getMockDataForCategory } from "@/utils/statistics";
 import { getSubcategoriesForCategory } from "@/constants/statistics";
 
 export const useStatisticsData = (activeCategory: string) => {
