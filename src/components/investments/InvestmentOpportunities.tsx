@@ -181,8 +181,10 @@ const InvestmentOpportunities = () => {
       </div>
 
       <div className="mt-12 text-center">
-        <Button className="bg-green-700 hover:bg-green-800">
-          View All Investment Opportunities
+        <Button className="bg-green-700 hover:bg-green-800" asChild>
+          <Link to="/investments/all">
+            View All Investment Opportunities
+          </Link>
         </Button>
       </div>
     </div>
