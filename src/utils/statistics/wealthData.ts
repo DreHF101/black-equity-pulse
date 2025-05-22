@@ -1,10 +1,10 @@
 
-import { generateChartId } from "./utils";
+import { generateStatId } from "./utils";
 
 export const getMockWealthData = () => {
   // Wealth gap data
   const netWorthData = {
-    id: generateChartId(),
+    id: generateStatId(),
     title: "Median Net Worth by Race",
     description: "Comparison of median net worth between Black and White households over time",
     type: "bar",
@@ -25,7 +25,7 @@ export const getMockWealthData = () => {
 
   // Financial assets data
   const financialAssetsData = {
-    id: generateChartId(),
+    id: generateStatId(),
     title: "Financial Asset Ownership",
     description: "Percentage of households owning various financial assets by race",
     type: "bar",
@@ -46,7 +46,7 @@ export const getMockWealthData = () => {
 
   // Debt burden data
   const debtBurdenData = {
-    id: generateChartId(),
+    id: generateStatId(),
     title: "Debt Burden by Race",
     description: "Average debt as a percentage of assets by race",
     type: "line",
@@ -67,7 +67,7 @@ export const getMockWealthData = () => {
 
   // Business ownership data
   const businessOwnershipData = {
-    id: generateChartId(),
+    id: generateStatId(),
     title: "Business Ownership by Race",
     description: "Business ownership rates and equity value by race",
     type: "bar",
