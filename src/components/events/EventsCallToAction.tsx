@@ -12,11 +12,11 @@ const EventsCallToAction = () => {
         or addressing systemic disparities.
       </p>
       <div className="flex flex-col sm:flex-row justify-center gap-4">
-        <Button variant="outline" size="lg" className="border-2 border-white text-white hover:bg-green-700">
+        <Button variant="whiteOutline" size="lg">
           <Users className="mr-2 h-5 w-5" />
           Host an Event
         </Button>
-        <Button size="lg" className="bg-white text-green-800 hover:bg-gray-100 border-2 border-white">
+        <Button variant="white" size="lg">
           <Calendar className="mr-2 h-5 w-5" />
           View Hosting Guidelines
         </Button>
