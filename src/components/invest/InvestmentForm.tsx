@@ -1,8 +1,4 @@
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -10,7 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { InvestorInformation } from "./InvestorInformation";
 import { InvestmentDetails } from "./InvestmentDetails";
 import { TermsAgreement } from "./TermsAgreement";
-import { InvestmentFormValues, investmentSchema } from "./schema";
+import { useInvestmentForm } from "@/hooks/useInvestmentForm";
 
 interface InvestmentFormProps {
   projectId: string;
@@ -18,35 +14,8 @@ interface InvestmentFormProps {
 }
 
 export const InvestmentForm = ({ projectId, projectName }: InvestmentFormProps) => {
-  const form = useForm<InvestmentFormValues>({
-    resolver: zodResolver(investmentSchema),
-    defaultValues: {
-      fullName: "",
-      email: "",
-      phone: "",
-      investmentAmount: "100",
-      investmentType: "equity",
-      projectId: projectId,
-      investorType: "individual",
-      organizationName: "",
-      referralSource: "",
-      additionalInfo: "",
-      termsAgreed: false,
-    },
-  });
+  const { form, onSubmit } = useInvestmentForm(projectId);
   
-  const onSubmit = (data: InvestmentFormValues) => {
-    console.log("Form submitted:", data);
-    
-    // In a real application, this would send the data to a server
-    toast.success("Investment application submitted successfully! We'll contact you shortly.", {
-      duration: 5000,
-    });
-    
-    // Reset form after submission
-    form.reset();
-  };
-
   return (
     <Card className="mb-8">
       <CardHeader>
