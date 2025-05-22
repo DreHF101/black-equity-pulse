@@ -6,6 +6,7 @@ import Index from "./pages/Index";
 import Statistics from "./pages/Statistics";
 import Methodology from "./pages/Methodology";
 import Reports from "./pages/Reports";
+import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
             <Route path="/statistics" element={<Statistics />} />
             <Route path="/methodology" element={<Methodology />} />
             <Route path="/reports" element={<Reports />} />
+            <Route path="/about" element={<About />} />
             <Route path="/reports/:reportId" element={<Reports />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
