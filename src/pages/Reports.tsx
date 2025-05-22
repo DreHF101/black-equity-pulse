@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { 
-  FileChart,
+  FileText,
   Filter,
   ChartPie,
   BookOpen,
@@ -63,7 +63,7 @@ const Reports = () => {
           <Tabs defaultValue="reports" className="w-full">
             <TabsList className="mb-6">
               <TabsTrigger value="reports" className="flex items-center gap-1">
-                <FileChart size={16} /> Reports
+                <FileText size={16} /> Reports
               </TabsTrigger>
               <TabsTrigger value="statistics" className="flex items-center gap-1">
                 <ChartPie size={16} /> Statistics
