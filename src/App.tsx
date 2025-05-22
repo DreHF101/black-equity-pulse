@@ -14,6 +14,7 @@ import EnrollCourse from "./pages/EnrollCourse";
 import AllArticles from "./pages/AllArticles";
 import AllVideos from "./pages/AllVideos";
 import AllTools from "./pages/AllTools";
+import InvestNow from "./pages/InvestNow";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -35,6 +36,7 @@ function App() {
             <Route path="/investments/articles" element={<AllArticles />} />
             <Route path="/investments/videos" element={<AllVideos />} />
             <Route path="/investments/tools" element={<AllTools />} />
+            <Route path="/investments/invest-now" element={<InvestNow />} />
             <Route path="/reports/:reportId" element={<Reports />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

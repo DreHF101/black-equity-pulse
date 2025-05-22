@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Link } from "react-router-dom";
 
 const CommunityFunding = () => {
   const activeProjects = [
@@ -122,9 +123,14 @@ const CommunityFunding = () => {
                 </div>
               </CardContent>
               <CardFooter>
-                <Button className="w-full bg-green-700 hover:bg-green-800">
-                  Invest Now
-                </Button>
+                <Link 
+                  to={`/investments/invest-now?projectId=${project.id}&projectName=${encodeURIComponent(project.title)}`}
+                  className="w-full"
+                >
+                  <Button className="w-full bg-green-700 hover:bg-green-800">
+                    Invest Now
+                  </Button>
+                </Link>
               </CardFooter>
             </Card>
           );
@@ -207,9 +213,11 @@ const CommunityFunding = () => {
           </div>
           
           <div className="mt-8 text-center">
-            <Button className="bg-green-700 hover:bg-green-800">
-              Submit Your Project
-            </Button>
+            <Link to="/investments/invest-now">
+              <Button className="bg-green-700 hover:bg-green-800">
+                Submit Your Project
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
