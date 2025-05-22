@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { getMockDataForCategory } from "@/utils/statistics";
 import { getSubcategoriesForCategory } from "@/constants/statistics";
@@ -62,6 +61,18 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
       case 'poverty': return 'poverty-rates';
       case 'wage_gap': return 'wage-growth'; // Match closest data we have
       case 'income_mobility': return 'income-distribution'; // Default to income distribution which has mobility data
+      default: return subcategory.replace(/_/g, '-');
+    }
+  }
+  
+  // Mapping for demographics category
+  if (category === 'demographics') {
+    switch (subcategory) {
+      case 'overview': return 'population'; // Default to population for overview
+      case 'population': return 'population';
+      case 'age': return 'age-distribution';
+      case 'geographic': return 'geographic-distribution';
+      case 'household': return 'migration-patterns'; // We don't have household composition data, map to closest available
       default: return subcategory.replace(/_/g, '-');
     }
   }
