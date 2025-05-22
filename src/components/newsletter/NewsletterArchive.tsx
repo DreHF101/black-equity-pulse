@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileText } from "lucide-react";
@@ -75,8 +76,10 @@ const NewsletterArchive = () => {
               </div>
             </CardContent>
             <CardFooter>
-              <Button variant="outline" className="w-full">
-                Read Newsletter
+              <Button variant="outline" className="w-full" asChild>
+                <Link to={`/newsletter/${item.id}`}>
+                  Read Newsletter
+                </Link>
               </Button>
             </CardFooter>
           </Card>
@@ -84,7 +87,9 @@ const NewsletterArchive = () => {
       </div>
       
       <div className="mt-8 text-center">
-        <Button variant="outline">View Full Archive</Button>
+        <Button variant="outline" asChild>
+          <Link to="/newsletter">View Full Archive</Link>
+        </Button>
       </div>
     </div>
   );
