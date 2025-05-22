@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { getMockDataForCategory } from "@/utils/statistics";
 import { getSubcategoriesForCategory } from "@/constants/statistics";
@@ -10,6 +11,7 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
       case 'overview': return 'graduation-rates'; // Default to graduation rates for overview
       case 'graduation': return 'graduation-rates';
       case 'attainment': return 'educational-attainment';
+      case 'achievement': return 'achievement-gap'; // Map achievement subcategory to achievement-gap data key
       case 'funding': return 'school-funding';
       case 'college': return 'college-debt';
       default: return subcategory;
