@@ -20,6 +20,7 @@ import SubmitProject from "./pages/SubmitProject";
 import DataSources from "./pages/DataSources";
 import Newsletter from "./pages/Newsletter";
 import NewsletterDetail from "./pages/NewsletterDetail";
+import NewsletterFullArchive from "./pages/NewsletterFullArchive";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -47,6 +48,7 @@ function App() {
             <Route path="/reports/:reportId" element={<Reports />} />
             <Route path="/sources" element={<DataSources />} />
             <Route path="/newsletter" element={<Newsletter />} />
+            <Route path="/newsletter/archive" element={<NewsletterFullArchive />} />
             <Route path="/newsletter/:id" element={<NewsletterDetail />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

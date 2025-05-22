@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { FileText } from "lucide-react";
+import { Archive, FileText } from "lucide-react";
 
 const archiveItems = [
   {
@@ -89,8 +89,11 @@ const NewsletterArchive = () => {
       </div>
       
       <div className="mt-8 text-center">
-        <Button variant="outline" asChild>
-          <Link to="/newsletter">View Full Archive</Link>
+        <Button variant="outline" className="px-6 py-2 flex items-center gap-2" asChild>
+          <Link to="/newsletter/archive">
+            <Archive className="h-4 w-4" />
+            View Full Archive
+          </Link>
         </Button>
       </div>
     </div>
