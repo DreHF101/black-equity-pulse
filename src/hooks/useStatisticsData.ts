@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { getMockDataForCategory } from "@/utils/statistics";
 import { getSubcategoriesForCategory } from "@/constants/statistics";
@@ -49,6 +50,18 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
       case 'police_violence': return 'use-of-force'; // Map to use-of-force data
       case 'sentencing': return 'sentencing';
       case 'juvenile': return 'sentencing'; // We don't have juvenile data, default to sentencing
+      default: return subcategory.replace(/_/g, '-');
+    }
+  }
+  
+  // Mapping for income category
+  if (category === 'income') {
+    switch (subcategory) {
+      case 'overview': return 'income-inequality'; // Default to income inequality for overview
+      case 'household': return 'income-distribution'; // Map household to income-distribution
+      case 'poverty': return 'poverty-rates';
+      case 'wage_gap': return 'wage-growth'; // Match closest data we have
+      case 'income_mobility': return 'income-distribution'; // Default to income distribution which has mobility data
       default: return subcategory.replace(/_/g, '-');
     }
   }
