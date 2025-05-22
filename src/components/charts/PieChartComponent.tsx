@@ -8,7 +8,6 @@ import {
   ResponsiveContainer,
   Cell
 } from "recharts";
-import { ChartData } from "@/types/charts";
 
 interface PieChartComponentProps {
   data: any[];
@@ -36,7 +35,7 @@ const PieChartComponent = ({ data, colors }: PieChartComponentProps) => {
           dataKey="value"
           onMouseEnter={handlePieEnter}
         >
-          {data.map((_, index) => (
+          {data.map((entry, index) => (
             <Cell 
               key={`cell-${index}`} 
               fill={colors[index % colors.length]} 
@@ -50,6 +49,7 @@ const PieChartComponent = ({ data, colors }: PieChartComponentProps) => {
           ))}
         </Pie>
         <Tooltip 
+          formatter={(value, name) => [`${value}`, name]}
           contentStyle={{ 
             backgroundColor: 'rgba(255, 255, 255, 0.95)', 
             borderRadius: '6px',

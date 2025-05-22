@@ -4,7 +4,7 @@ export const formatDataForRecharts = (chartData: any) => {
   const { labels, datasets } = chartData.data;
   
   if (chartData.type === "pie") {
-    // For pie charts, format data differently
+    // For pie charts, format data as expected by recharts
     return labels.map((label: string, index: number) => ({
       name: label,
       value: datasets[0].data[index]
@@ -24,5 +24,6 @@ export const formatDataForRecharts = (chartData: any) => {
 // Colors for the chart
 export const CHART_COLORS = [
   "#16a34a", "#2563eb", "#9333ea", "#ea580c", 
-  "#f97316", "#8b5cf6", "#0891b2", "#db2777"
+  "#f97316", "#8b5cf6", "#0891b2", "#db2777",
+  "#059669", "#4f46e5", "#c026d3", "#e11d48"
 ];

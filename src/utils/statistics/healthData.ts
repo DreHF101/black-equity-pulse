@@ -3,6 +3,47 @@ import { generateStatId } from './utils';
 
 export const getMockHealthData = () => {
   return {
+    'overview': {
+      title: 'Health Overview',
+      description: 'Comprehensive overview of health disparities across racial demographics',
+      charts: [
+        {
+          id: generateStatId('health'),
+          title: 'Life Expectancy by Race (2023)',
+          description: 'Life expectancy at birth in years',
+          type: 'bar',
+          data: {
+            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            datasets: [
+              {
+                name: 'Life Expectancy (years)',
+                data: [78.8, 74.2, 81.9, 85.7, 74.3]
+              }
+            ]
+          }
+        },
+        {
+          id: generateStatId('health'),
+          title: 'Access to Healthcare by Race (2023)',
+          description: 'Percentage with regular access to healthcare',
+          type: 'bar',
+          data: {
+            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            datasets: [
+              {
+                name: 'Regular Healthcare Access (%)',
+                data: [86.4, 77.8, 69.3, 89.7, 71.2]
+              }
+            ]
+          }
+        }
+      ],
+      sources: [
+        'CDC, National Center for Health Statistics (2023)',
+        'U.S. Department of Health and Human Services (2023)',
+        'American Public Health Association (2023)'
+      ]
+    },
     'health-insurance': {
       title: 'Health Insurance Coverage',
       description: 'Analysis of health insurance coverage across different demographics',
@@ -24,19 +65,15 @@ export const getMockHealthData = () => {
         },
         {
           id: generateStatId('health'),
-          title: 'Insurance Coverage Type by Race (2023)',
+          title: 'Insurance Coverage Type (2023)',
           description: 'Distribution of insurance types across racial groups',
-          type: 'bar',
+          type: 'pie',
           data: {
             labels: ['Employer', 'Direct-purchase', 'Medicaid', 'Medicare', 'Military', 'Uninsured'],
             datasets: [
               {
-                name: 'White (%)',
+                name: 'Distribution (%)',
                 data: [58.7, 10.8, 12.2, 8.3, 2.5, 7.5]
-              },
-              {
-                name: 'Black (%)',
-                data: [47.2, 5.9, 26.3, 6.8, 2.5, 11.3]
               }
             ]
           }
@@ -48,45 +85,98 @@ export const getMockHealthData = () => {
         'CDC, National Health Interview Survey (2023)'
       ]
     },
-    'health-outcomes': {
-      title: 'Health Outcomes',
-      description: 'Analysis of various health outcomes across different demographics',
+    'life-expectancy': {
+      title: 'Life Expectancy',
+      description: 'Analysis of life expectancy trends across different demographics',
       charts: [
         {
           id: generateStatId('health'),
-          title: 'Life Expectancy by Race (2023)',
-          description: 'Life expectancy at birth in years',
-          type: 'bar',
+          title: 'Life Expectancy Trends by Race (2010-2023)',
+          description: 'Life expectancy over time in years',
+          type: 'line',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            labels: ['2010', '2013', '2016', '2019', '2023'],
             datasets: [
               {
-                name: 'Life Expectancy (years)',
-                data: [78.8, 74.2, 81.9, 85.7, 74.3]
+                name: 'White',
+                data: [78.9, 79.1, 78.8, 78.8, 78.8]
+              },
+              {
+                name: 'Black',
+                data: [74.7, 75.1, 74.8, 74.7, 74.2]
+              },
+              {
+                name: 'Hispanic',
+                data: [81.8, 81.9, 81.8, 81.9, 81.9]
               }
             ]
           }
         },
         {
           id: generateStatId('health'),
-          title: 'Infant Mortality by Race (2023)',
-          description: 'Infant deaths per 1,000 live births',
+          title: 'Leading Causes of Death by Race (2023)',
+          description: 'Top causes of mortality by percentage',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            labels: ['Heart Disease', 'Cancer', 'COVID-19', 'Stroke', 'Diabetes'],
             datasets: [
               {
-                name: 'Mortality Rate',
-                data: [4.7, 11.2, 5.0, 3.9, 8.3]
+                name: 'White (%)',
+                data: [23.5, 21.2, 8.3, 5.1, 2.9]
+              },
+              {
+                name: 'Black (%)',
+                data: [24.1, 19.8, 10.5, 6.2, 4.6]
               }
             ]
           }
         }
       ],
       sources: [
-        'CDC, National Center for Health Statistics (2023)',
-        'U.S. Department of Health and Human Services, Office of Minority Health (2023)',
-        'American Public Health Association, Health Disparities Report (2023)'
+        'CDC, National Vital Statistics System (2023)',
+        'National Institutes of Health (2023)',
+        'JAMA Network Open Research (2023)'
+      ]
+    },
+    'maternal-health': {
+      title: 'Maternal Health',
+      description: 'Analysis of maternal health outcomes across different demographics',
+      charts: [
+        {
+          id: generateStatId('health'),
+          title: 'Maternal Mortality by Race (2023)',
+          description: 'Maternal deaths per 100,000 live births',
+          type: 'bar',
+          data: {
+            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            datasets: [
+              {
+                name: 'Mortality Rate',
+                data: [14.9, 41.4, 11.6, 13.5, 28.3]
+              }
+            ]
+          }
+        },
+        {
+          id: generateStatId('health'),
+          title: 'Prenatal Care Access by Race (2023)',
+          description: 'Percentage receiving first-trimester prenatal care',
+          type: 'bar',
+          data: {
+            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            datasets: [
+              {
+                name: 'First Trimester Care (%)',
+                data: [82.3, 67.1, 72.2, 81.8, 63.9]
+              }
+            ]
+          }
+        }
+      ],
+      sources: [
+        'CDC, Pregnancy Mortality Surveillance System (2023)',
+        'American College of Obstetricians and Gynecologists (2023)',
+        'National Center for Health Statistics (2023)'
       ]
     },
     'chronic-diseases': {
@@ -110,15 +200,23 @@ export const getMockHealthData = () => {
         },
         {
           id: generateStatId('health'),
-          title: 'Hypertension by Race and Gender (2023)',
+          title: 'Hypertension Rates by Race (2023)',
           description: 'Percentage of adults with hypertension',
-          type: 'bar',
+          type: 'line',
           data: {
-            labels: ['White Men', 'Black Men', 'White Women', 'Black Women'],
+            labels: ['2010', '2013', '2016', '2019', '2023'],
             datasets: [
               {
-                name: 'Hypertension Rate (%)',
-                data: [34.2, 48.5, 32.5, 45.6]
+                name: 'White',
+                data: [30.2, 31.5, 32.9, 33.7, 34.2]
+              },
+              {
+                name: 'Black',
+                data: [41.3, 43.7, 44.9, 46.1, 48.5]
+              },
+              {
+                name: 'Hispanic',
+                data: [27.8, 28.1, 29.0, 30.2, 31.6]
               }
             ]
           }
@@ -136,15 +234,15 @@ export const getMockHealthData = () => {
       charts: [
         {
           id: generateStatId('health'),
-          title: 'No Usual Source of Care by Race (2023)',
+          title: 'No Regular Healthcare Provider by Race (2023)',
           description: 'Percentage of adults without a regular healthcare provider',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian'],
+            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
             datasets: [
               {
                 name: 'No Regular Provider (%)',
-                data: [16.4, 23.5, 32.8, 21.7]
+                data: [16.4, 23.5, 32.8, 21.7, 25.3]
               }
             ]
           }
@@ -155,7 +253,7 @@ export const getMockHealthData = () => {
           description: 'Percentage who delayed seeking medical care due to cost',
           type: 'pie',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Other'],
+            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
             datasets: [
               {
                 name: 'Delayed Care (%)',

@@ -1,4 +1,3 @@
-
 export const STATISTICS_CATEGORIES = [
   { 
     id: 'education', 
@@ -63,11 +62,11 @@ export const STATISTICS_CATEGORIES = [
     name: 'Health',
     subcategories: {
       'overview': 'Overview',
-      'insurance': 'Health Insurance',
-      'life_expectancy': 'Life Expectancy',
-      'maternal': 'Maternal Health',
-      'chronic_disease': 'Chronic Diseases',
-      'healthcare_access': 'Healthcare Access'
+      'health-insurance': 'Health Insurance',
+      'life-expectancy': 'Life Expectancy',
+      'maternal-health': 'Maternal Health',
+      'chronic-diseases': 'Chronic Diseases',
+      'healthcare-access': 'Healthcare Access'
     }
   },
   { 
