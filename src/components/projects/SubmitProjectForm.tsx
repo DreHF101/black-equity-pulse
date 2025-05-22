@@ -76,6 +76,23 @@ const projectFormSchema = z.object({
 
 type ProjectFormValues = z.infer<typeof projectFormSchema>;
 
+const defaultFormValues = {
+  title: "",
+  description: "",
+  category: "",
+  fundingGoal: 50000,
+  minInvestment: 500,
+  duration: "",
+  teamSize: 1,
+  impact: "",
+  riskLevel: "Medium",
+  investmentType: "",
+  contactName: "",
+  contactEmail: "",
+  contactPhone: "",
+  termsAgreed: false,
+};
+
 export function SubmitProjectForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -84,22 +101,7 @@ export function SubmitProjectForm() {
   
   const form = useForm<ProjectFormValues>({
     resolver: zodResolver(projectFormSchema),
-    defaultValues: {
-      title: "",
-      description: "",
-      category: "",
-      fundingGoal: 50000,
-      minInvestment: 500,
-      duration: "",
-      teamSize: 1,
-      impact: "",
-      riskLevel: "Medium",
-      investmentType: "",
-      contactName: "",
-      contactEmail: "",
-      contactPhone: "",
-      termsAgreed: false,
-    },
+    defaultValues: defaultFormValues,
   });
 
   function onSubmit(data: ProjectFormValues) {
@@ -116,6 +118,13 @@ export function SubmitProjectForm() {
     }, 1500);
   }
 
+  function resetForm() {
+    setSubmitted(false);
+    setFundingGoal(50000);
+    setMinInvestment(500);
+    form.reset(defaultFormValues);
+  }
+
   if (submitted) {
     return (
       <Card className="w-full max-w-3xl mx-auto my-8 p-8 text-center">
@@ -126,7 +135,7 @@ export function SubmitProjectForm() {
             Thank you for submitting your project. Our team will review your submission and reach out to you within 3-5 business days.
           </p>
           <Button
-            onClick={() => setSubmitted(false)}
+            onClick={resetForm}
             className="mt-4"
           >
             Submit Another Project
