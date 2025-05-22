@@ -31,6 +31,7 @@ const StatisticChart = ({ chartData }: StatisticChartProps) => {
       ...chartData.data,
       datasets: chartData.data.datasets.map(dataset => {
         // Set default name if it's null or undefined
+        // Adding non-null assertion as we provide a default value
         const datasetNameOrDefault = dataset.name ?? 'Unnamed Series';
         
         // Type check for MaxDepthReached with strict null checking
@@ -38,8 +39,9 @@ const StatisticChart = ({ chartData }: StatisticChartProps) => {
         const isObject = typeof datasetNameOrDefault === 'object' && datasetNameOrDefault !== null;
         
         // Then check if it has the _type property and it's MaxDepthReached
+        // Using type assertion with appropriate checks to avoid the null issue
         const isMaxDepthReached = isObject && 
-          '_type' in datasetNameOrDefault && 
+          (datasetNameOrDefault as object).hasOwnProperty('_type') && 
           (datasetNameOrDefault as any)._type === 'MaxDepthReached';
         
         // Set appropriate name based on checks
@@ -52,7 +54,8 @@ const StatisticChart = ({ chartData }: StatisticChartProps) => {
           data = dataset.data;
         } else if (dataset.data && typeof dataset.data === 'object') {
           // Check if data object has '_type' property safely
-          if (dataset.data !== null && '_type' in (dataset.data as any) && 
+          if (dataset.data !== null && 
+              (dataset.data as object).hasOwnProperty('_type') && 
               (dataset.data as any)._type === 'MaxDepthReached') {
             // Fallback to random data
             data = chartData.data.labels.map(() => Math.floor(Math.random() * 100));
