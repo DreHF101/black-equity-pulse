@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { getMockDataForCategory } from "@/utils/statistics";
 import { getSubcategoriesForCategory } from "@/constants/statistics";
@@ -37,6 +36,19 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
       case 'segregation': return 'residential-segregation';
       case 'discrimination': return 'mortgage-lending'; // Match closest data we have
       case 'affordability': return 'housing-costs';
+      default: return subcategory.replace(/_/g, '-');
+    }
+  }
+  
+  // Mapping for crime category
+  if (category === 'crime') {
+    switch (subcategory) {
+      case 'overview': return 'policing-disparities'; // Default to policing disparities for overview
+      case 'arrests': return 'policing-disparities'; // Match to closest data we have
+      case 'incarceration': return 'incarceration';
+      case 'police_violence': return 'use-of-force'; // Map to use-of-force data
+      case 'sentencing': return 'sentencing';
+      case 'juvenile': return 'sentencing'; // We don't have juvenile data, default to sentencing
       default: return subcategory.replace(/_/g, '-');
     }
   }
