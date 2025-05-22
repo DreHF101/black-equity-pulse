@@ -78,6 +78,19 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
       default: return subcategory.replace(/_/g, '-');
     }
   }
+
+  // Mapping for wealth category
+  if (category === 'wealth') {
+    switch (subcategory) {
+      case 'overview': return 'net-worth'; // Default to net-worth for overview
+      case 'net_worth': return 'net-worth';
+      case 'assets': return 'financial-assets';
+      case 'debt': return 'debt-burden';
+      case 'banking': return 'financial-assets'; // Map to closest available
+      case 'investment': return 'business-ownership'; // Map to closest available
+      default: return subcategory.replace(/_/g, '-');
+    }
+  }
   
   // For other categories, handle similar mappings if needed
   return subcategory.replace(/-/g, '_').replace(/_/g, '-');
