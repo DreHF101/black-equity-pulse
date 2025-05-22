@@ -1,21 +1,35 @@
 
 // Format data for recharts from our chart data structure
 export const formatDataForRecharts = (chartData: any) => {
+  if (!chartData || !chartData.data || !chartData.data.labels || !chartData.data.datasets) {
+    console.error("Invalid chart data structure:", chartData);
+    return [];
+  }
+  
   const { labels, datasets } = chartData.data;
   
   if (chartData.type === "pie") {
     // For pie charts, format data as expected by recharts
-    return labels.map((label: string, index: number) => ({
-      name: label,
-      value: datasets[0].data[index]
-    }));
+    return labels.map((label: string, index: number) => {
+      // Handle possible undefined dataset
+      if (!datasets[0] || !datasets[0].data) {
+        console.warn("Invalid dataset structure for pie chart");
+        return { name: label, value: 0 };
+      }
+      return {
+        name: label,
+        value: datasets[0].data[index]
+      };
+    });
   }
   
   // For bar and line charts
   return labels.map((label: string, i: number) => {
     const dataPoint: Record<string, any> = { name: label };
     datasets.forEach((dataset: any) => {
-      dataPoint[dataset.name] = dataset.data[i];
+      if (dataset && dataset.name && dataset.data) {
+        dataPoint[dataset.name] = dataset.data[i];
+      }
     });
     return dataPoint;
   });

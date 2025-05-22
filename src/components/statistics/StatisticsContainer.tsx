@@ -27,7 +27,9 @@ const StatisticsContainer = ({
       // If the activeSubcategory doesn't exist in the subcategories for this category,
       // default to the first available subcategory
       if (!subcategories[activeSubcategory]) {
-        onSubcategoryChange(Object.keys(subcategories)[0]);
+        const firstSubcategory = Object.keys(subcategories)[0];
+        console.log(`Subcategory ${activeSubcategory} not found, defaulting to ${firstSubcategory}`);
+        onSubcategoryChange(firstSubcategory);
       }
     }
   }, [activeCategory, activeSubcategory, subcategories, isLoading, onSubcategoryChange]);
@@ -38,8 +40,15 @@ const StatisticsContainer = ({
   console.log("StatisticsContainer - Available subcategories:", subcategories);
   console.log("StatisticsContainer - Current stats:", stats);
 
-  // Current subcategory data
-  const currentSubcategoryData = stats?.[activeSubcategory] || null;
+  // Fix for subcategory mapping - convert keys to match data structure
+  const normalizedSubcategory = activeSubcategory.replace(/-/g, '_');
+  
+  // Get current subcategory data - try both formats of keys (with dashes and with underscores)
+  const currentSubcategoryData = stats?.[activeSubcategory] || stats?.[normalizedSubcategory] || null;
+  
+  console.log("StatisticsContainer - Using subcategory key:", activeSubcategory);
+  console.log("StatisticsContainer - Normalized subcategory key:", normalizedSubcategory);
+  console.log("StatisticsContainer - Current subcategory data:", currentSubcategoryData);
 
   // If there's an error
   if (error) {

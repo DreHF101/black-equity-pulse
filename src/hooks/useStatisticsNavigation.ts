@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { getSubcategoriesForCategory } from "@/constants/statistics";
 
 export const useStatisticsNavigation = () => {
   const { category } = useParams<{ category: string }>();
@@ -12,7 +13,13 @@ export const useStatisticsNavigation = () => {
   useEffect(() => {
     if (category && category !== activeCategory) {
       setActiveCategory(category);
-      setActiveSubcategory("overview");
+      
+      // When category changes, reset to the first available subcategory
+      const availableSubcategories = getSubcategoriesForCategory(category);
+      const firstSubcategory = Object.keys(availableSubcategories)[0] || "overview";
+      setActiveSubcategory(firstSubcategory);
+      
+      console.log(`Category changed to ${category}, setting subcategory to ${firstSubcategory}`);
     }
   }, [category]);
 
@@ -21,6 +28,7 @@ export const useStatisticsNavigation = () => {
   };
 
   const handleSubcategoryChange = (subcategory: string) => {
+    console.log(`Changing subcategory from ${activeSubcategory} to ${subcategory}`);
     setActiveSubcategory(subcategory);
   };
 

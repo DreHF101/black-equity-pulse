@@ -23,6 +23,16 @@ const PieChartComponent = ({ data, colors }: PieChartComponentProps) => {
 
   // Add debug logging to check data being received
   console.log("PieChart receiving data:", data);
+  
+  // Validate data before rendering
+  if (!data || data.length === 0) {
+    console.warn("Empty or invalid data provided to PieChartComponent");
+    return (
+      <div className="h-full flex items-center justify-center text-gray-500">
+        No data available for this chart
+      </div>
+    );
+  }
 
   return (
     <ResponsiveContainer width="100%" height="100%">

@@ -21,6 +21,10 @@ export const useStatisticsData = (activeCategory: string) => {
         // Debug: Log the fetched data to verify structure
         console.log(`Fetched data for category: ${activeCategory}`, mockData);
         
+        if (Object.keys(mockData).length === 0) {
+          setError(`No data available for category: ${activeCategory}`);
+        }
+        
         // Add a small delay to simulate API fetch
         setTimeout(() => {
           setStats(mockData);
