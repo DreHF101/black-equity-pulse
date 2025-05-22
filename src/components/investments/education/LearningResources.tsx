@@ -114,7 +114,9 @@ const LearningResources = ({ resources }: LearningResourcesProps) => {
               </ul>
             </CardContent>
             <CardFooter>
-              <Button variant="outline" className="w-full">View All Tools</Button>
+              <Link to="/investments/tools" className="w-full">
+                <Button variant="outline" className="w-full">View All Tools</Button>
+              </Link>
             </CardFooter>
           </Card>
         </TabsContent>
