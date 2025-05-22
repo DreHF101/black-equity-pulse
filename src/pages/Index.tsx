@@ -1,8 +1,6 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import StatCard from "@/components/StatCard";
 import { ArrowUpRight, BarChart3, BookOpen, BriefcaseBusiness, Building2, GraduationCap, LineChart, PieChart, Scale, Wallet } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -49,8 +47,6 @@ const Index = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <Header />
-      
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-green-700 to-green-900 text-white py-16 px-6 md:px-8">
@@ -66,7 +62,7 @@ const Index = () => {
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button className="bg-white text-green-800 hover:bg-gray-100" size="lg" asChild>
-                    <Link to="/stats">Explore Statistics</Link>
+                    <Link to="/statistics">Explore Statistics</Link>
                   </Button>
                   <Button variant="outline" className="border-white text-white hover:bg-white/10" size="lg" asChild>
                     <Link to="/methodology">Our Methodology</Link>
@@ -183,8 +179,6 @@ const Index = () => {
           </div>
         </section>
       </main>
-      
-      <Footer />
     </div>
   );
 };

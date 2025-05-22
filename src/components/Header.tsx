@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu } from 'lucide-react';
@@ -16,7 +17,7 @@ const Header = () => {
           Black Community Stats
         </Link>
         
-        <nav className={`${isOpen ? 'flex' : 'hidden'} md:flex flex-col md:flex-row md:items-center gap-4 md:gap-6`}>
+        <nav className={`${isOpen ? 'flex absolute top-16 left-0 right-0 flex-col bg-white shadow-md z-50 p-4' : 'hidden'} md:flex md:static md:flex-row md:items-center md:shadow-none md:p-0 gap-4 md:gap-6`}>
           <Link to="/" className="text-gray-700 hover:text-green-700 transition-colors">
             Home
           </Link>
