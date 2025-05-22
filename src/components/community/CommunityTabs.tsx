@@ -37,7 +37,7 @@ const CommunityTabs = ({ activeTab, setActiveTab }: CommunityTabsProps) => {
       <TabsContent value="events" className="mt-6">
         <EventsTab />
         <div className="flex justify-center mt-8">
-          <Button asChild className="bg-green-700 hover:bg-green-800">
+          <Button asChild className="bg-green-700 hover:bg-green-800 text-white">
             <Link to="/events">
               View All Events <ArrowRight className="ml-2 h-4 w-4" />
             </Link>

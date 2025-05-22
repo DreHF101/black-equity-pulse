@@ -16,11 +16,11 @@ const EventsHero = () => {
             gatherings focused on building economic power within the Black community.
           </p>
           <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
-            <Button size="lg" className="bg-white text-green-800 hover:bg-gray-100">
+            <Button size="lg" className="bg-white text-green-800 hover:bg-gray-100 border-2 border-white">
               <Calendar className="mr-2 h-5 w-5" />
               View All Events
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-green-700">
+            <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-green-700">
               <Users className="mr-2 h-5 w-5" />
               Host an Event
             </Button>

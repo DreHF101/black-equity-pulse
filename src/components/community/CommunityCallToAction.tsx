@@ -11,10 +11,10 @@ const CommunityCallToAction = () => {
         collective action, education, and strategic investment in our communities.
       </p>
       <div className="flex flex-col sm:flex-row justify-center gap-4">
-        <Button size="lg" className="bg-green-700 hover:bg-green-800">
+        <Button size="lg" className="bg-green-700 hover:bg-green-800 text-white">
           Join Our Community <ArrowRight className="ml-2 h-5 w-5" />
         </Button>
-        <Button size="lg" variant="outline" className="border-green-700 text-green-700 hover:bg-green-50">
+        <Button size="lg" variant="outline" className="border-2 border-green-700 text-green-700 hover:bg-green-50">
           Learn About Investing
         </Button>
       </div>
