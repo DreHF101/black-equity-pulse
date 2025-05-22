@@ -19,7 +19,8 @@ import {
   Briefcase, 
   Mail, 
   Users, 
-  Calendar 
+  Calendar,
+  MessageSquare
 } from "lucide-react";
 
 const MainNavigation = () => {
@@ -79,6 +80,14 @@ const MainNavigation = () => {
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               <Users className="mr-2 h-4 w-4" />
               Community
+            </NavigationMenuLink>
+          </Link>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <Link to="/forum">
+            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+              <MessageSquare className="mr-2 h-4 w-4" />
+              Forum
             </NavigationMenuLink>
           </Link>
         </NavigationMenuItem>

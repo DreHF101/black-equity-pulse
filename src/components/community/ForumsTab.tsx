@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 // Forum data for the community page
 const discussionForums = [
@@ -59,16 +60,20 @@ const ForumsTab = () => {
             <div className="text-sm text-gray-500">
               <span className="font-medium">{forum.posts}</span> posts • <span className="font-medium">{forum.members}</span> members
             </div>
-            <Button variant="outline" className="text-green-700 border-green-700 hover:bg-green-50">
-              View Forum
+            <Button variant="outline" className="text-green-700 border-green-700 hover:bg-green-50" asChild>
+              <Link to={`/forum/${forum.id}`}>
+                View Forum
+              </Link>
             </Button>
           </CardFooter>
         </Card>
       ))}
       
       <div className="flex justify-center mt-4">
-        <Button className="bg-green-700 hover:bg-green-800">
-          View All Forums <ArrowRight className="ml-2 h-4 w-4" />
+        <Button className="bg-green-700 hover:bg-green-800" asChild>
+          <Link to="/forum">
+            View All Forums <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
         </Button>
       </div>
     </div>

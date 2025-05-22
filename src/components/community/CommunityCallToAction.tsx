@@ -1,6 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const CommunityCallToAction = () => {
   return (
@@ -11,11 +12,15 @@ const CommunityCallToAction = () => {
         collective action, education, and strategic investment in our communities.
       </p>
       <div className="flex flex-col sm:flex-row justify-center gap-4">
-        <Button variant="green" size="lg">
-          Join Our Community <ArrowRight className="ml-2 h-5 w-5" />
+        <Button variant="green" size="lg" asChild>
+          <Link to="/forum">
+            Join Our Forums <ArrowRight className="ml-2 h-5 w-5" />
+          </Link>
         </Button>
-        <Button variant="greenOutline" size="lg">
-          Learn About Investing
+        <Button variant="greenOutline" size="lg" asChild>
+          <Link to="/investments">
+            Learn About Investing
+          </Link>
         </Button>
       </div>
     </div>
