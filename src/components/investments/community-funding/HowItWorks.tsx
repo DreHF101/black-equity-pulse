@@ -40,7 +40,7 @@ const HowItWorks = () => {
         </div>
         
         <div className="mt-8 text-center">
-          <Link to="/investments/invest-now">
+          <Link to="/investments/submit-project">
             <Button className="bg-green-700 hover:bg-green-800">
               Submit Your Project
             </Button>
