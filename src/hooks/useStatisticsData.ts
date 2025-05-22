@@ -17,6 +17,17 @@ const getDataKeyForSubcategory = (category: string, subcategory: string): string
     }
   }
   
+  // Mapping for employment category
+  if (category === 'employment') {
+    switch (subcategory) {
+      case 'overview': return 'unemployment-rates'; // Default to unemployment rates for overview
+      case 'unemployment': return 'unemployment-rates';
+      case 'wage_gaps': return 'wage-disparities';
+      case 'occupation': return 'occupation-distribution';
+      default: return subcategory.replace(/_/g, '-');
+    }
+  }
+  
   // For other categories, handle similar mappings if needed
   return subcategory.replace(/-/g, '_').replace(/_/g, '-');
 };
