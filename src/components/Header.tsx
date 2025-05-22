@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
@@ -26,6 +27,7 @@ const Header = () => {
             <Link to="/methodology" className="nav-link">Methodology</Link>
             <Link to="/reports" className="nav-link">Reports</Link>
             <Link to="/investments" className="nav-link">Investments</Link>
+            <Link to="/newsletter" className="nav-link">Newsletter</Link>
             <Link to="/about" className="nav-link">About</Link>
           </nav>
           
@@ -51,6 +53,7 @@ const Header = () => {
             <Link to="/methodology" className="nav-link block" onClick={toggleMenu}>Methodology</Link>
             <Link to="/reports" className="nav-link block" onClick={toggleMenu}>Reports</Link>
             <Link to="/investments" className="nav-link block" onClick={toggleMenu}>Investments</Link>
+            <Link to="/newsletter" className="nav-link block" onClick={toggleMenu}>Newsletter</Link>
             <Link to="/about" className="nav-link block" onClick={toggleMenu}>About</Link>
           </nav>
         </div>
