@@ -33,12 +33,15 @@ const StatisticChart = ({ chartData }: StatisticChartProps) => {
         // Set default name if it's null or undefined
         const datasetNameOrDefault = dataset.name ?? 'Unnamed Series';
         
-        // Type check for MaxDepthReached, with strict null checking
+        // Type check for MaxDepthReached with strict null checking
+        // First check if it's an object and not null
         const isObject = typeof datasetNameOrDefault === 'object' && datasetNameOrDefault !== null;
+        
+        // Then check if it has the _type property and it's MaxDepthReached
         const isMaxDepthReached = isObject && 
-                               '_type' in datasetNameOrDefault && 
-                               (datasetNameOrDefault as any)._type === 'MaxDepthReached';
-                               
+          '_type' in datasetNameOrDefault && 
+          (datasetNameOrDefault as any)._type === 'MaxDepthReached';
+        
         // Set appropriate name based on checks
         const name = isMaxDepthReached ? 'Data Series' : datasetNameOrDefault;
           
