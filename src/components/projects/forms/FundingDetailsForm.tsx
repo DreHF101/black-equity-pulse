@@ -9,7 +9,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Separator } from "@/components/ui/separator";
-import { Slider } from "@/components/ui/slider";
 import {
   Select,
   SelectContent,
@@ -18,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ProjectFormValues } from "../ProjectFormSchema";
+import { SliderField } from "./SliderField";
 
 interface FundingDetailsFormProps {
   form: UseFormReturn<ProjectFormValues>;
@@ -43,56 +43,30 @@ export function FundingDetailsForm({
         </p>
       </div>
       
-      <FormField
-        control={form.control}
+      <SliderField
+        form={form}
         name="fundingGoal"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>Funding Goal: ${fundingGoal.toLocaleString()}</FormLabel>
-            <FormControl>
-              <Slider
-                defaultValue={[50000]}
-                min={5000}
-                max={1000000}
-                step={1000}
-                onValueChange={(value) => {
-                  setFundingGoal(value[0]);
-                  field.onChange(value[0]);
-                }}
-              />
-            </FormControl>
-            <FormDescription>
-              Set your fundraising target between $5,000 and $1,000,000
-            </FormDescription>
-            <FormMessage />
-          </FormItem>
-        )}
+        label="Funding Goal"
+        description="Set your fundraising target between $5,000 and $1,000,000"
+        min={5000}
+        max={1000000}
+        step={1000}
+        value={fundingGoal}
+        setValue={setFundingGoal}
+        formatValue={(value) => `$${value.toLocaleString()}`}
       />
       
-      <FormField
-        control={form.control}
+      <SliderField
+        form={form}
         name="minInvestment"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>Minimum Investment: ${minInvestment}</FormLabel>
-            <FormControl>
-              <Slider
-                defaultValue={[500]}
-                min={100}
-                max={10000}
-                step={50}
-                onValueChange={(value) => {
-                  setMinInvestment(value[0]);
-                  field.onChange(value[0]);
-                }}
-              />
-            </FormControl>
-            <FormDescription>
-              The minimum amount someone can invest in your project
-            </FormDescription>
-            <FormMessage />
-          </FormItem>
-        )}
+        label="Minimum Investment"
+        description="The minimum amount someone can invest in your project"
+        min={100}
+        max={10000}
+        step={50}
+        value={minInvestment}
+        setValue={setMinInvestment}
+        formatValue={(value) => `$${value}`}
       />
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
