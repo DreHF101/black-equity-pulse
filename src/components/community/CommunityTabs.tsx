@@ -1,9 +1,11 @@
 
+import { Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { MessageSquare, Calendar, BookOpen } from "lucide-react";
+import { MessageSquare, Calendar, BookOpen, ArrowRight } from "lucide-react";
 import ForumsTab from "./ForumsTab";
 import EventsTab from "./EventsTab";
 import ResourcesTab from "./ResourcesTab";
+import { Button } from "@/components/ui/button";
 
 interface CommunityTabsProps {
   activeTab: string;
@@ -34,6 +36,13 @@ const CommunityTabs = ({ activeTab, setActiveTab }: CommunityTabsProps) => {
       
       <TabsContent value="events" className="mt-6">
         <EventsTab />
+        <div className="flex justify-center mt-8">
+          <Button asChild className="bg-green-700 hover:bg-green-800">
+            <Link to="/events">
+              View All Events <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
       </TabsContent>
       
       <TabsContent value="resources" className="mt-6">

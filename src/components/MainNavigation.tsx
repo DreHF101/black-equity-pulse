@@ -10,7 +10,17 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
-import { Home, BookOpen, LineChart, Database, Info, Briefcase, Mail, Users } from "lucide-react";
+import { 
+  Home, 
+  BookOpen, 
+  LineChart, 
+  Database, 
+  Info, 
+  Briefcase, 
+  Mail, 
+  Users, 
+  Calendar 
+} from "lucide-react";
 
 const MainNavigation = () => {
   return (
@@ -69,6 +79,14 @@ const MainNavigation = () => {
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               <Users className="mr-2 h-4 w-4" />
               Community
+            </NavigationMenuLink>
+          </Link>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <Link to="/events">
+            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+              <Calendar className="mr-2 h-4 w-4" />
+              Events
             </NavigationMenuLink>
           </Link>
         </NavigationMenuItem>
