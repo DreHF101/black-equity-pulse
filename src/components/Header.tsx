@@ -45,6 +45,12 @@ const Header = () => {
             Statistics
           </Link>
           <Link 
+            to="/investments" 
+            className={`${isActive('/investments') ? 'text-white font-medium' : 'text-gray-300'} hover:text-white transition-colors`}
+          >
+            Investments
+          </Link>
+          <Link 
             to="/methodology" 
             className={`${isActive('/methodology') ? 'text-white font-medium' : 'text-gray-300'} hover:text-white transition-colors`}
           >
