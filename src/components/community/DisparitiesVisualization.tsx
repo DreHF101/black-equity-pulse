@@ -1,11 +1,12 @@
 
 import StatisticChart from "@/components/charts/StatisticChart";
-import { getMockDataForCategory } from "@/utils/statistics";
+import { getMockCrimeData, getMockDataForCategory } from "@/utils/statistics";
 
-const DisparitiessVisualization = () => {
-  // Mock chart data for community impact
+const DisparitiesVisualization = () => {
+  // Use getMockDataForCategory to get the crime data
   const crimeData = getMockDataForCategory("crime");
-  const policeStopsChart = crimeData.charts?.find(chart => chart.title?.includes("Police Stops"));
+  // Find the police stops chart in the flattened charts array from getMockCrimeData
+  const policeStopsChart = getMockCrimeData().charts?.find(chart => chart.title?.includes("Police Stops"));
   
   return (
     <div className="mb-16">
@@ -32,4 +33,4 @@ const DisparitiessVisualization = () => {
   );
 };
 
-export default DisparitiessVisualization;
+export default DisparitiesVisualization;
