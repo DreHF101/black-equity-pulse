@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Link } from "react-router-dom";
 
 export interface Article {
   title: string;
@@ -61,7 +62,9 @@ const LearningResources = ({ resources }: LearningResourcesProps) => {
               </ul>
             </CardContent>
             <CardFooter>
-              <Button variant="outline" className="w-full">View All Articles</Button>
+              <Link to="/investments/articles" className="w-full">
+                <Button variant="outline" className="w-full">View All Articles</Button>
+              </Link>
             </CardFooter>
           </Card>
         </TabsContent>
