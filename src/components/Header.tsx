@@ -1,34 +1,36 @@
-
-import { Button } from "./ui/button";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Menu } from 'lucide-react';
 
 const Header = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setIsOpen(!isOpen);
+  };
+
   return (
-    <header className="bg-black text-white py-4 px-6 md:px-8 shadow-md">
-      <div className="container mx-auto flex justify-between items-center">
-        <Link to="/" className="flex items-center gap-2">
-          <h1 className="text-xl md:text-2xl font-bold">Black Equity Pulse</h1>
+    <header className="border-b">
+      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
+        <Link to="/" className="text-2xl font-bold text-green-700">
+          Black Community Stats
         </Link>
         
-        <nav>
-          <ul className="flex items-center gap-4 md:gap-6">
-            <li>
-              <Link to="/" className="hover:text-gray-300 transition-colors">
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link to="/about" className="hover:text-gray-300 transition-colors">
-                About
-              </Link>
-            </li>
-            <li>
-              <Button className="bg-green-600 hover:bg-green-700" asChild>
-                <Link to="/contribute">Contribute</Link>
-              </Button>
-            </li>
-          </ul>
+        <nav className={`${isOpen ? 'flex' : 'hidden'} md:flex flex-col md:flex-row md:items-center gap-4 md:gap-6`}>
+          <Link to="/" className="text-gray-700 hover:text-green-700 transition-colors">
+            Home
+          </Link>
+          <Link to="/statistics" className="text-gray-700 hover:text-green-700 transition-colors">
+            Statistics
+          </Link>
+          <Link to="/methodology" className="text-gray-700 hover:text-green-700 transition-colors">
+            Methodology
+          </Link>
         </nav>
+        
+        <button onClick={toggleMenu} className="md:hidden text-gray-600 hover:text-gray-800 focus:outline-none">
+          <Menu className="h-6 w-6" />
+        </button>
       </div>
     </header>
   );
