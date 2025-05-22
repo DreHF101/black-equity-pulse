@@ -30,17 +30,17 @@ const StatisticChart = ({ chartData }: StatisticChartProps) => {
     data: {
       ...chartData.data,
       datasets: chartData.data.datasets.map(dataset => {
-        // Handle name being a MaxDepthReached object or null/undefined with safe checks
-        // Use null coalescing to ensure datasetName is never null
-        const datasetName: string = dataset.name ?? 'Unnamed Series';
+        // Set default name if it's null or undefined
+        const datasetNameOrDefault = dataset.name ?? 'Unnamed Series';
         
-        // Explicitly check if datasetName is an object and has the _type property
-        const isMaxDepthReached = typeof datasetName === 'object' && 
-                    datasetName !== null &&
-                    '_type' in datasetName && 
-                    (datasetName as any)._type === 'MaxDepthReached';
-                    
-        const name = isMaxDepthReached ? 'Data Series' : datasetName;
+        // Type check for MaxDepthReached, with strict null checking
+        const isObject = typeof datasetNameOrDefault === 'object' && datasetNameOrDefault !== null;
+        const isMaxDepthReached = isObject && 
+                               '_type' in datasetNameOrDefault && 
+                               (datasetNameOrDefault as any)._type === 'MaxDepthReached';
+                               
+        // Set appropriate name based on checks
+        const name = isMaxDepthReached ? 'Data Series' : datasetNameOrDefault;
           
         // Handle data being a MaxDepthReached object with proper type checking
         let data: number[] = [];
