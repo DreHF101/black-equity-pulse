@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { FileText } from "lucide-react";
 
 const archiveItems = [
@@ -66,12 +67,13 @@ const NewsletterArchive = () => {
             <CardContent>
               <div className="flex flex-wrap gap-2">
                 {item.topics.map((topic, index) => (
-                  <span 
+                  <Badge 
                     key={index}
-                    className="px-2 py-1 bg-green-50 text-green-700 text-xs rounded-full"
+                    variant="outline" 
+                    className="bg-green-50 text-green-700 hover:bg-green-100"
                   >
                     {topic}
-                  </span>
+                  </Badge>
                 ))}
               </div>
             </CardContent>
