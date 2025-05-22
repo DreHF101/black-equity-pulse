@@ -17,6 +17,7 @@ import AllVideos from "./pages/AllVideos";
 import AllTools from "./pages/AllTools";
 import InvestNow from "./pages/InvestNow";
 import SubmitProject from "./pages/SubmitProject";
+import DataSources from "./pages/DataSources";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -42,6 +43,7 @@ function App() {
             <Route path="/investments/invest-now" element={<InvestNow />} />
             <Route path="/investments/submit-project" element={<SubmitProject />} />
             <Route path="/reports/:reportId" element={<Reports />} />
+            <Route path="/sources" element={<DataSources />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

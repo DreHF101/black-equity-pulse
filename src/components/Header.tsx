@@ -1,78 +1,60 @@
-
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu } from 'lucide-react';
-import { Button } from "./ui/button";
+import { Link } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 
 const Header = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-  
-  // Check if the current path matches the link
-  const isActive = (path: string) => {
-    return location.pathname === path || 
-           (path !== '/' && location.pathname.startsWith(path));
+    setIsMenuOpen(!isMenuOpen);
   };
 
   return (
-    <header className="bg-black text-white">
-      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
-        <Link to="/" className="text-2xl font-bold text-white">
-          Black Equity Pulse
-        </Link>
-        
-        <nav className={`${isOpen ? 'flex absolute top-16 left-0 right-0 flex-col bg-black shadow-md z-50 p-4' : 'hidden'} md:flex md:static md:flex-row md:items-center md:shadow-none md:p-0 gap-4 md:gap-6`}>
-          <Link 
-            to="/" 
-            className={`${isActive('/') ? 'text-white font-medium' : 'text-gray-300'} hover:text-white transition-colors`}
-          >
-            Home
-          </Link>
-          <Link 
-            to="/about" 
-            className={`${isActive('/about') ? 'text-white font-medium' : 'text-gray-300'} hover:text-white transition-colors`}
-          >
-            About
-          </Link>
-          <Link 
-            to="/statistics" 
-            className={`${isActive('/statistics') ? 'text-white font-medium' : 'text-gray-300'} hover:text-white transition-colors`}
-          >
-            Statistics
-          </Link>
-          <Link 
-            to="/investments" 
-            className={`${isActive('/investments') ? 'text-white font-medium' : 'text-gray-300'} hover:text-white transition-colors`}
-          >
-            Investments
-          </Link>
-          <Link 
-            to="/methodology" 
-            className={`${isActive('/methodology') ? 'text-white font-medium' : 'text-gray-300'} hover:text-white transition-colors`}
-          >
-            Methodology
-          </Link>
-          <Link 
-            to="/reports" 
-            className={`${isActive('/reports') ? 'text-white font-medium' : 'text-gray-300'} hover:text-white transition-colors`}
-          >
-            Reports
-          </Link>
-        </nav>
-        
-        <div className="flex items-center gap-3">
-          <Button className="hidden md:flex bg-green-600 hover:bg-green-700 text-white" asChild>
-            <Link to="/contribute">Contribute</Link>
-          </Button>
-          <button onClick={toggleMenu} className="md:hidden text-white focus:outline-none">
-            <Menu className="h-6 w-6" />
-          </button>
+    <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div className="container mx-auto px-4">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center">
+            <Link to="/" className="flex items-center">
+              <span className="text-xl font-bold text-green-700">BlackStats</span>
+            </Link>
+          </div>
+
+          <nav className="hidden md:flex space-x-8">
+            <Link to="/" className="nav-link">Home</Link>
+            <Link to="/statistics" className="nav-link">Statistics</Link>
+            <Link to="/sources" className="nav-link">Data Sources</Link>
+            <Link to="/methodology" className="nav-link">Methodology</Link>
+            <Link to="/reports" className="nav-link">Reports</Link>
+            <Link to="/investments" className="nav-link">Investments</Link>
+            <Link to="/about" className="nav-link">About</Link>
+          </nav>
+          
+          <div className="md:hidden">
+            <button onClick={toggleMenu} className="text-gray-600 hover:text-gray-800 focus:outline-none">
+              {isMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="bg-gray-50 border-b border-gray-200 md:hidden">
+          <nav className="px-4 py-3 flex flex-col space-y-3">
+            <Link to="/" className="nav-link block" onClick={toggleMenu}>Home</Link>
+            <Link to="/statistics" className="nav-link block" onClick={toggleMenu}>Statistics</Link>
+            <Link to="/sources" className="nav-link block" onClick={toggleMenu}>Data Sources</Link>
+            <Link to="/methodology" className="nav-link block" onClick={toggleMenu}>Methodology</Link>
+            <Link to="/reports" className="nav-link block" onClick={toggleMenu}>Reports</Link>
+            <Link to="/investments" className="nav-link block" onClick={toggleMenu}>Investments</Link>
+            <Link to="/about" className="nav-link block" onClick={toggleMenu}>About</Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 };
