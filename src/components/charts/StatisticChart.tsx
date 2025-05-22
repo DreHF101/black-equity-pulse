@@ -30,15 +30,18 @@ const StatisticChart = ({ chartData }: StatisticChartProps) => {
     data: {
       ...chartData.data,
       datasets: chartData.data.datasets.map(dataset => {
-        // Handle name being a MaxDepthReached object
-        const name = typeof dataset.name === 'object' && dataset.name._type === 'MaxDepthReached'
+        // Handle name being a MaxDepthReached object or null/undefined
+        const name = dataset.name && typeof dataset.name === 'object' && 
+                    '_type' in dataset.name && dataset.name._type === 'MaxDepthReached'
           ? 'Data Series'
-          : dataset.name;
+          : dataset.name || 'Unnamed Series';
           
         // Handle data being a MaxDepthReached object
-        const data = typeof dataset.data === 'object' && dataset.data._type === 'MaxDepthReached'
-          ? chartData.data.labels.map(() => Math.floor(Math.random() * 100)) // Fallback to random data
-          : dataset.data;
+        const data = Array.isArray(dataset.data) ? dataset.data : 
+                    (typeof dataset.data === 'object' && dataset.data && 
+                     '_type' in dataset.data && dataset.data._type === 'MaxDepthReached'
+                     ? chartData.data.labels.map(() => Math.floor(Math.random() * 100)) // Fallback to random data
+                     : []);
           
         return {
           ...dataset,

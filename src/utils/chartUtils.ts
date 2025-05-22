@@ -19,7 +19,7 @@ export const formatDataForRecharts = (chartData: any) => {
       
       // Handle the case where the data property might be a MaxDepthReached object
       const dataValue = datasets[0].data[index];
-      const value = typeof dataValue === 'object' && dataValue._type === 'MaxDepthReached' 
+      const value = typeof dataValue === 'object' && dataValue !== null && '_type' in dataValue && dataValue._type === 'MaxDepthReached' 
         ? 0 
         : dataValue;
         
@@ -37,14 +37,14 @@ export const formatDataForRecharts = (chartData: any) => {
       let datasetName = dataset.name;
       
       // Handle the case where name might be a MaxDepthReached object
-      if (typeof datasetName === 'object' && datasetName._type === 'MaxDepthReached') {
+      if (typeof datasetName === 'object' && datasetName !== null && '_type' in datasetName && datasetName._type === 'MaxDepthReached') {
         datasetName = `Series ${i}`;
       }
       
       // Handle the case where data might be a MaxDepthReached object
       if (dataset && datasetName && dataset.data) {
         const dataValue = dataset.data[i];
-        dataPoint[datasetName] = typeof dataValue === 'object' && dataValue._type === 'MaxDepthReached' 
+        dataPoint[datasetName] = typeof dataValue === 'object' && dataValue !== null && '_type' in dataValue && dataValue._type === 'MaxDepthReached' 
           ? 0 
           : dataValue;
       }
