@@ -57,7 +57,7 @@ export const defaultFormValues: ProjectFormValues = {
   duration: "",
   teamSize: 1,
   impact: "",
-  riskLevel: "Medium" as const,
+  riskLevel: "Medium",
   investmentType: "",
   contactName: "",
   contactEmail: "",
