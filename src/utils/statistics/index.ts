@@ -1,5 +1,5 @@
 
-import { getCrimeData } from "./crimeData";
+import { getMockCrimeData as getCrimeData } from "./crimeData";
 import { getMockEducationData } from './educationData';
 import { getMockEmploymentData } from './employmentData';
 import { getMockHousingData } from './housingData';
