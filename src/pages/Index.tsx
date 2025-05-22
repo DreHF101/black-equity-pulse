@@ -32,7 +32,7 @@ const Index = () => {
       icon: <Building2 />
     },
     {
-      id: "justice",
+      id: "crime",
       title: "Criminal Justice",
       description: "Arrest rates, sentencing disparities, incarceration patterns, and police interactions.",
       icon: <Scale />
@@ -49,7 +49,7 @@ const Index = () => {
     <div className="flex flex-col min-h-screen">
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-green-700 to-green-900 text-white py-16 px-6 md:px-8">
+        <section className="bg-green-700 text-white py-16 px-6 md:px-8">
           <div className="container mx-auto max-w-6xl">
             <div className="flex flex-col md:flex-row gap-8 items-center">
               <div className="md:w-2/3">
