@@ -21,7 +21,17 @@ export const useStatisticsNavigation = () => {
       
       console.log(`Category changed to ${category}, setting subcategory to ${firstSubcategory}`);
     }
-  }, [category]);
+  }, [category, activeCategory]);
+
+  // Initialize with the overview subcategory
+  useEffect(() => {
+    if (activeCategory && activeSubcategory === "") {
+      const availableSubcategories = getSubcategoriesForCategory(activeCategory);
+      const firstSubcategory = Object.keys(availableSubcategories)[0] || "overview";
+      setActiveSubcategory(firstSubcategory);
+      console.log(`Initializing subcategory to ${firstSubcategory}`);
+    }
+  }, [activeCategory, activeSubcategory]);
 
   const handleCategoryChange = (newCategory: string) => {
     navigate(`/stats/${newCategory}`);

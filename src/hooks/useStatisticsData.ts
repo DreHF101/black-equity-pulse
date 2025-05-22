@@ -3,6 +3,24 @@ import { useState, useEffect } from "react";
 import { getMockDataForCategory } from "@/utils/statistics";
 import { getSubcategoriesForCategory } from "@/constants/statistics";
 
+// Map subcategory keys to actual data keys
+const getDataKeyForSubcategory = (category: string, subcategory: string): string => {
+  // Mapping for education category
+  if (category === 'education') {
+    switch (subcategory) {
+      case 'overview': return 'graduation-rates'; // Default to graduation rates for overview
+      case 'graduation': return 'graduation-rates';
+      case 'attainment': return 'educational-attainment';
+      case 'funding': return 'school-funding';
+      case 'college': return 'college-debt';
+      default: return subcategory;
+    }
+  }
+  
+  // For other categories, handle similar mappings if needed
+  return subcategory.replace(/-/g, '_').replace(/_/g, '-');
+};
+
 export const useStatisticsData = (activeCategory: string) => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [stats, setStats] = useState<any>({});
@@ -47,6 +65,7 @@ export const useStatisticsData = (activeCategory: string) => {
     stats,
     isLoading,
     error,
-    subcategories
+    subcategories,
+    getDataKeyForSubcategory
   };
 };

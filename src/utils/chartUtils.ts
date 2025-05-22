@@ -16,9 +16,16 @@ export const formatDataForRecharts = (chartData: any) => {
         console.warn("Invalid dataset structure for pie chart");
         return { name: label, value: 0 };
       }
+      
+      // Handle the case where the data property might be a MaxDepthReached object
+      const dataValue = datasets[0].data[index];
+      const value = typeof dataValue === 'object' && dataValue._type === 'MaxDepthReached' 
+        ? 0 
+        : dataValue;
+        
       return {
         name: label,
-        value: datasets[0].data[index]
+        value: value
       };
     });
   }
@@ -27,8 +34,19 @@ export const formatDataForRecharts = (chartData: any) => {
   return labels.map((label: string, i: number) => {
     const dataPoint: Record<string, any> = { name: label };
     datasets.forEach((dataset: any) => {
-      if (dataset && dataset.name && dataset.data) {
-        dataPoint[dataset.name] = dataset.data[i];
+      let datasetName = dataset.name;
+      
+      // Handle the case where name might be a MaxDepthReached object
+      if (typeof datasetName === 'object' && datasetName._type === 'MaxDepthReached') {
+        datasetName = `Series ${i}`;
+      }
+      
+      // Handle the case where data might be a MaxDepthReached object
+      if (dataset && datasetName && dataset.data) {
+        const dataValue = dataset.data[i];
+        dataPoint[datasetName] = typeof dataValue === 'object' && dataValue._type === 'MaxDepthReached' 
+          ? 0 
+          : dataValue;
       }
     });
     return dataPoint;

@@ -19,7 +19,7 @@ const StatisticsContainer = ({
   onSubcategoryChange
 }: StatisticsContainerProps) => {
   // Custom hook to fetch and manage statistics data
-  const { isLoading, stats, subcategories, error } = useStatisticsData(activeCategory);
+  const { isLoading, stats, subcategories, error, getDataKeyForSubcategory } = useStatisticsData(activeCategory);
 
   // Set a default subcategory if the current one doesn't exist for this category
   useEffect(() => {
@@ -40,14 +40,13 @@ const StatisticsContainer = ({
   console.log("StatisticsContainer - Available subcategories:", subcategories);
   console.log("StatisticsContainer - Current stats:", stats);
 
-  // Fix for subcategory mapping - convert keys to match data structure
-  const normalizedSubcategory = activeSubcategory.replace(/-/g, '_');
+  // Map the subcategory to the correct data key
+  const dataKey = getDataKeyForSubcategory(activeCategory, activeSubcategory);
+  console.log("StatisticsContainer - Mapped data key:", dataKey);
   
-  // Get current subcategory data - try both formats of keys (with dashes and with underscores)
-  const currentSubcategoryData = stats?.[activeSubcategory] || stats?.[normalizedSubcategory] || null;
+  // Get current subcategory data using the mapped key
+  const currentSubcategoryData = stats?.[dataKey] || null;
   
-  console.log("StatisticsContainer - Using subcategory key:", activeSubcategory);
-  console.log("StatisticsContainer - Normalized subcategory key:", normalizedSubcategory);
   console.log("StatisticsContainer - Current subcategory data:", currentSubcategoryData);
 
   // If there's an error
