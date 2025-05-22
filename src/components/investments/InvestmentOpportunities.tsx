@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
 import { ArrowRight, DollarSign, TrendingUp, BriefcaseBusiness } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const InvestmentOpportunities = () => {
   const sectors = [
@@ -168,9 +169,11 @@ const InvestmentOpportunities = () => {
               </div>
             </CardContent>
             <CardFooter>
-              <Button variant="outline" className="w-full flex justify-between items-center">
-                <span>View Details</span>
-                <ArrowRight className="h-4 w-4" />
+              <Button variant="outline" className="w-full flex justify-between items-center" asChild>
+                <Link to={`/investments/${opportunity.id}`}>
+                  <span>View Details</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </Button>
             </CardFooter>
           </Card>
