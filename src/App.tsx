@@ -22,6 +22,7 @@ import Newsletter from "./pages/Newsletter";
 import NewsletterDetail from "./pages/NewsletterDetail";
 import NewsletterFullArchive from "./pages/NewsletterFullArchive";
 import Contribute from "./pages/Contribute";
+import Community from "./pages/Community";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -47,6 +48,7 @@ function App() {
             <Route path="/investments/invest-now" element={<InvestNow />} />
             <Route path="/investments/submit-project" element={<SubmitProject />} />
             <Route path="/contribute" element={<Contribute />} />
+            <Route path="/community" element={<Community />} />
             <Route path="/reports/:reportId" element={<Reports />} />
             <Route path="/sources" element={<DataSources />} />
             <Route path="/newsletter" element={<Newsletter />} />

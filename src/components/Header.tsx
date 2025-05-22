@@ -66,6 +66,7 @@ const Header = () => {
             <Link to="/methodology" className="block py-2 text-gray-800 hover:text-green-700" onClick={toggleMenu}>Methodology</Link>
             <Link to="/reports" className="block py-2 text-gray-800 hover:text-green-700" onClick={toggleMenu}>Reports</Link>
             <Link to="/investments" className="block py-2 text-gray-800 hover:text-green-700" onClick={toggleMenu}>Investments</Link>
+            <Link to="/community" className="block py-2 text-gray-800 hover:text-green-700" onClick={toggleMenu}>Community</Link>
             <Link to="/newsletter" className="block py-2 text-gray-800 hover:text-green-700" onClick={toggleMenu}>Newsletter</Link>
             <Link to="/about" className="block py-2 text-gray-800 hover:text-green-700" onClick={toggleMenu}>About</Link>
             <div className="pt-2">
