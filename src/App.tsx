@@ -20,31 +20,39 @@ import SubmitProject from './pages/SubmitProject';
 import Volunteer from './pages/Contribute';
 import Startups from './pages/Investments';
 import EducationSponsorship from './pages/EducationSponsorship';
+import MainHeader from './components/MainHeader';
+import Footer from './components/Footer';
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/statistics" element={<Statistics />} />
-        <Route path="/investments" element={<Investments />} />
-        <Route path="/newsletter" element={<Newsletter />} />
-        <Route path="/community" element={<Community />} />
-        <Route path="/contribute" element={<Contribute />} />
-        <Route path="/investments?tab=education" element={<FinancialEducation />} />
-        <Route path="/investments?tab=funding" element={<InvestmentOpportunities />} />
-        <Route path="/investments?tab=community-fund" element={<CommunityFund />} />
-        <Route path="/investments?tab=equity-crowdfunding" element={<EquityCrowdfunding />} />
-        <Route path="/direct-investment" element={<DirectInvestment />} />
-        <Route path="/explore-funds" element={<ExploreFunds />} />
-        <Route path="/events" element={<Events />} />
-        <Route path="/forum" element={<Forum />} />
-        <Route path="/submit-project" element={<SubmitProject />} />
-        <Route path="/volunteer" element={<Volunteer />} />
-        <Route path="/investments/startups" element={<Startups />} />
-        <Route path="/education-sponsorship" element={<EducationSponsorship />} />
-      </Routes>
+      <div className="flex flex-col min-h-screen">
+        <MainHeader />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/statistics" element={<Statistics />} />
+            <Route path="/investments" element={<Investments />} />
+            <Route path="/newsletter" element={<Newsletter />} />
+            <Route path="/community" element={<Community />} />
+            <Route path="/contribute" element={<Contribute />} />
+            <Route path="/investments?tab=education" element={<FinancialEducation />} />
+            <Route path="/investments?tab=funding" element={<InvestmentOpportunities />} />
+            <Route path="/investments?tab=community-fund" element={<CommunityFund />} />
+            <Route path="/investments?tab=equity-crowdfunding" element={<EquityCrowdfunding />} />
+            <Route path="/direct-investment" element={<DirectInvestment />} />
+            <Route path="/explore-funds" element={<ExploreFunds />} />
+            <Route path="/events" element={<Events />} />
+            <Route path="/forum" element={<Forum />} />
+            <Route path="/submit-project" element={<SubmitProject />} />
+            <Route path="/volunteer" element={<Volunteer />} />
+            <Route path="/investments/startups" element={<Startups />} />
+            <Route path="/education-sponsorship" element={<EducationSponsorship />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
