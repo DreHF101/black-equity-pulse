@@ -61,28 +61,28 @@ const DesktopNavigation = () => {
     <NavigationMenu className="mx-auto">
       <NavigationMenuList className="flex">
         {navigationItems.map((item) => (
-          <NavigationMenuItem key={item.title} className="relative">
-            {item.subItems.length > 0 ? (
+          <NavigationMenuItem key={item.label} className="relative">
+            {item.subItems && item.subItems.length > 0 ? (
               <>
                 <NavigationMenuTrigger className={cn(
                   "h-14 px-4 text-base",
                   location.pathname.startsWith(item.href) && "text-green-700"
                 )}>
-                  {item.title}
+                  {item.label}
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="absolute left-0 top-full w-auto">
                   <ul className="grid w-[240px] gap-1 p-3 bg-white rounded-md shadow-lg">
                     {item.subItems.map((subItem) => {
-                      const Icon = getIcon(subItem.title);
+                      const Icon = getIcon(subItem.label);
                       return (
-                        <li key={subItem.title}>
+                        <li key={subItem.label}>
                           <NavigationMenuLink asChild>
                             <Link
                               to={subItem.href}
                               className="flex items-center gap-2 rounded-md p-3 text-sm leading-none hover:bg-accent hover:text-accent-foreground"
                             >
                               <Icon className="h-4 w-4 text-gray-500" />
-                              <span>{subItem.title}</span>
+                              <span>{subItem.label}</span>
                             </Link>
                           </NavigationMenuLink>
                         </li>
@@ -99,7 +99,7 @@ const DesktopNavigation = () => {
                   location.pathname === item.href ? "text-green-700" : "hover:text-green-700"
                 )}
               >
-                {item.title}
+                {item.label}
               </Link>
             )}
           </NavigationMenuItem>
