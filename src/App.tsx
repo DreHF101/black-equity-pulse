@@ -36,6 +36,11 @@ import TermSheets from "./pages/resources/TermSheets";
 import CrowdfundingGuide from "./pages/resources/CrowdfundingGuide";
 import DueDiligence from "./pages/resources/DueDiligence";
 
+// Import webinar pages
+import GenerationalWealth from "./pages/webinars/GenerationalWealth";
+import DiversificationStrategies from "./pages/webinars/DiversificationStrategies";
+import StartupValuation from "./pages/webinars/StartupValuation";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -77,6 +82,11 @@ const App = () => (
               <Route path="/investments/resources/term-sheets" element={<TermSheets />} />
               <Route path="/investments/resources/crowdfunding-101" element={<CrowdfundingGuide />} />
               <Route path="/investments/resources/due-diligence" element={<DueDiligence />} />
+              
+              {/* Webinar pages */}
+              <Route path="/investments/webinars/generational-wealth" element={<GenerationalWealth />} />
+              <Route path="/investments/webinars/diversification" element={<DiversificationStrategies />} />
+              <Route path="/investments/webinars/startup-valuation" element={<StartupValuation />} />
               
               <Route path="*" element={<NotFound />} />
             </Routes>
