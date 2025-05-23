@@ -1,4 +1,3 @@
-
 import { Link, useLocation } from "react-router-dom";
 import { 
   NavigationMenu,
@@ -105,17 +104,6 @@ const DesktopNavigation = () => {
           </NavigationMenuItem>
         ))}
         
-        <NavigationMenuItem>
-          <Link 
-            to="/contribute" 
-            className={cn(
-              "flex items-center h-14 px-4 text-base focus:outline-none transition-colors font-medium",
-              location.pathname === "/contribute" ? "text-green-700" : "hover:text-green-700"
-            )}
-          >
-            Contribute
-          </Link>
-        </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
   );
