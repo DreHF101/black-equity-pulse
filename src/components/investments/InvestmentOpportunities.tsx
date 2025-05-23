@@ -170,8 +170,8 @@ const InvestmentOpportunities = () => {
             </CardContent>
             <CardFooter>
               <Button variant="outline" className="w-full flex justify-between items-center" asChild>
-                <Link to={`/investments/invest-now?projectId=${opportunity.id}&projectName=${encodeURIComponent(opportunity.title)}`}>
-                  <span>View Details</span>
+                <Link to={`/invest-now?projectId=${opportunity.id}&projectName=${encodeURIComponent(opportunity.title)}`}>
+                  <span>Invest Now</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>

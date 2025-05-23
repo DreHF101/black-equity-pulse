@@ -179,7 +179,7 @@ const StartInvestmentJourney = () => {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Button variant="white" size="lg" asChild>
-              <Link to="/investments/invest-now">Start Investing Now</Link>
+              <Link to="/invest-now">Start Investing Now</Link>
             </Button>
             <Button variant="whiteOutline" size="lg" asChild>
               <Link to="/community">Join Our Community</Link>
