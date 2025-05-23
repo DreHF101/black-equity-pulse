@@ -92,7 +92,19 @@ const StartInvestmentJourney = () => {
           <p className="text-sm text-blue-800">
             <strong>Debug Info:</strong> Active Tab: {activeTab} | Show Results: {showResults ? 'Yes' : 'No'} | Step Param: {stepParam || 'None'}
           </p>
+          <p className="text-sm text-blue-600 mt-2">
+            Form Data: {formData ? 'Present' : 'None'} | Assessment Complete: {completionStatus.assessment ? 'Yes' : 'No'}
+          </p>
         </div>
+
+        {/* Clear visual indicator when the form should be showing */}
+        {!showResults && activeTab === "assessment" && (
+          <div className="mb-4 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <p className="text-sm text-green-800">
+              ✅ Assessment form should be visible below. If you don't see it, there may be a rendering issue.
+            </p>
+          </div>
+        )}
 
         {showResults && formData ? (
           <AssessmentResults formData={formData} onClose={handleCloseResults} />
