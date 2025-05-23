@@ -61,6 +61,7 @@ function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/community" element={<Community />} />
                 <Route path="/investments" element={<Investments />} />
+                <Route path="/investments/startups" element={<EquityCrowdfunding />} />
                 <Route path="/forum" element={<Forum />} />
                 <Route path="/forum/:topicId" element={<ForumTopic />} />
                 <Route path="/reports" element={<Reports />} />
