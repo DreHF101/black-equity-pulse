@@ -70,8 +70,8 @@ const DesktopNavigation = () => {
                 )}>
                   {item.title}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid w-[240px] gap-1 p-3">
+                <NavigationMenuContent className="absolute top-full origin-top-center">
+                  <ul className="grid w-[240px] gap-1 p-3 bg-white rounded-md shadow-lg">
                     {item.subItems.map((subItem) => {
                       const Icon = getIcon(subItem.title);
                       return (

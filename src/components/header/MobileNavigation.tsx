@@ -66,7 +66,7 @@ const MobileNavigation = ({ isMenuOpen, setIsMenuOpen }: MobileNavigationProps) 
   };
 
   return (
-    <div className="md:hidden bg-white border-b border-gray-200 shadow-lg">
+    <div className="md:hidden bg-white border-b border-gray-200 shadow-lg absolute w-full z-50">
       <div className="px-4 pt-2 pb-6 space-y-2">
         {navigationItems.map((item) => (
           <div key={item.title} className="py-2 border-b border-gray-100">

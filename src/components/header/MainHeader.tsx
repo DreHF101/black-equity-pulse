@@ -12,7 +12,7 @@ const MainHeader = () => {
   };
 
   return (
-    <header className="w-full">
+    <header className="w-full relative">
       {/* Primary header with logo and action buttons */}
       <TopBar isMenuOpen={isMenuOpen} toggleMenu={toggleMenu} />
       
