@@ -1,19 +1,23 @@
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Users, DollarSign, TrendingUp, Shield } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const CrowdfundingGuide = () => {
+  const navigate = useNavigate();
+
+  const handleBackClick = () => {
+    // Go back to the previous page in history
+    navigate(-1);
+  };
+
   return (
     <div className="container mx-auto py-8 px-4 max-w-6xl">
       <div className="mb-8">
-        <Button variant="outline" asChild className="mb-4">
-          <Link to="/equity-crowdfunding">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Equity Crowdfunding
-          </Link>
+        <Button variant="outline" onClick={handleBackClick} className="mb-4">
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Back
         </Button>
         
         <h1 className="text-4xl font-bold mb-4">Equity Crowdfunding 101</h1>
