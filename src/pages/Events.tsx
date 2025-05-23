@@ -102,7 +102,7 @@ const Events = () => {
         </Tabs>
       </div>
       
-      {/* Call to Action - Updated with link to host-event page */}
+      {/* Call to Action */}
       <div className="bg-gradient-to-r from-green-800 to-green-700 rounded-lg p-8 text-white text-center mb-8">
         <h2 className="text-2xl md:text-3xl font-bold mb-4">Host a Community Event</h2>
         <p className="mb-6 text-green-100 max-w-3xl mx-auto">
@@ -117,9 +117,11 @@ const Events = () => {
               Host an Event
             </Link>
           </Button>
-          <Button variant="white" size="lg">
-            <Calendar className="mr-2 h-5 w-5" />
-            View Hosting Guidelines
+          <Button variant="white" size="lg" asChild>
+            <Link to="/event-registration">
+              <Calendar className="mr-2 h-5 w-5" />
+              Register for an Event
+            </Link>
           </Button>
         </div>
       </div>

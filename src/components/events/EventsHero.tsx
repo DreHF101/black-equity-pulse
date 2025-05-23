@@ -24,9 +24,9 @@ const EventsHero = () => {
               </Link>
             </Button>
             <Button variant="whiteOutline" size="lg" asChild>
-              <Link to="/host-event">
+              <Link to="/event-registration">
                 <Users className="mr-2 h-5 w-5" />
-                Host an Event
+                Register for an Event
               </Link>
             </Button>
           </div>

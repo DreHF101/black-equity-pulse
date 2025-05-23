@@ -2,8 +2,10 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Calendar, MapPin, Clock } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const featuredEvent = {
+  id: 1,  // Added id for the featured event
   title: "Black Economic Empowerment Summit",
   date: "July 15-17, 2025",
   location: "Atlanta Convention Center",
@@ -52,8 +54,10 @@ const EventsHighlight = () => {
                     </div>
                   </div>
                 </div>
-                <Button className="bg-green-700 hover:bg-green-800 whitespace-nowrap">
-                  Register Now
+                <Button className="bg-green-700 hover:bg-green-800 whitespace-nowrap" asChild>
+                  <Link to={`/event-registration/${featuredEvent.id}`}>
+                    Register Now
+                  </Link>
                 </Button>
               </div>
               
