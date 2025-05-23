@@ -100,7 +100,7 @@ const Contribute = () => {
         <TabsContent value="featured" className="mt-8">
           <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-8">
             <div className="flex items-center mb-6">
-              <Graduation className="h-10 w-10 text-green-600" />
+              <GraduationCap className="h-10 w-10 text-green-600" />
               <h3 className="text-2xl font-bold ml-4">Featured: Education Sponsorship</h3>
             </div>
             
@@ -157,7 +157,7 @@ const Contribute = () => {
               
               <div className="bg-white rounded-lg p-6 shadow-md">
                 <div className="aspect-video bg-gray-100 rounded flex items-center justify-center mb-4">
-                  <Graduation className="h-16 w-16 text-gray-400" />
+                  <GraduationCap className="h-16 w-16 text-gray-400" />
                   {/* This would be a video or image in production */}
                 </div>
                 <h4 className="text-lg font-semibold mb-2">Educational Impact</h4>
