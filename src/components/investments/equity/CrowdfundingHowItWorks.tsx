@@ -5,7 +5,7 @@ import {
   Search,
   ClipboardCheck,
   CreditCard,
-  ChartLineUp,
+  ChartLine,
   Award 
 } from "lucide-react";
 import {
@@ -34,7 +34,7 @@ const CrowdfundingHowItWorks = () => {
       description: "Decide how much to invest, starting from as little as $25. Complete the secure investment process online and receive confirmation of your shares."
     },
     {
-      icon: <ChartLineUp className="h-10 w-10 text-purple-600" />,
+      icon: <ChartLine className="h-10 w-10 text-purple-600" />,
       title: "Track Performance",
       description: "Stay updated with quarterly reports and key milestones. Monitor your investment portfolio and track the growth of the startups you've invested in."
     },
