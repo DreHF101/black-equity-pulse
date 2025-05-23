@@ -245,7 +245,7 @@ const TermSheets = () => {
                     Concerning Terms
                   </h5>
                   <ul className="text-sm space-y-1">
-                    <li>• Excessive liquidation preferences (>2x)</li>
+                    <li>• Excessive liquidation preferences (&gt;2x)</li>
                     <li>• Full ratchet anti-dilution</li>
                     <li>• Investor majority board control</li>
                     <li>• Broad protective provisions</li>
