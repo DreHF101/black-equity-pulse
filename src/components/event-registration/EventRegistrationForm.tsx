@@ -17,12 +17,14 @@ import { PersonalInfoSection } from "./PersonalInfoSection";
 import { AttendeeTypeSection } from "./AttendeeTypeSection";
 import { AdditionalInfoSection } from "./AdditionalInfoSection";
 import { TermsSection } from "./TermsSection";
+import { DatePickerSection } from "./DatePickerSection";
 
 interface EventRegistrationFormProps {
   onSubmitSuccess: (data: RegistrationFormValues) => void;
+  eventDate: string;
 }
 
-const EventRegistrationForm = ({ onSubmitSuccess }: EventRegistrationFormProps) => {
+const EventRegistrationForm = ({ onSubmitSuccess, eventDate }: EventRegistrationFormProps) => {
   const form = useForm<RegistrationFormValues>({
     resolver: zodResolver(registrationSchema),
     defaultValues: {
@@ -37,6 +39,7 @@ const EventRegistrationForm = ({ onSubmitSuccess }: EventRegistrationFormProps) 
       hearAbout: "",
       agreeToTerms: false,
       optInCommunications: true,
+      alternativeDate: null,
     },
   });
 
@@ -53,6 +56,9 @@ const EventRegistrationForm = ({ onSubmitSuccess }: EventRegistrationFormProps) 
         
         {/* Attendee Type */}
         <AttendeeTypeSection form={form} />
+        
+        {/* Alternative Date Selection */}
+        <DatePickerSection form={form} eventDate={eventDate} />
         
         {/* Additional Information */}
         <AdditionalInfoSection form={form} />

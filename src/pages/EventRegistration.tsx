@@ -98,7 +98,10 @@ const EventRegistration = () => {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <EventRegistrationForm onSubmitSuccess={handleFormSubmission} />
+              <EventRegistrationForm 
+                onSubmitSuccess={handleFormSubmission}
+                eventDate={event?.date || ""}
+              />
             </CardContent>
           </Card>
         </div>

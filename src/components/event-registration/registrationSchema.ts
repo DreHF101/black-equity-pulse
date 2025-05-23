@@ -18,6 +18,7 @@ export const registrationSchema = z.object({
     message: "You must agree to the terms and conditions",
   }),
   optInCommunications: z.boolean().optional(),
+  alternativeDate: z.date().optional().nullable(),
 });
 
 export type RegistrationFormValues = z.infer<typeof registrationSchema>;
