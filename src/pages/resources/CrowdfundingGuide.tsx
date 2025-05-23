@@ -392,7 +392,7 @@ const CrowdfundingGuide = () => {
 
           <div className="text-center">
             <Button size="lg" asChild>
-              <Link to="/equity-crowdfunding">
+              <Link to="/start-investment-journey">
                 <TrendingUp className="h-5 w-5 mr-2" />
                 Start Your Investment Journey
               </Link>
