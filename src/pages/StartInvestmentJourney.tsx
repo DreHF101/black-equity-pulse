@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -180,7 +179,7 @@ const StartInvestmentJourney = () => {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Button variant="white" size="lg" asChild>
-              <Link to="/investments">Start Investing Now</Link>
+              <Link to="/investments/invest-now">Start Investing Now</Link>
             </Button>
             <Button variant="whiteOutline" size="lg" asChild>
               <Link to="/community">Join Our Community</Link>
