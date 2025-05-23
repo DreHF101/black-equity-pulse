@@ -62,7 +62,7 @@ const ActiveProjectCard = ({
       </CardContent>
       <CardFooter>
         <Link 
-          to={`/investments/invest-now?projectId=${id}&projectName=${encodeURIComponent(title)}`}
+          to={`/invest-now?projectId=${id}&projectName=${encodeURIComponent(title)}`}
           className="w-full"
         >
           <Button className="w-full bg-green-700 hover:bg-green-800">
