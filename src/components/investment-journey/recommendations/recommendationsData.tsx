@@ -1,4 +1,7 @@
 
+import React from "react";
+import { TrendingUp, Building, GraduationCap, Heart } from "lucide-react";
+
 export interface RecommendationItem {
   id: number;
   title: string;
@@ -12,8 +15,6 @@ export interface RecommendationItem {
   icon: React.ReactNode;
   reasons: string[];
 }
-
-import { TrendingUp, Building, GraduationCap, Heart } from "lucide-react";
 
 export const recommendations: RecommendationItem[] = [
   {
