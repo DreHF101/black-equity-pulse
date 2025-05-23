@@ -11,7 +11,7 @@ import EventsCallToAction from "@/components/events/EventsCallToAction";
 import StatisticalInsights from "@/components/events/StatisticalInsights";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calendar, Users } from "lucide-react";
 
 const Events = () => {
   const [filterCategory, setFilterCategory] = useState<string>("all");
