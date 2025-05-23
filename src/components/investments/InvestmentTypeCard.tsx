@@ -29,6 +29,7 @@ const InvestmentTypeCard = ({
   const buttonColorClasses = 
     buttonColor === "green" ? "bg-green-600 hover:bg-green-700" : 
     buttonColor === "blue" ? "bg-blue-600 hover:bg-blue-700" : 
+    buttonColor === "purple" ? "bg-purple-600 hover:bg-purple-700" : 
     "bg-green-600 hover:bg-green-700";
 
   return (

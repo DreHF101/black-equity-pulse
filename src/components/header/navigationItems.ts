@@ -12,6 +12,7 @@ import {
   LucideIcon,
   ListChecks,
   Coins,
+  BarChart2,
 } from "lucide-react";
 
 type NavigationItem = {
@@ -51,7 +52,9 @@ export const navigationItems = [
       { label: "Investment Opportunities", href: "/investments" },
       { label: "Direct Investment", href: "/direct-investment" },
       { label: "Community Fund", href: "/community-fund" },
+      { label: "Equity Crowdfunding", href: "/equity-crowdfunding" },
       { label: "Explore Funds", href: "/explore-funds" },
+      { label: "View Startups", href: "/investments/startups" },
       { label: "Wealth Gap Statistics", href: "/investments?tab=wealth-gap" },
       { label: "Financial Education", href: "/investments?tab=education" },
       { label: "Community Funding", href: "/investments?tab=funding" },

@@ -35,6 +35,8 @@ import Reports from '@/pages/Reports';
 import Contribute from '@/pages/Contribute';
 import NotFound from '@/pages/NotFound';
 import { Toaster } from '@/components/ui/toaster';
+import EquityCrowdfunding from '@/pages/EquityCrowdfunding';
+import StartupDetails from '@/pages/StartupDetails';
 
 function App() {
   return (
@@ -73,6 +75,9 @@ function App() {
           <Route path="/enroll-course" element={<EnrollCourse />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/contribute" element={<Contribute />} />
+          <Route path="/equity-crowdfunding" element={<EquityCrowdfunding />} />
+          <Route path="/investments/startups" element={<EquityCrowdfunding />} />
+          <Route path="/investments/startups/:id" element={<StartupDetails />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

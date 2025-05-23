@@ -45,7 +45,8 @@ const InvestmentOptions = () => {
         "Potential for high returns"
       ],
       buttonText: "View Startups",
-      buttonLink: "/investments/startups"
+      buttonLink: "/investments/startups",
+      buttonColor: "purple"
     }
   ];
 
