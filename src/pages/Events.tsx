@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import EventsHero from "@/components/events/EventsHero";
 import EventsCalendar from "@/components/events/EventsCalendar";
 import EventsList from "@/components/events/EventsList";
@@ -7,7 +8,10 @@ import EventFilters from "@/components/events/EventFilters";
 import EventsHighlight from "@/components/events/EventsHighlight";
 import UpcomingWorkshops from "@/components/events/UpcomingWorkshops";
 import EventsCallToAction from "@/components/events/EventsCallToAction";
+import StatisticalInsights from "@/components/events/StatisticalInsights";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 const Events = () => {
   const [filterCategory, setFilterCategory] = useState<string>("all");
@@ -53,6 +57,20 @@ const Events = () => {
             filterType={filterType}
           />
         )}
+        
+        {/* View All Events Button */}
+        <div className="mt-8 text-center">
+          <Button asChild size="lg" className="bg-green-700 hover:bg-green-800">
+            <Link to="/all-events">
+              View All Events <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
+        </div>
+      </div>
+      
+      {/* Statistical Context Section */}
+      <div className="mb-16 pt-8 border-t border-gray-200">
+        <StatisticalInsights />
       </div>
       
       {/* Specialized Workshops Section */}

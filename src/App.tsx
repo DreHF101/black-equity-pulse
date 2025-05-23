@@ -1,3 +1,4 @@
+
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Index from "./pages/Index";
 import Statistics from "./pages/Statistics";
@@ -8,6 +9,7 @@ import Investments from "./pages/Investments";
 import Community from "./pages/Community";
 import Forum from "./pages/Forum";
 import Events from "./pages/Events";
+import AllEvents from "./pages/AllEvents";
 import Newsletter from "./pages/Newsletter";
 import About from "./pages/About";
 import Contribute from "./pages/Contribute";
@@ -34,12 +36,13 @@ function App() {
             <Route path="/community" element={<Community />} />
             <Route path="/forum" element={<Forum />} />
             <Route path="/events" element={<Events />} />
+            <Route path="/all-events" element={<AllEvents />} />
             <Route path="/newsletter" element={<Newsletter />} />
             <Route path="/about" element={<About />} />
             <Route path="/contribute" element={<Contribute />} />
             <Route path="/investment/:id" element={<InvestmentDetails />} />
             <Route path="/invest-now" element={<InvestNow />} />
-             <Route path="/submit-project" element={<SubmitProject />} />
+            <Route path="/submit-project" element={<SubmitProject />} />
           </Routes>
         </main>
         <Footer />
