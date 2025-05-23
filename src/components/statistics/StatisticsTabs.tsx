@@ -1,10 +1,10 @@
 
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
-  School, 
+  GraduationCap, 
   Briefcase, 
   Home, 
-  Gavel, 
+  Building, 
   DollarSign, 
   Heart,
   TrendingUp,
@@ -19,26 +19,28 @@ interface StatisticsTabsProps {
 
 const StatisticsTabs = ({ activeCategory, onCategoryChange }: StatisticsTabsProps) => {
   return (
-    <div className="mb-6">
+    <div className="mb-8">
       <h1 className="text-3xl font-bold mb-4 text-gray-900">Black Community Statistics</h1>
       <p className="text-lg mb-6 text-gray-700">
         Comprehensive statistical analysis of key areas affecting the Black community
       </p>
       
-      <Tabs value={activeCategory} onValueChange={onCategoryChange} className="w-full">
-        <TabsList className="w-full flex flex-wrap overflow-x-auto bg-white p-1 border">
-          {STATISTICS_CATEGORIES.map(category => (
-            <TabsTrigger 
-              key={category.id} 
-              value={category.id}
-              className="flex items-center gap-2"
-            >
-              {getCategoryIcon(category.id)}
-              {category.name}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+      <div className="relative">
+        <Tabs value={activeCategory} onValueChange={onCategoryChange}>
+          <TabsList className="w-full flex overflow-x-auto bg-white border border-gray-200 rounded-lg p-1 shadow-sm">
+            {STATISTICS_CATEGORIES.map(category => (
+              <TabsTrigger 
+                key={category.id} 
+                value={category.id}
+                className="flex items-center gap-2 py-2 px-4 rounded-md data-[state=active]:bg-green-50 data-[state=active]:text-green-700 data-[state=active]:border-b-2 data-[state=active]:border-green-700 transition-all"
+              >
+                {getCategoryIcon(category.id)}
+                <span className="font-medium">{category.name}</span>
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      </div>
     </div>
   );
 };
@@ -46,23 +48,23 @@ const StatisticsTabs = ({ activeCategory, onCategoryChange }: StatisticsTabsProp
 const getCategoryIcon = (categoryId: string) => {
   switch (categoryId) {
     case 'education':
-      return <School className="h-4 w-4" />;
+      return <GraduationCap className="h-5 w-5" />;
     case 'employment':
-      return <Briefcase className="h-4 w-4" />;
+      return <Briefcase className="h-5 w-5" />;
     case 'housing':
-      return <Home className="h-4 w-4" />;
+      return <Home className="h-5 w-5" />;
     case 'crime':
-      return <Gavel className="h-4 w-4" />;
+      return <Building className="h-5 w-5" />;
     case 'income':
-      return <DollarSign className="h-4 w-4" />;
+      return <DollarSign className="h-5 w-5" />;
     case 'health':
-      return <Heart className="h-4 w-4" />;
+      return <Heart className="h-5 w-5" />;
     case 'wealth':
-      return <TrendingUp className="h-4 w-4" />;
+      return <TrendingUp className="h-5 w-5" />;
     case 'demographics':
-      return <Users className="h-4 w-4" />;
+      return <Users className="h-5 w-5" />;
     default:
-      return <School className="h-4 w-4" />;
+      return <GraduationCap className="h-5 w-5" />;
   }
 };
 
