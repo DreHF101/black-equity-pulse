@@ -16,6 +16,7 @@ import Newsletter from "./pages/Newsletter";
 import Community from "./pages/Community";
 import Forum from "./pages/Forum";
 import Events from "./pages/Events";
+import AllEvents from "./pages/AllEvents";
 import DirectInvestment from "./pages/DirectInvestment";
 import CommunityFund from "./pages/CommunityFund";
 import EquityCrowdfunding from "./pages/EquityCrowdfunding";
@@ -63,11 +64,13 @@ const App = () => (
               <Route path="/community" element={<Community />} />
               <Route path="/forum" element={<Forum />} />
               <Route path="/events" element={<Events />} />
+              <Route path="/all-events" element={<AllEvents />} />
               <Route path="/direct-investment" element={<DirectInvestment />} />
               <Route path="/community-fund" element={<CommunityFund />} />
               <Route path="/equity-crowdfunding" element={<EquityCrowdfunding />} />
               <Route path="/explore-funds" element={<ExploreFunds />} />
               <Route path="/event-registration" element={<EventRegistration />} />
+              <Route path="/event-registration/:eventId" element={<EventRegistration />} />
               <Route path="/contribute" element={<Contribute />} />
               <Route path="/education-sponsorship" element={<EducationSponsorship />} />
               <Route path="/submit-project" element={<SubmitProject />} />
