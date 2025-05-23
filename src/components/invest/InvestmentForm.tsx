@@ -7,6 +7,8 @@ import { InvestorInformation } from "./InvestorInformation";
 import { InvestmentDetails } from "./InvestmentDetails";
 import { TermsAgreement } from "./TermsAgreement";
 import { useInvestmentForm } from "@/hooks/useInvestmentForm";
+import { Badge } from "@/components/ui/badge";
+import { DollarSign } from "lucide-react";
 
 interface InvestmentFormProps {
   projectId: string;
@@ -19,11 +21,19 @@ export const InvestmentForm = ({ projectId, projectName }: InvestmentFormProps) 
   return (
     <Card className="mb-8">
       <CardHeader>
-        <CardTitle>Investment Application</CardTitle>
-        <CardDescription>
-          Complete this form to invest in {projectName}. All investments are subject to 
-          review by our investment committee.
-        </CardDescription>
+        <div className="flex items-start gap-4">
+          <div>
+            <CardTitle>Investment Application</CardTitle>
+            <CardDescription>
+              Complete this form to invest in {projectName}. All investments are subject to 
+              review by our investment committee.
+            </CardDescription>
+          </div>
+          <Badge className="bg-green-100 text-green-800 flex items-center gap-1 px-3 py-1">
+            <DollarSign className="h-4 w-4" />
+            Direct Investment
+          </Badge>
+        </div>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -41,7 +51,8 @@ export const InvestmentForm = ({ projectId, projectName }: InvestmentFormProps) 
             <div className="pt-4">
               <Button 
                 type="submit" 
-                className="w-full bg-green-700 hover:bg-green-800"
+                variant="green"
+                className="w-full"
               >
                 Submit Investment Application
               </Button>

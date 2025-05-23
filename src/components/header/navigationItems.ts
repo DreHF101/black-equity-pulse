@@ -1,50 +1,74 @@
+import {
+  Home,
+  LayoutDashboard,
+  Settings,
+  Book,
+  Mail,
+  Users,
+  Calendar,
+  MessageSquare,
+  Lightbulb,
+  LucideIcon,
+  ListChecks,
+  Coins,
+} from "lucide-react";
 
-// Navigation menu structure for the main header
+type NavigationItem = {
+  label: string;
+  href: string;
+  icon?: LucideIcon;
+  subItems?: NavigationItem[];
+};
+
 export const navigationItems = [
   {
-    title: "Statistics",
+    label: "Home",
+    href: "/",
+  },
+  {
+    label: "About",
+    href: "/about",
+  },
+  {
+    label: "Statistics",
     href: "/statistics",
     subItems: [
-      { title: "Education", href: "/statistics?category=education" },
-      { title: "Employment", href: "/statistics?category=employment" },
-      { title: "Housing", href: "/statistics?category=housing" },
-      { title: "Criminal Justice", href: "/statistics?category=crime" },
-      { title: "Income & Wealth", href: "/statistics?category=income" },
-      { title: "Health", href: "/statistics?category=health" },
-    ]
+      { label: "Education", href: "/statistics?category=education" },
+      { label: "Employment", href: "/statistics?category=employment" },
+      { label: "Housing", href: "/statistics?category=housing" },
+      { label: "Crime & Justice", href: "/statistics?category=crime" },
+      { label: "Income", href: "/statistics?category=income" },
+      { label: "Health", href: "/statistics?category=health" },
+      { label: "Wealth", href: "/statistics?category=wealth" },
+      { label: "Demographics", href: "/statistics?category=demographics" },
+    ],
   },
   {
-    title: "Reports",
-    href: "/reports",
-    subItems: []
-  },
-  {
-    title: "Investments",
+    label: "Investments",
     href: "/investments",
     subItems: [
-      { title: "Opportunities", href: "/investments" },
-      { title: "Wealth Gap", href: "/investments?tab=wealth-gap" },
-      { title: "Financial Education", href: "/investments?tab=education" },
-      { title: "Community Funding", href: "/investments?tab=funding" },
-      { title: "Submit a Project", href: "/submit-project" },
-    ]
+      { label: "Investment Opportunities", href: "/investments" },
+      { label: "Direct Investment", href: "/direct-investment" },
+      { label: "Wealth Gap Statistics", href: "/investments?tab=wealth-gap" },
+      { label: "Financial Education", href: "/investments?tab=education" },
+      { label: "Community Funding", href: "/investments?tab=funding" },
+    ],
   },
   {
-    title: "Community",
+    label: "Newsletter",
+    href: "/newsletter",
+  },
+  {
+    label: "Community",
     href: "/community",
     subItems: [
-      { title: "Forum", href: "/forum" },
-      { title: "Events", href: "/events" },
-      { title: "Resources", href: "/community?tab=resources" },
-    ]
+      { label: "Events", href: "/events" },
+      { label: "Discussion Forum", href: "/forum" },
+      { label: "Resources", href: "/community?tab=resources" },
+    ],
   },
   {
-    title: "Learn",
-    href: "/methodology",
-    subItems: [
-      { title: "Methodology", href: "/methodology" },
-      { title: "Data Sources", href: "/sources" },
-      { title: "Newsletter", href: "/newsletter" },
-    ]
+    label: "Contribute",
+    href: "/contribute",
   },
 ];

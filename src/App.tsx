@@ -1,60 +1,79 @@
-
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import Index from "./pages/Index";
-import Statistics from "./pages/Statistics";
-import Methodology from "./pages/Methodology";
-import Sources from "./pages/Sources";
-import Reports from "./pages/Reports";
-import Investments from "./pages/Investments";
-import Community from "./pages/Community";
-import Forum from "./pages/Forum";
-import Events from "./pages/Events";
-import AllEvents from "./pages/AllEvents";
-import Newsletter from "./pages/Newsletter";
-import About from "./pages/About";
-import Contribute from "./pages/Contribute";
-import Footer from "./components/Footer";
-import InvestmentDetails from "./pages/InvestmentDetails";
-import InvestNow from "./pages/InvestNow";
-import SubmitProject from "./pages/SubmitProject";
-import HostEvent from "./pages/HostEvent";
-import EventRegistration from "./pages/EventRegistration";
-import EnrollCourse from "./pages/EnrollCourse"; // Add import for EnrollCourse
-import { Toaster } from "@/components/ui/toaster"
-import MainHeader from "./components/MainHeader";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Index from '@/pages/Index';
+import About from '@/pages/About';
+import Statistics from '@/pages/Statistics';
+import Methodology from '@/pages/Methodology';
+import Newsletter from '@/pages/Newsletter';
+import NewsletterDetail from '@/pages/NewsletterDetail';
+import NewsletterFullArchive from '@/pages/NewsletterFullArchive';
+import DataSources from '@/pages/DataSources';
+import Sources from '@/pages/Sources';
+import Forum from '@/pages/Forum';
+import ForumTopic from '@/pages/ForumTopic';
+import Community from '@/pages/Community';
+import Events from '@/pages/Events';
+import AllEvents from '@/pages/AllEvents';
+import AllArticles from '@/pages/AllArticles';
+import AllVideos from '@/pages/AllVideos';
+import AllTools from '@/pages/AllTools';
+import EventRegistration from '@/pages/EventRegistration';
+import HostEvent from '@/pages/HostEvent';
+import MainHeader from '@/components/header/MainHeader';
+import Footer from '@/components/Footer';
+import Investments from '@/pages/Investments';
+import InvestmentDetails from '@/pages/InvestmentDetails';
+import AllInvestments from '@/pages/AllInvestments';
+import DirectInvestment from '@/pages/DirectInvestment';
+import InvestNow from '@/pages/InvestNow';
+import AllProjects from '@/pages/AllProjects';
+import SubmitProject from '@/pages/SubmitProject';
+import EnrollCourse from '@/pages/EnrollCourse';
+import Reports from '@/pages/Reports';
+import Contribute from '@/pages/Contribute';
+import NotFound from '@/pages/NotFound';
+import { Toaster } from '@/components/ui/toaster';
 
 function App() {
   return (
-    <Router>
-      <div className="flex flex-col min-h-screen">
-        <MainHeader />
-        <main className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/statistics" element={<Statistics />} />
-            <Route path="/methodology" element={<Methodology />} />
-            <Route path="/sources" element={<Sources />} />
-            <Route path="/reports" element={<Reports />} />
-            <Route path="/investments" element={<Investments />} />
-            <Route path="/community" element={<Community />} />
-            <Route path="/forum" element={<Forum />} />
-            <Route path="/events" element={<Events />} />
-            <Route path="/all-events" element={<AllEvents />} />
-            <Route path="/host-event" element={<HostEvent />} />
-            <Route path="/event-registration/:eventId?" element={<EventRegistration />} />
-            <Route path="/newsletter" element={<Newsletter />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contribute" element={<Contribute />} />
-            <Route path="/investment/:id" element={<InvestmentDetails />} />
-            <Route path="/invest-now" element={<InvestNow />} />
-            <Route path="/submit-project" element={<SubmitProject />} />
-            <Route path="/investments/enroll/:courseId" element={<EnrollCourse />} /> {/* Add route for EnrollCourse */}
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+    <BrowserRouter>
+      <MainHeader />
+      <main className="min-h-screen mt-16">
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/statistics" element={<Statistics />} />
+          <Route path="/methodology" element={<Methodology />} />
+          <Route path="/newsletter" element={<Newsletter />} />
+          <Route path="/newsletter/:id" element={<NewsletterDetail />} />
+          <Route path="/newsletter/archive" element={<NewsletterFullArchive />} />
+          <Route path="/data-sources" element={<DataSources />} />
+          <Route path="/sources" element={<Sources />} />
+          <Route path="/forum" element={<Forum />} />
+          <Route path="/forum/topic/:id" element={<ForumTopic />} />
+          <Route path="/community" element={<Community />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/all-events" element={<AllEvents />} />
+          <Route path="/all-articles" element={<AllArticles />} />
+          <Route path="/all-videos" element={<AllVideos />} />
+          <Route path="/all-tools" element={<AllTools />} />
+          <Route path="/event-registration/:id" element={<EventRegistration />} />
+          <Route path="/host-event" element={<HostEvent />} />
+          <Route path="/investments" element={<Investments />} />
+          <Route path="/investments/:id" element={<InvestmentDetails />} />
+          <Route path="/all-investments" element={<AllInvestments />} />
+          <Route path="/direct-investment" element={<DirectInvestment />} />
+          <Route path="/invest-now" element={<InvestNow />} />
+          <Route path="/projects" element={<AllProjects />} />
+          <Route path="/submit-project" element={<SubmitProject />} />
+          <Route path="/enroll-course" element={<EnrollCourse />} />
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/contribute" element={<Contribute />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
       <Toaster />
-    </Router>
+    </BrowserRouter>
   );
 }
 
