@@ -61,7 +61,7 @@ const DesktopNavigation = () => {
     <NavigationMenu className="mx-auto">
       <NavigationMenuList className="flex">
         {navigationItems.map((item) => (
-          <NavigationMenuItem key={item.title}>
+          <NavigationMenuItem key={item.title} className="relative">
             {item.subItems.length > 0 ? (
               <>
                 <NavigationMenuTrigger className={cn(
@@ -70,7 +70,7 @@ const DesktopNavigation = () => {
                 )}>
                   {item.title}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="absolute top-full origin-top-center">
+                <NavigationMenuContent className="absolute left-0 top-full w-auto">
                   <ul className="grid w-[240px] gap-1 p-3 bg-white rounded-md shadow-lg">
                     {item.subItems.map((subItem) => {
                       const Icon = getIcon(subItem.title);
