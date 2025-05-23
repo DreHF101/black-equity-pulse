@@ -130,7 +130,7 @@ const InvestmentJourney = () => {
               <li>• Success stories and case studies</li>
             </ul>
             <Button className="w-full" asChild>
-              <Link to="/investments/resources/crowdfunding-101">Learn More</Link>
+              <Link to="/investments?tab=education">Learn More</Link>
             </Button>
           </CardContent>
         </Card>
@@ -147,10 +147,10 @@ const InvestmentJourney = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Button size="lg" asChild>
-              <Link to="/equity-crowdfunding">Start Investing Now</Link>
+              <Link to="/start-investment-journey">Start Assessment Now</Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <Link to="/investments/resources/crowdfunding-101">Learn First</Link>
+              <Link to="/investments?tab=education">Learn First</Link>
             </Button>
           </div>
         </CardContent>
