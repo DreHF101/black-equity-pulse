@@ -23,6 +23,7 @@ import EducationSponsorship from './pages/EducationSponsorship';
 import AllInvestmentOpportunities from './pages/AllInvestmentOpportunities';
 import StartInvestmentJourney from './pages/StartInvestmentJourney';
 import InvestNow from './pages/InvestNow';
+import AllProjects from './pages/AllProjects';
 import MainHeader from './components/MainHeader';
 import Footer from './components/Footer';
 
@@ -38,6 +39,7 @@ function App() {
             <Route path="/statistics" element={<Statistics />} />
             <Route path="/investments" element={<Investments />} />
             <Route path="/investments/all" element={<AllInvestmentOpportunities />} />
+            <Route path="/investments/projects" element={<AllProjects />} />
             <Route path="/start-investment-journey" element={<StartInvestmentJourney />} />
             <Route path="/investments/invest-now" element={<InvestNow />} />
             <Route path="/invest-now" element={<InvestNow />} />
