@@ -20,6 +20,9 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         green: "bg-green-600 text-white hover:bg-green-700",
+        white: "bg-white text-gray-800 hover:bg-gray-50 border border-gray-200",
+        whiteOutline: "border-2 border-white bg-transparent text-white hover:bg-white hover:text-gray-800",
+        greenOutline: "border-2 border-green-600 bg-transparent text-green-600 hover:bg-green-600 hover:text-white",
       },
       size: {
         default: "h-10 px-4 py-2",
