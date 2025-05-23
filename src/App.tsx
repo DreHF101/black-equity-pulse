@@ -20,6 +20,7 @@ import SubmitProject from './pages/SubmitProject';
 import Volunteer from './pages/Contribute';
 import Startups from './pages/Investments';
 import EducationSponsorship from './pages/EducationSponsorship';
+import AllInvestmentOpportunities from './pages/AllInvestmentOpportunities';
 import MainHeader from './components/MainHeader';
 import Footer from './components/Footer';
 
@@ -34,6 +35,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/statistics" element={<Statistics />} />
             <Route path="/investments" element={<Investments />} />
+            <Route path="/investments/all" element={<AllInvestmentOpportunities />} />
             <Route path="/newsletter" element={<Newsletter />} />
             <Route path="/community" element={<Community />} />
             <Route path="/contribute" element={<Contribute />} />

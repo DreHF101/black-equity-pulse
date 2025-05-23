@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight, DollarSign, TrendingUp, BriefcaseBusiness, Building, Briefcase, GraduationCap, Heart } from "lucide-react";
+import { ArrowLeft, ArrowRight, DollarSign, TrendingUp, BriefcaseBusiness, Building, Briefcase, GraduationCap, Heart, BarChart3 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -104,9 +104,22 @@ const AllInvestments = () => {
 
       <div className="max-w-4xl mx-auto mb-8 text-center">
         <h1 className="text-4xl font-bold mb-4">All Investment Opportunities</h1>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-gray-600 mb-6">
           Browse our complete collection of investment opportunities designed to build wealth and strengthen the Black community.
         </p>
+        
+        {/* Enhanced Analytics Button */}
+        <div className="mb-6">
+          <Button asChild size="lg" className="bg-green-600 hover:bg-green-700">
+            <Link to="/investments/all" className="flex items-center gap-2">
+              <BarChart3 className="h-5 w-5" />
+              View Comprehensive Analytics & Statistics
+            </Link>
+          </Button>
+          <p className="text-sm text-gray-500 mt-2">
+            Access detailed charts, community impact data, and wealth gap analysis
+          </p>
+        </div>
       </div>
 
       <div className="flex flex-col md:flex-row gap-4 mb-8">
