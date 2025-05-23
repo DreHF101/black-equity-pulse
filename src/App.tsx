@@ -24,6 +24,7 @@ import AllInvestmentOpportunities from './pages/AllInvestmentOpportunities';
 import StartInvestmentJourney from './pages/StartInvestmentJourney';
 import InvestNow from './pages/InvestNow';
 import AllProjects from './pages/AllProjects';
+import InvestmentDetails from './pages/InvestmentDetails';
 import MainHeader from './components/MainHeader';
 import Footer from './components/Footer';
 
@@ -40,6 +41,7 @@ function App() {
             <Route path="/investments" element={<Investments />} />
             <Route path="/investments/all" element={<AllInvestmentOpportunities />} />
             <Route path="/investments/projects" element={<AllProjects />} />
+            <Route path="/investments/:id" element={<InvestmentDetails />} />
             <Route path="/start-investment-journey" element={<StartInvestmentJourney />} />
             <Route path="/investments/invest-now" element={<InvestNow />} />
             <Route path="/invest-now" element={<InvestNow />} />

@@ -1,38 +1,31 @@
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+
+interface Sector {
+  name: string;
+  description: string;
+}
 
 interface InvestmentSectorsProps {
-  sectors?: string[];
+  sectors: Sector[];
 }
 
 const InvestmentSectors = ({ sectors }: InvestmentSectorsProps) => {
   if (!sectors || sectors.length === 0) return null;
   
-  // Define a set of colors for the sectors
-  const sectorColors = [
-    "bg-green-100 text-green-800",
-    "bg-blue-100 text-blue-800",
-    "bg-purple-100 text-purple-800",
-    "bg-amber-100 text-amber-800",
-    "bg-rose-100 text-rose-800",
-    "bg-indigo-100 text-indigo-800",
-    "bg-cyan-100 text-cyan-800",
-  ];
-  
   return (
     <Card className="mb-8">
       <CardHeader>
-        <CardTitle>Investment Sectors</CardTitle>
+        <CardTitle>Investment Areas</CardTitle>
+        <CardDescription>Sectors this opportunity focuses on</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-wrap gap-2">
+        <div className="space-y-4">
           {sectors.map((sector, index) => (
-            <span 
-              key={index} 
-              className={`${sectorColors[index % sectorColors.length]} text-sm font-medium px-3 py-1 rounded-full`}
-            >
-              {sector}
-            </span>
+            <div key={index} className="border-b pb-4 last:border-b-0 last:pb-0">
+              <h3 className="font-medium text-lg mb-1">{sector.name}</h3>
+              <p className="text-gray-600">{sector.description}</p>
+            </div>
           ))}
         </div>
       </CardContent>

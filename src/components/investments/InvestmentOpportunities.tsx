@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
 import { ArrowRight, DollarSign, TrendingUp, BriefcaseBusiness } from "lucide-react";
 import { Link } from "react-router-dom";
+import { investmentOpportunities } from "./InvestmentData";
 
 const InvestmentOpportunities = () => {
   const sectors = [
@@ -14,35 +15,8 @@ const InvestmentOpportunities = () => {
     { name: "Health & Wellness", value: 8, color: "#f97316" },
   ];
 
-  const opportunities = [
-    {
-      id: 1,
-      title: "Black-Owned Tech Accelerator",
-      description: "Investment opportunity in a tech accelerator focused on Black entrepreneurs in emerging markets.",
-      minInvestment: "$500",
-      projectedReturn: "8-12% annually",
-      category: "Tech",
-      icon: <TrendingUp className="h-10 w-10 text-green-600" />,
-    },
-    {
-      id: 2,
-      title: "Community Real Estate Fund",
-      description: "Investment in affordable housing and commercial real estate in historically Black neighborhoods.",
-      minInvestment: "$1,000",
-      projectedReturn: "6-9% annually",
-      category: "Real Estate",
-      icon: <DollarSign className="h-10 w-10 text-green-600" />,
-    },
-    {
-      id: 3,
-      title: "Black Business Expansion Fund",
-      description: "Support the growth of established Black-owned businesses with proven revenue models.",
-      minInvestment: "$250",
-      projectedReturn: "7-11% annually",
-      category: "Business",
-      icon: <BriefcaseBusiness className="h-10 w-10 text-green-600" />,
-    },
-  ];
+  // Get featured opportunities
+  const opportunities = investmentOpportunities.filter(opp => opp.featured).slice(0, 3);
 
   return (
     <div className="space-y-8">
@@ -150,7 +124,11 @@ const InvestmentOpportunities = () => {
             <CardHeader>
               <div className="flex justify-between items-start">
                 <CardTitle>{opportunity.title}</CardTitle>
-                <div>{opportunity.icon}</div>
+                <div>
+                  {opportunity.category === "Tech" && <TrendingUp className="h-10 w-10 text-green-600" />}
+                  {opportunity.category === "Real Estate" && <DollarSign className="h-10 w-10 text-green-600" />}
+                  {opportunity.category === "Business" && <BriefcaseBusiness className="h-10 w-10 text-green-600" />}
+                </div>
               </div>
               <CardDescription>{opportunity.category}</CardDescription>
             </CardHeader>
@@ -168,8 +146,15 @@ const InvestmentOpportunities = () => {
                 </div>
               </div>
             </CardContent>
-            <CardFooter>
+            <CardFooter className="flex flex-col gap-2">
               <Button variant="outline" className="w-full flex justify-between items-center" asChild>
+                <Link to={`/investments/${opportunity.id}`}>
+                  <span>View Details</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              
+              <Button className="w-full flex justify-between items-center" asChild>
                 <Link to={`/invest-now?projectId=${opportunity.id}&projectName=${encodeURIComponent(opportunity.title)}`}>
                   <span>Invest Now</span>
                   <ArrowRight className="h-4 w-4" />
