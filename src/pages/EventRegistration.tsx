@@ -37,8 +37,9 @@ const registrationSchema = z.object({
   dietaryRequirements: z.string().optional(),
   accessibilityNeeds: z.string().optional(),
   hearAbout: z.string().min(1, { message: "Please let us know how you heard about this event" }),
-  agreeToTerms: z.literal(true, {
-    errorMap: () => ({ message: "You must agree to the terms and conditions" }),
+  // Fix: Change from requiring literal true to boolean with refine validation
+  agreeToTerms: z.boolean().refine(val => val === true, {
+    message: "You must agree to the terms and conditions",
   }),
   optInCommunications: z.boolean().optional(),
 });
