@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -139,7 +140,7 @@ const EquityInitiatives = () => {
           Together, we can close the racial wealth gap and create a more equitable economic future. 
           Join our community of investors, entrepreneurs, and advocates working toward lasting change.
         </p>
-        <Link to="/investments/invest-now">
+        <Link to="/start-investment-journey">
           <Button className="text-lg px-8 py-6 bg-green-700 hover:bg-green-800">
             Start Your Investment Journey
           </Button>
