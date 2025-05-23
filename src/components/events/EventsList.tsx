@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { eventData } from "./EventsData";
 import EventCard from "./EventCard";
@@ -50,7 +49,7 @@ const EventsList = ({ searchQuery, filterCategory, filterType }: EventsListProps
         {visibleEvents.map((event) => (
           <EventCard
             key={event.id}
-            id={event.id}
+            id={event.id.toString()}
             title={event.title}
             date={event.date}
             time={event.time}
