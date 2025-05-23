@@ -86,7 +86,7 @@ const StartupCard = ({ startup }: StartupCardProps) => {
       
       <CardFooter className="border-t pt-4">
         <Button className="w-full bg-purple-600 hover:bg-purple-700 flex justify-between" asChild>
-          <Link to={`/investments/startups/${startup.id}`}>
+          <Link to={`/startup/${startup.id}`}>
             <span>View Opportunity</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
