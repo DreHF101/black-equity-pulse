@@ -53,6 +53,38 @@ const CommunityStatisticsCharts = () => {
 
   const COLORS = ['#ef4444', '#3b82f6', '#f97316', '#10b981'];
 
+  // Custom tooltip formatter that properly handles ValueType
+  const customTooltipFormatter = (value: any, name: string) => {
+    if (typeof value === 'number') {
+      if (value > 20) {
+        return [`${value}`, name];
+      } else {
+        return [`${value}%`, name];
+      }
+    }
+    return [value, name];
+  };
+
+  // Custom tooltip formatter for income data
+  const incomeTooltipFormatter = (value: any, name: string) => {
+    if (typeof value === 'number') {
+      if (name === "ratio") {
+        return [value, "Income Ratio"];
+      } else {
+        return [`$${value.toLocaleString()}`, name];
+      }
+    }
+    return [value, name];
+  };
+
+  // Custom tooltip formatter for wealth gap
+  const wealthTooltipFormatter = (value: any) => {
+    if (typeof value === 'number') {
+      return [`${(value * 100).toFixed(1)}%`, "Wealth Ratio"];
+    }
+    return [value, "Wealth Ratio"];
+  };
+
   return (
     <div className="space-y-8">
       <Card>
@@ -193,9 +225,7 @@ const CommunityStatisticsCharts = () => {
                   <XAxis dataKey="year" />
                   <YAxis yAxisId="left" />
                   <YAxis yAxisId="right" orientation="right" />
-                  <Tooltip formatter={(value, name) => 
-                    name === "ratio" ? [value, "Income Ratio"] : [`$${value.toLocaleString()}`, name]
-                  } />
+                  <Tooltip formatter={incomeTooltipFormatter} />
                   <Legend />
                   <Bar yAxisId="left" dataKey="Black" fill="#ef4444" name="Black Income" />
                   <Bar yAxisId="left" dataKey="White" fill="#3b82f6" name="White Income" />
@@ -218,7 +248,7 @@ const CommunityStatisticsCharts = () => {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="condition" />
                   <YAxis />
-                  <Tooltip formatter={(value) => [`${value}${value > 20 ? '' : '%'}`, ""]} />
+                  <Tooltip formatter={customTooltipFormatter} />
                   <Legend />
                   <Bar dataKey="Black" fill="#ef4444" name="Black Americans" />
                   <Bar dataKey="White" fill="#3b82f6" name="White Americans" />
@@ -240,7 +270,7 @@ const CommunityStatisticsCharts = () => {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="year" />
                   <YAxis domain={[0, 1]} />
-                  <Tooltip formatter={(value) => [`${(value * 100).toFixed(1)}%`, "Wealth Ratio"]} />
+                  <Tooltip formatter={wealthTooltipFormatter} />
                   <Area type="monotone" dataKey="ratio" stroke="#ef4444" fill="#ef444420" strokeWidth={3} />
                 </AreaChart>
               </ResponsiveContainer>
