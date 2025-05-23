@@ -70,7 +70,9 @@ const InvestmentJourney = () => {
               <li>• Review your debt situation</li>
               <li>• Understand your risk tolerance</li>
             </ul>
-            <Button className="w-full">Start Assessment</Button>
+            <Button className="w-full" asChild>
+              <Link to="/start-investment-journey">Start Assessment</Link>
+            </Button>
           </CardContent>
         </Card>
 
@@ -89,7 +91,9 @@ const InvestmentJourney = () => {
               <li>• Expected timeline for returns</li>
               <li>• Community impact goals</li>
             </ul>
-            <Button className="w-full">Set Goals</Button>
+            <Button className="w-full" asChild>
+              <Link to="/start-investment-journey">Set Goals</Link>
+            </Button>
           </CardContent>
         </Card>
 
