@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -179,7 +179,6 @@ const AllEvents = () => {
   const communityEvents = events.filter(event => event.category === "community");
   const educationalEvents = events.filter(event => event.category === "education");
   
-  // Ensure the featured event banner's register button links to registration page
   return (
     <div className="container mx-auto px-4 py-8">
       {/* Page Header */}
@@ -476,11 +475,15 @@ const AllEvents = () => {
                 support with promotion, registration, and facilitation.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button className="bg-green-700 hover:bg-green-800">
-                  Submit Your Event Proposal
+                <Button className="bg-green-700 hover:bg-green-800" asChild>
+                  <Link to="/host-event">
+                    Submit Your Event Proposal
+                  </Link>
                 </Button>
-                <Button variant="outline" className="border-green-700 text-green-700 hover:bg-green-50">
-                  Learn More
+                <Button variant="outline" className="border-green-700 text-green-700 hover:bg-green-50" asChild>
+                  <Link to="/host-event">
+                    Learn More
+                  </Link>
                 </Button>
               </div>
             </div>

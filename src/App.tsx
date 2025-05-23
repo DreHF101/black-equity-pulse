@@ -31,6 +31,7 @@ import InvestNow from "./pages/InvestNow";
 import AllInvestments from "./pages/AllInvestments";
 import StartupDetails from "./pages/StartupDetails";
 import NotFound from "./pages/NotFound";
+import HostEvent from "./pages/HostEvent";
 
 // Import new resource pages
 import TermSheets from "./pages/resources/TermSheets";
@@ -65,6 +66,7 @@ const App = () => (
               <Route path="/forum" element={<Forum />} />
               <Route path="/events" element={<Events />} />
               <Route path="/all-events" element={<AllEvents />} />
+              <Route path="/host-event" element={<HostEvent />} />
               <Route path="/direct-investment" element={<DirectInvestment />} />
               <Route path="/community-fund" element={<CommunityFund />} />
               <Route path="/equity-crowdfunding" element={<EquityCrowdfunding />} />
