@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { ArrowRight, Building, Briefcase, GraduationCap, Heart, TrendingUp, DollarSign } from "lucide-react";
+import { ArrowRight, TrendingUp, Building, Briefcase, GraduationCap, Heart, DollarSign } from "lucide-react";
 import { projectsData } from "./ProjectsData";
+import InvestmentGrid from "@/components/investments/shared/InvestmentGrid";
+import NoResultsFound from "@/components/investments/shared/NoResultsFound";
 
 interface ProjectCardsProps {
   searchTerm: string;
@@ -72,15 +74,11 @@ const ProjectCards = ({ searchTerm, categoryFilter, statusFilter, sortOrder }: P
   };
 
   if (sortedProjects.length === 0) {
-    return (
-      <div className="text-center py-12">
-        <p className="text-xl text-gray-500">No projects found matching your criteria.</p>
-      </div>
-    );
+    return <NoResultsFound />;
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <InvestmentGrid columns={3}>
       {sortedProjects.map((project) => {
         const percentComplete = Math.round((project.raised / project.goal) * 100);
         
@@ -132,7 +130,7 @@ const ProjectCards = ({ searchTerm, categoryFilter, statusFilter, sortOrder }: P
           </Card>
         );
       })}
-    </div>
+    </InvestmentGrid>
   );
 };
 
