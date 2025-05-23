@@ -14,7 +14,7 @@ interface EventCardProps {
   description: string;
   virtual: boolean;
   type: string;
-  attendees?: number;
+  attendees?: string;
 }
 
 const EventCard = ({

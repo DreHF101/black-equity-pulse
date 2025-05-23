@@ -58,7 +58,7 @@ const EventsList = ({ searchQuery, filterCategory, filterType }: EventsListProps
             description={event.description}
             virtual={event.virtual}
             type={event.type}
-            attendees={event.attendees}
+            attendees={event.attendees ? event.attendees.toString() : undefined}
           />
         ))}
       </div>
