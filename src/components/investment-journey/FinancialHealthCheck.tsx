@@ -40,13 +40,17 @@ const FinancialHealthCheck = ({ assessmentData, onComplete }: FinancialHealthChe
     if (assessmentData) {
       const mockData = generateMockFinancialData(assessmentData);
       setFinancialData(mockData);
-      setHealthScore(0);
-      setIsCalculated(false);
+      // Keep the score visible but allow recalculation
     }
   };
 
+  const handleRecalculate = () => {
+    // Only reset the calculation state when explicitly recalculating
+    setHealthScore(0);
+    setIsCalculated(false);
+  };
+
   const calculateHealthScore = () => {
-    // ... keep existing code (calculation logic)
     let score = 0;
     const income = parseFloat(financialData.monthlyIncome) || 0;
     const expenses = parseFloat(financialData.monthlyExpenses) || 0;
@@ -94,7 +98,6 @@ const FinancialHealthCheck = ({ assessmentData, onComplete }: FinancialHealthChe
     }
   };
 
-  // ... keep existing code (expense breakdown, benchmark data, helper functions)
   const expenseBreakdown = [
     { name: "Housing", value: 35, color: "#8884d8" },
     { name: "Transportation", value: 15, color: "#82ca9d" },
@@ -227,15 +230,21 @@ const FinancialHealthCheck = ({ assessmentData, onComplete }: FinancialHealthChe
             </div>
           </div>
           
-          <Button onClick={calculateHealthScore} className="w-full">
-            {isCalculated ? 'Recalculate Financial Health Score' : 'Calculate Financial Health Score'}
-          </Button>
+          <div className="flex gap-4">
+            <Button onClick={calculateHealthScore} className="flex-1">
+              {isCalculated ? 'Calculate Financial Health Score' : 'Calculate Financial Health Score'}
+            </Button>
+            {isCalculated && (
+              <Button onClick={handleRecalculate} variant="outline" className="flex-1">
+                Recalculate Financial Health Score
+              </Button>
+            )}
+          </div>
         </CardContent>
       </Card>
 
-      {healthScore > 0 && (
+      {isCalculated && healthScore > 0 && (
         <>
-          {/* ... keep existing code (score display cards and charts) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Card>
               <CardHeader>
@@ -265,7 +274,7 @@ const FinancialHealthCheck = ({ assessmentData, onComplete }: FinancialHealthChe
               <CardContent>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-green-600">
-                    ${Math.max(100, Math.min(2000, (parseFloat(financialData.monthlyIncome) || 0) * 0.1))}
+                    ${Math.max(100, Math.min(2000, (parseFloat(financialData.monthlyIncome) || 0) * 0.1)).toLocaleString()}
                   </div>
                   <div className="text-sm text-gray-600">Monthly investment capacity</div>
                 </div>
@@ -289,13 +298,13 @@ const FinancialHealthCheck = ({ assessmentData, onComplete }: FinancialHealthChe
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    {parseFloat(financialData.debt) / parseFloat(financialData.monthlyIncome) <= 0.3 ? (
+                    {(parseFloat(financialData.debt) || 0) / (parseFloat(financialData.monthlyIncome) || 1) <= 0.3 ? (
                       <CheckCircle className="h-4 w-4 text-green-600" />
                     ) : (
                       <AlertTriangle className="h-4 w-4 text-red-600" />
                     )}
                     <span className="text-sm">
-                      {parseFloat(financialData.debt) / parseFloat(financialData.monthlyIncome) <= 0.3 
+                      {(parseFloat(financialData.debt) || 0) / (parseFloat(financialData.monthlyIncome) || 1) <= 0.3 
                         ? "Debt levels manageable" 
                         : "Consider debt reduction"}
                     </span>
