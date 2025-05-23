@@ -36,13 +36,17 @@ const StartInvestmentJourney = () => {
 
   // Handle URL parameter for direct navigation to goals step
   useEffect(() => {
+    console.log("StartInvestmentJourney mounted, stepParam:", stepParam);
+    console.log("Current activeTab:", activeTab);
+    console.log("ShowResults:", showResults);
+    
     if (stepParam === "goals") {
       // Show a message about starting with assessment first
       toast.info("Start with the assessment to unlock goal setting!", {
         description: "Complete your investment assessment first to access personalized goal setting."
       });
     }
-  }, [stepParam]);
+  }, [stepParam, activeTab, showResults]);
 
   const updateProgress = (step: string) => {
     const currentStep = journeySteps.find(s => s.id === step);
@@ -52,6 +56,7 @@ const StartInvestmentJourney = () => {
   };
 
   const handleAssessmentComplete = (data: AssessmentFormData) => {
+    console.log("Assessment completed with data:", data);
     setFormData(data);
     setCompletionStatus(prev => ({ ...prev, assessment: true }));
     setShowResults(true);
@@ -67,6 +72,7 @@ const StartInvestmentJourney = () => {
   };
 
   const handleTabChange = (value: string) => {
+    console.log("Tab changed to:", value);
     setActiveTab(value);
     updateProgress(value);
   };
@@ -80,6 +86,13 @@ const StartInvestmentJourney = () => {
       <div className="max-w-7xl mx-auto">
         <JourneyHero journeyProgress={journeyProgress} />
         <StatisticsCards />
+
+        {/* Add a visual indicator for debugging */}
+        <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+          <p className="text-sm text-blue-800">
+            <strong>Debug Info:</strong> Active Tab: {activeTab} | Show Results: {showResults ? 'Yes' : 'No'} | Step Param: {stepParam || 'None'}
+          </p>
+        </div>
 
         {showResults && formData ? (
           <AssessmentResults formData={formData} onClose={handleCloseResults} />
