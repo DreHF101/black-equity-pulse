@@ -11,23 +11,23 @@ import {
 import { cn } from "@/lib/utils";
 import { navigationItems } from "./navigationItems";
 import {
-  ChevronDown,
-  Education,
+  BookOpen,
   Briefcase,
-  Home,
   Building,
+  Home,
   BarChart3,
   UserCircle,
-  BookOpen,
   Calendar,
-  Users
+  Users,
+  GraduationCap,
+  ChevronDown
 } from "lucide-react";
 
 // Map of icons for each subcategory
 const getIcon = (title: string) => {
   const iconMap: Record<string, React.ComponentType<any>> = {
     // Statistics subcategories
-    "Education": Education,
+    "Education": GraduationCap,
     "Employment": Briefcase,
     "Housing": Home,
     "Criminal Justice": Building,

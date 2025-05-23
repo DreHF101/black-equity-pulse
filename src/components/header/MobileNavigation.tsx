@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { navigationItems } from "./navigationItems";
 import {
-  Education,
+  GraduationCap,
   Briefcase,
   Home,
   Building,
@@ -26,7 +26,7 @@ interface MobileNavigationProps {
 const getIcon = (title: string) => {
   const iconMap: Record<string, React.ComponentType<any>> = {
     // Statistics subcategories
-    "Education": Education,
+    "Education": GraduationCap,
     "Employment": Briefcase,
     "Housing": Home,
     "Criminal Justice": Building,
