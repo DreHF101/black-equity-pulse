@@ -27,6 +27,7 @@ import AllProjects from './pages/AllProjects';
 import InvestmentDetails from './pages/InvestmentDetails';
 import MainHeader from './components/MainHeader';
 import Footer from './components/Footer';
+import EnrollCourse from './pages/EnrollCourse';
 
 function App() {
   return (
@@ -42,6 +43,7 @@ function App() {
             <Route path="/investments/all" element={<AllInvestmentOpportunities />} />
             <Route path="/investments/projects" element={<AllProjects />} />
             <Route path="/investments/:id" element={<InvestmentDetails />} />
+            <Route path="/investments/enroll/:courseId" element={<EnrollCourse />} />
             <Route path="/start-investment-journey" element={<StartInvestmentJourney />} />
             <Route path="/investments/invest-now" element={<InvestNow />} />
             <Route path="/invest-now" element={<InvestNow />} />

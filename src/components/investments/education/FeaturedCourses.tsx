@@ -42,7 +42,11 @@ const FeaturedCourses = ({ courses }: FeaturedCoursesProps) => {
               </div>
             </CardContent>
             <CardFooter>
-              <Button variant="outline" className="w-full" asChild>
+              <Button 
+                variant="outline" 
+                className="w-full hover:bg-green-50 hover:text-green-700 hover:border-green-700 transition-colors" 
+                asChild
+              >
                 <Link to={`/investments/enroll/${course.id}`}>
                   Enroll Now
                 </Link>
