@@ -12,8 +12,8 @@ const CommunityBanner = () => {
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           <Button variant="white" asChild>
-            <Link to="/community">
-              Join Community
+            <Link to="/start-investment-journey">
+              Start Your Investment Journey
             </Link>
           </Button>
           <Button variant="whiteOutline" asChild>

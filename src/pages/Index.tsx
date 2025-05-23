@@ -62,7 +62,7 @@ const Index = () => {
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Button className="bg-white text-green-800 hover:bg-gray-100" size="lg" asChild>
-                    <Link to="/statistics">Explore Statistics</Link>
+                    <Link to="/start-investment-journey">Start Your Investment Journey</Link>
                   </Button>
                   <Button 
                     variant="outline" 
@@ -105,9 +105,23 @@ const Index = () => {
             </div>
           </div>
         </section>
+
+        {/* Join Our Mission Section */}
+        <section className="py-16 px-6 md:px-8 bg-gray-50">
+          <div className="container mx-auto max-w-4xl text-center">
+            <h2 className="text-3xl font-bold mb-6">Join Our Mission</h2>
+            <p className="text-lg text-gray-600 mb-8 max-w-3xl mx-auto">
+              Together, we can close the racial wealth gap and create a more equitable economic future. Join our
+              community of investors, entrepreneurs, and advocates working toward lasting change.
+            </p>
+            <Button className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 text-lg" asChild>
+              <Link to="/start-investment-journey">Start Your Investment Journey</Link>
+            </Button>
+          </div>
+        </section>
         
         {/* Category Cards */}
-        <section className="py-16 px-6 md:px-8 bg-gray-50">
+        <section className="py-16 px-6 md:px-8">
           <div className="container mx-auto max-w-6xl">
             <div className="mb-12 text-center">
               <h2 className="text-3xl font-bold mb-4">Statistical Categories</h2>
