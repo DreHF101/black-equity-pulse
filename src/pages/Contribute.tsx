@@ -1,403 +1,252 @@
-
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import WealthGapStats from "@/components/investments/WealthGapStats";
-import { ArrowRight, CircleDollarSign, Briefcase, Users, GraduationCap, BookOpen } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Heart, Coins, DollarSign, Lightbulb, Users, Graduation } from "lucide-react";
+import SponsorEducationCard from "@/components/education/SponsorEducationCard";
+
+const ContributeOptions = [
+  {
+    id: "donate",
+    title: "Donate",
+    description: "Make a direct financial contribution to support our work",
+    icon: <Heart className="h-6 w-6 text-rose-500" />,
+    link: "/donate",
+    buttonText: "Make a Donation"
+  },
+  {
+    id: "invest",
+    title: "Invest",
+    description: "Invest in Black-owned businesses and community projects",
+    icon: <Coins className="h-6 w-6 text-amber-500" />,
+    link: "/investments",
+    buttonText: "Explore Investments"
+  },
+  {
+    id: "sponsor",
+    title: "Sponsor",
+    description: "Support specific initiatives like education and events",
+    icon: <DollarSign className="h-6 w-6 text-green-500" />,
+    link: "/education-sponsorship",
+    buttonText: "Sponsor Programs"
+  },
+  {
+    id: "volunteer",
+    title: "Volunteer",
+    description: "Contribute your time and skills to our initiatives",
+    icon: <Users className="h-6 w-6 text-blue-500" />,
+    link: "/volunteer",
+    buttonText: "Volunteer with Us"
+  },
+  {
+    id: "ideas",
+    title: "Submit Ideas",
+    description: "Share your ideas for community investment and education",
+    icon: <Lightbulb className="h-6 w-6 text-purple-500" />,
+    link: "/submit-idea",
+    buttonText: "Submit an Idea"
+  }
+];
 
 const Contribute = () => {
-  const [activeTab, setActiveTab] = useState("invest");
-  const navigate = useNavigate();
-
+  const [activeTab, setActiveTab] = useState("ways");
+  
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="max-w-4xl mx-auto text-center mb-12">
-        <h1 className="text-4xl font-bold mb-6">Contribute to Black Economic Empowerment</h1>
-        <p className="text-xl text-gray-600 mb-8">
-          Join our mission to flip the Black-White wealth gap by 2040 through strategic investments, 
-          education, and community support.
+    <div className="container max-w-7xl mx-auto py-10 px-4 md:px-6">
+      <div className="text-center mb-10">
+        <h1 className="text-3xl md:text-4xl font-bold mb-4">
+          Contribute to Economic Empowerment
+        </h1>
+        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          Join our mission to flip the Black-White wealth gap by 2040 through education, 
+          investment, and community empowerment.
         </p>
-        <div className="bg-green-100 border-l-4 border-green-600 p-6 mb-8 text-left rounded-md">
-          <h2 className="text-lg font-bold text-green-800 mb-2">Why Your Contribution Matters</h2>
-          <p className="text-gray-700">
-            Every dollar invested in Black communities creates jobs, builds infrastructure, and helps 
-            circulate wealth within our communities. Together, we can address systemic inequities and 
-            create pathways to generational wealth.
-          </p>
-        </div>
       </div>
-
-      <Tabs defaultValue="invest" value={activeTab} onValueChange={setActiveTab} className="mx-auto max-w-5xl">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="invest">Financial Investment</TabsTrigger>
-          <TabsTrigger value="projects">Submit Projects</TabsTrigger>
-          <TabsTrigger value="volunteer">Knowledge & Skills</TabsTrigger>
+      
+      <Tabs defaultValue="ways" className="mb-16">
+        <TabsList className="grid w-full max-w-md mx-auto grid-cols-3">
+          <TabsTrigger value="ways" onClick={() => setActiveTab("ways")}>
+            Ways to Help
+          </TabsTrigger>
+          <TabsTrigger value="featured" onClick={() => setActiveTab("featured")}>
+            Featured Initiative
+          </TabsTrigger>
+          <TabsTrigger value="impact" onClick={() => setActiveTab("impact")}>
+            Your Impact
+          </TabsTrigger>
         </TabsList>
         
-        <TabsContent value="invest" className="py-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <Card className="hover:shadow-lg transition-shadow">
-              <CardHeader className="bg-green-50">
-                <CircleDollarSign className="h-12 w-12 text-green-700 mb-2" />
-                <CardTitle>Direct Investment</CardTitle>
-                <CardDescription>
-                  Directly invest in community projects and Black-owned businesses
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center gap-2">
-                    <div className="bg-green-100 rounded-full p-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <span className="text-sm">Minimum investment: $100</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <div className="bg-green-100 rounded-full p-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <span className="text-sm">Choose specific projects</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <div className="bg-green-100 rounded-full p-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <span className="text-sm">Potential returns on investment</span>
-                  </li>
-                </ul>
-                <Button 
-                  className="w-full bg-green-700 hover:bg-green-800"
-                  onClick={() => navigate('/investments/invest-now')}
-                >
-                  Invest Now <ArrowRight className="ml-2 h-4 w-4" />
+        <TabsContent value="ways" className="mt-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {ContributeOptions.map((option) => (
+              <div 
+                key={option.id}
+                className="border rounded-lg p-6 shadow-sm hover:shadow transition-shadow duration-200"
+              >
+                <div className="flex items-center mb-4">
+                  {option.icon}
+                  <h3 className="text-xl font-bold ml-3">{option.title}</h3>
+                </div>
+                <p className="text-gray-600 mb-6">{option.description}</p>
+                <Button asChild>
+                  <Link to={option.link}>{option.buttonText}</Link>
                 </Button>
-              </CardContent>
-            </Card>
-            
-            <Card className="hover:shadow-lg transition-shadow">
-              <CardHeader className="bg-green-50">
-                <Briefcase className="h-12 w-12 text-green-700 mb-2" />
-                <CardTitle>Community Fund</CardTitle>
-                <CardDescription>
-                  Contribute to our pooled fund for strategic community investments
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center gap-2">
-                    <div className="bg-green-100 rounded-full p-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <span className="text-sm">Any amount welcome</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <div className="bg-green-100 rounded-full p-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <span className="text-sm">Professionally managed portfolio</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <div className="bg-green-100 rounded-full p-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <span className="text-sm">Quarterly impact reports</span>
-                  </li>
-                </ul>
-                <Button 
-                  className="w-full bg-green-700 hover:bg-green-800"
-                  onClick={() => navigate('/investments/community-fund')}
-                >
-                  Donate to Fund <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </CardContent>
-            </Card>
-            
-            <Card className="hover:shadow-lg transition-shadow">
-              <CardHeader className="bg-green-50">
-                <GraduationCap className="h-12 w-12 text-green-700 mb-2" />
-                <CardTitle>Education Sponsorship</CardTitle>
-                <CardDescription>
-                  Sponsor financial literacy and investment education programs
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center gap-2">
-                    <div className="bg-green-100 rounded-full p-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <span className="text-sm">Fund workshops and courses</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <div className="bg-green-100 rounded-full p-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <span className="text-sm">Sponsor educational materials</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <div className="bg-green-100 rounded-full p-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <span className="text-sm">Support youth financial programs</span>
-                  </li>
-                </ul>
-                <Button 
-                  className="w-full bg-green-700 hover:bg-green-800"
-                  onClick={() => navigate('/investments/education-fund')}
-                >
-                  Sponsor Education <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-          
-          <div className="bg-gray-50 p-8 rounded-lg border border-gray-200 mb-10">
-            <h2 className="text-2xl font-bold mb-6">The Impact of Your Investment</h2>
-            <WealthGapStats />
+              </div>
+            ))}
           </div>
         </TabsContent>
         
-        <TabsContent value="projects" className="py-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-            <Card>
-              <CardHeader>
-                <CardTitle>Submit Your Project</CardTitle>
-                <CardDescription>
-                  Have a business or community project that needs funding? Apply for investment through our platform.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <p>We're looking for Black-owned businesses and community initiatives that:</p>
-                  <ul className="list-disc pl-6 space-y-2">
-                    <li>Create jobs within the Black community</li>
-                    <li>Provide essential services to underserved areas</li>
-                    <li>Build wealth through asset ownership</li>
-                    <li>Support other Black-owned businesses</li>
-                    <li>Develop innovative solutions to community challenges</li>
+        <TabsContent value="featured" className="mt-8">
+          <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-8">
+            <div className="flex items-center mb-6">
+              <Graduation className="h-10 w-10 text-green-600" />
+              <h3 className="text-2xl font-bold ml-4">Featured: Education Sponsorship</h3>
+            </div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div>
+                <p className="text-lg mb-4">
+                  Education is the foundation of economic empowerment. By sponsoring our financial 
+                  literacy and investment education programs, you directly contribute to building 
+                  wealth in the Black community.
+                </p>
+                
+                <div className="bg-white rounded-lg p-6 mb-6">
+                  <h4 className="text-lg font-semibold mb-3">Your sponsorship will:</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-start">
+                      <div className="h-5 w-5 rounded-full bg-green-100 flex items-center justify-center mr-2 mt-0.5">
+                        <svg className="h-3 w-3 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span>Fund financial literacy workshops in communities with limited resources</span>
+                    </li>
+                    <li className="flex items-start">
+                      <div className="h-5 w-5 rounded-full bg-green-100 flex items-center justify-center mr-2 mt-0.5">
+                        <svg className="h-3 w-3 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span>Create educational materials on investing, saving, and building credit</span>
+                    </li>
+                    <li className="flex items-start">
+                      <div className="h-5 w-5 rounded-full bg-green-100 flex items-center justify-center mr-2 mt-0.5">
+                        <svg className="h-3 w-3 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span>Support youth financial education programs in schools</span>
+                    </li>
+                    <li className="flex items-start">
+                      <div className="h-5 w-5 rounded-full bg-green-100 flex items-center justify-center mr-2 mt-0.5">
+                        <svg className="h-3 w-3 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span>Train community educators on financial empowerment</span>
+                    </li>
                   </ul>
-                  <Button 
-                    className="mt-4 bg-green-700 hover:bg-green-800"
-                    onClick={() => navigate('/investments/submit-project')}
-                  >
-                    Submit Project Application <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-            
-            <Card>
-              <CardHeader>
-                <CardTitle>Project Criteria</CardTitle>
-                <CardDescription>
-                  What we look for when evaluating projects for funding
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <div className="bg-green-100 rounded-full p-1 mt-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <div>
-                      <strong className="font-medium">Community Impact:</strong> How will your project benefit the Black community?
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="bg-green-100 rounded-full p-1 mt-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <div>
-                      <strong className="font-medium">Financial Viability:</strong> Strong business model with clear path to sustainability.
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="bg-green-100 rounded-full p-1 mt-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <div>
-                      <strong className="font-medium">Leadership:</strong> Experienced team with clear vision and execution plan.
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="bg-green-100 rounded-full p-1 mt-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <div>
-                      <strong className="font-medium">Scalability:</strong> Potential for growth and broader community impact.
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="bg-green-100 rounded-full p-1 mt-1">
-                      <svg className="h-3 w-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <div>
-                      <strong className="font-medium">Wealth Creation:</strong> Creates opportunities for Black ownership and wealth building.
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-        
-        <TabsContent value="volunteer" className="py-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
-            <div>
-              <h2 className="text-2xl font-bold mb-6">Share Your Knowledge</h2>
-              <p className="mb-6 text-gray-600">
-                Your expertise and professional skills can make a significant impact. 
-                Here are ways to contribute your knowledge to our community:
-              </p>
-              
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="bg-green-100 p-3 rounded-full h-12 w-12 flex items-center justify-center">
-                    <BookOpen className="h-6 w-6 text-green-700" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg mb-1">Mentor Black Entrepreneurs</h3>
-                    <p className="text-gray-600">Guide business owners through challenges and growth opportunities.</p>
-                  </div>
                 </div>
                 
-                <div className="flex gap-4">
-                  <div className="bg-green-100 p-3 rounded-full h-12 w-12 flex items-center justify-center">
-                    <GraduationCap className="h-6 w-6 text-green-700" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg mb-1">Teach Financial Literacy</h3>
-                    <p className="text-gray-600">Lead workshops on investing, budgeting, and wealth building strategies.</p>
-                  </div>
-                </div>
-                
-                <div className="flex gap-4">
-                  <div className="bg-green-100 p-3 rounded-full h-12 w-12 flex items-center justify-center">
-                    <Users className="h-6 w-6 text-green-700" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg mb-1">Join Advisory Committee</h3>
-                    <p className="text-gray-600">Help evaluate investment opportunities and guide strategic decisions.</p>
-                  </div>
-                </div>
+                <Button asChild size="lg" className="bg-green-600 hover:bg-green-700">
+                  <Link to="/education-sponsorship">Sponsor Education Programs</Link>
+                </Button>
               </div>
               
-              <Button className="mt-8 bg-green-700 hover:bg-green-800" onClick={() => navigate('/volunteer')}>
-                Volunteer Your Expertise <ArrowRight className="ml-2 h-4 w-4" />
+              <div className="bg-white rounded-lg p-6 shadow-md">
+                <div className="aspect-video bg-gray-100 rounded flex items-center justify-center mb-4">
+                  <Graduation className="h-16 w-16 text-gray-400" />
+                  {/* This would be a video or image in production */}
+                </div>
+                <h4 className="text-lg font-semibold mb-2">Educational Impact</h4>
+                <p>
+                  Over the past year, our education initiatives have reached more than 5,000 
+                  individuals across 25 cities, resulting in:
+                </p>
+                <ul className="mt-4 space-y-2">
+                  <li className="flex items-center">
+                    <span className="font-semibold text-green-600 mr-2">78%</span>
+                    <span>of participants opening investment accounts</span>
+                  </li>
+                  <li className="flex items-center">
+                    <span className="font-semibold text-green-600 mr-2">65%</span>
+                    <span>increase in financial confidence scores</span>
+                  </li>
+                  <li className="flex items-center">
+                    <span className="font-semibold text-green-600 mr-2">42%</span>
+                    <span>reduction in high-interest debt among participants</span>
+                  </li>
+                  <li className="flex items-center">
+                    <span className="font-semibold text-green-600 mr-2">350+</span>
+                    <span>new small business plans developed</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </TabsContent>
+        
+        <TabsContent value="impact" className="mt-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <div className="bg-blue-50 rounded-lg p-6 text-center">
+              <h3 className="text-3xl font-bold text-blue-600 mb-2">$2.4M</h3>
+              <p>Raised for community investment</p>
+            </div>
+            <div className="bg-green-50 rounded-lg p-6 text-center">
+              <h3 className="text-3xl font-bold text-green-600 mb-2">5,200+</h3>
+              <p>People reached through education</p>
+            </div>
+            <div className="bg-purple-50 rounded-lg p-6 text-center">
+              <h3 className="text-3xl font-bold text-purple-600 mb-2">42</h3>
+              <p>Black-owned businesses funded</p>
+            </div>
+            <div className="bg-amber-50 rounded-lg p-6 text-center">
+              <h3 className="text-3xl font-bold text-amber-600 mb-2">18%</h3>
+              <p>Increase in community wealth</p>
+            </div>
+          </div>
+          
+          <div className="text-center mb-10">
+            <h3 className="text-2xl font-bold mb-4">How Your Contribution Makes a Difference</h3>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Every dollar contributed directly supports our mission to close the wealth gap through
+              investment, education, and community empowerment.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <SponsorEducationCard />
+            
+            {/* Other contribution options would go here */}
+            <div className="border rounded-lg p-6 shadow-sm">
+              <div className="mb-4">
+                <Coins className="h-10 w-10 text-amber-500" />
+              </div>
+              <h3 className="text-xl font-bold mb-2">Direct Investment</h3>
+              <p className="text-gray-600 mb-6">
+                Invest directly in Black-owned businesses and community development projects.
+              </p>
+              <Button asChild>
+                <Link to="/direct-investment">Invest Now</Link>
               </Button>
             </div>
             
-            <Card>
-              <CardHeader>
-                <CardTitle>Professional Skills Needed</CardTitle>
-                <CardDescription>
-                  Areas where your professional expertise can make a difference
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="border border-gray-200 rounded-md p-4 hover:bg-gray-50 transition-colors">
-                    <h4 className="font-medium mb-2">Financial</h4>
-                    <ul className="text-sm text-gray-600 space-y-1">
-                      <li>Investment Analysis</li>
-                      <li>Financial Planning</li>
-                      <li>Banking & Credit</li>
-                      <li>Tax Planning</li>
-                      <li>Accounting</li>
-                    </ul>
-                  </div>
-                  
-                  <div className="border border-gray-200 rounded-md p-4 hover:bg-gray-50 transition-colors">
-                    <h4 className="font-medium mb-2">Business</h4>
-                    <ul className="text-sm text-gray-600 space-y-1">
-                      <li>Marketing & Branding</li>
-                      <li>Business Strategy</li>
-                      <li>Operations</li>
-                      <li>Sales</li>
-                      <li>Entrepreneurship</li>
-                    </ul>
-                  </div>
-                  
-                  <div className="border border-gray-200 rounded-md p-4 hover:bg-gray-50 transition-colors">
-                    <h4 className="font-medium mb-2">Legal</h4>
-                    <ul className="text-sm text-gray-600 space-y-1">
-                      <li>Business Law</li>
-                      <li>Contract Review</li>
-                      <li>IP Protection</li>
-                      <li>Real Estate Law</li>
-                      <li>Estate Planning</li>
-                    </ul>
-                  </div>
-                  
-                  <div className="border border-gray-200 rounded-md p-4 hover:bg-gray-50 transition-colors">
-                    <h4 className="font-medium mb-2">Technology</h4>
-                    <ul className="text-sm text-gray-600 space-y-1">
-                      <li>Web Development</li>
-                      <li>Data Analysis</li>
-                      <li>Digital Marketing</li>
-                      <li>Cybersecurity</li>
-                      <li>UI/UX Design</li>
-                    </ul>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="border rounded-lg p-6 shadow-sm">
+              <div className="mb-4">
+                <Users className="h-10 w-10 text-blue-500" />
+              </div>
+              <h3 className="text-xl font-bold mb-2">Volunteer</h3>
+              <p className="text-gray-600 mb-6">
+                Share your knowledge and skills to support our mission and community.
+              </p>
+              <Button asChild>
+                <Link to="/volunteer">Volunteer</Link>
+              </Button>
+            </div>
           </div>
         </TabsContent>
       </Tabs>
-      
-      <div className="max-w-4xl mx-auto mt-20 text-center">
-        <h2 className="text-3xl font-bold mb-6">Join the Movement to Close the Wealth Gap</h2>
-        <p className="text-lg mb-8">
-          Whether through financial investment, sharing your expertise, or submitting a project for funding,
-          your contribution helps create economic equity and opportunity for the Black community.
-        </p>
-        <Button 
-          size="lg" 
-          className="bg-green-700 hover:bg-green-800 px-8 py-6 text-lg"
-          onClick={() => {
-            if (activeTab === "invest") {
-              navigate('/investments/invest-now');
-            } else if (activeTab === "projects") {
-              navigate('/investments/submit-project');
-            } else {
-              navigate('/volunteer');
-            }
-          }}
-        >
-          Get Started Today <ArrowRight className="ml-2 h-5 w-5" />
-        </Button>
-      </div>
     </div>
   );
 };

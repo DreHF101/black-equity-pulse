@@ -13,6 +13,7 @@ import {
   ListChecks,
   Coins,
   BarChart2,
+  Graduation,
 } from "lucide-react";
 
 type NavigationItem = {
@@ -76,5 +77,11 @@ export const navigationItems = [
   {
     label: "Contribute",
     href: "/contribute",
+    subItems: [
+      { label: "Ways to Support", href: "/contribute" },
+      { label: "Sponsor Education", href: "/education-sponsorship" },
+      { label: "Submit Project", href: "/submit-project" },
+      { label: "Volunteer", href: "/volunteer" },
+    ],
   },
 ];
