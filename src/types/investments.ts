@@ -50,3 +50,4 @@ export interface CompanyUpdate {
   content: string;
   link?: string;
 }
+
