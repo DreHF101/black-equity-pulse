@@ -19,6 +19,12 @@ const TopBar = ({ isMenuOpen, toggleMenu }: TopBarProps) => {
           <Link to="/" className="flex items-center">
             <h1 className="text-2xl font-bold">Black Equity Pulse</h1>
           </Link>
+          {/* Contribute button next to logo */}
+          <div className="ml-4 hidden sm:block">
+            <Button asChild variant="green" size="sm">
+              <Link to="/contribute">Contribute</Link>
+            </Button>
+          </div>
         </div>
 
         {/* Desktop Actions */}
@@ -47,7 +53,11 @@ const TopBar = ({ isMenuOpen, toggleMenu }: TopBarProps) => {
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="md:hidden">
+        <div className="md:hidden flex items-center">
+          {/* Add Contribute button on mobile */}
+          <Button asChild variant="green" size="sm" className="mr-3">
+            <Link to="/contribute">Contribute</Link>
+          </Button>
           <button onClick={toggleMenu} className="text-white hover:text-green-400">
             {isMenuOpen ? (
               <X className="h-6 w-6" />
