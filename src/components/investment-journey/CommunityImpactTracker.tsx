@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -120,8 +119,8 @@ const CommunityImpactTracker = () => {
                 <LineChart data={wealthGapData}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="year" />
-                  <YAxis tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`} />
-                  <Tooltip formatter={(value) => `$${value.toLocaleString()}`} />
+                  <YAxis tickFormatter={(value) => `$${(Number(value) / 1000).toFixed(0)}k`} />
+                  <Tooltip formatter={(value) => `$${Number(value).toLocaleString()}`} />
                   <Line type="monotone" dataKey="blackWealth" stroke="#22c55e" strokeWidth={3} name="Black Median Wealth" />
                   <Line type="monotone" dataKey="whiteWealth" stroke="#3b82f6" strokeWidth={3} name="White Median Wealth" />
                   <Line type="monotone" dataKey="gap" stroke="#ef4444" strokeWidth={2} strokeDasharray="5 5" name="Wealth Gap" />
@@ -258,13 +257,13 @@ const CommunityImpactTracker = () => {
                       <div>
                         <div className="text-sm text-gray-600">Black Americans</div>
                         <div className="text-lg font-bold">
-                          {item.metric.includes('Income') ? `$${item.black.toLocaleString()}` : `${item.black}%`}
+                          {item.metric.includes('Income') ? `$${Number(item.black).toLocaleString()}` : `${item.black}%`}
                         </div>
                       </div>
                       <div>
                         <div className="text-sm text-gray-600">White Americans</div>
                         <div className="text-lg font-bold">
-                          {item.metric.includes('Income') ? `$${item.white.toLocaleString()}` : `${item.white}%`}
+                          {item.metric.includes('Income') ? `$${Number(item.white).toLocaleString()}` : `${item.white}%`}
                         </div>
                       </div>
                       <div>
@@ -299,19 +298,19 @@ const CommunityImpactTracker = () => {
                       <div>
                         <div className="text-sm text-gray-600">Black Americans</div>
                         <div className="text-lg font-bold">
-                          {item.metric.includes('Value') ? `$${item.black.toLocaleString()}` : `${item.black}%`}
+                          {item.metric.includes('Value') ? `$${Number(item.black).toLocaleString()}` : `${item.black}%`}
                         </div>
                       </div>
                       <div>
                         <div className="text-sm text-gray-600">White Americans</div>
                         <div className="text-lg font-bold">
-                          {item.metric.includes('Value') ? `$${item.white.toLocaleString()}` : `${item.white}%`}
+                          {item.metric.includes('Value') ? `$${Number(item.white).toLocaleString()}` : `${item.white}%`}
                         </div>
                       </div>
                       <div>
                         <div className="text-sm text-gray-600">Gap/Ratio</div>
                         <div className="text-lg font-bold text-red-600">
-                          {item.gap ? `${item.gap}${item.metric.includes('Value') ? '' : '%'}` : `${item.ratio}x`}
+                          {item.gap !== undefined ? `${item.gap}${item.metric.includes('Value') ? '' : '%'}` : `${item.ratio}x`}
                         </div>
                       </div>
                     </div>
@@ -384,7 +383,7 @@ const CommunityImpactTracker = () => {
                   <XAxis dataKey="sector" />
                   <YAxis />
                   <Tooltip formatter={(value, name) => [
-                    name === 'investment' ? `$${(value / 1000000).toFixed(1)}M` : value,
+                    name === 'investment' ? `$${(Number(value) / 1000000).toFixed(1)}M` : value,
                     name === 'investment' ? 'Investment' : name === 'businesses' ? 'Businesses' : 'Jobs Created'
                   ]} />
                   <Bar dataKey="investment" fill="#22c55e" name="investment" />
@@ -401,7 +400,7 @@ const CommunityImpactTracker = () => {
                   <div className="space-y-2 text-center">
                     <div>
                       <div className="text-lg font-bold text-green-600">
-                        ${(sector.investment / 1000000).toFixed(1)}M
+                        ${(Number(sector.investment) / 1000000).toFixed(1)}M
                       </div>
                       <div className="text-xs text-gray-600">Investment</div>
                     </div>
