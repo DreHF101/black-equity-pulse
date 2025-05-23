@@ -1,6 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Calendar, Users } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const EventsCallToAction = () => {
   return (
@@ -12,9 +13,11 @@ const EventsCallToAction = () => {
         or addressing systemic disparities.
       </p>
       <div className="flex flex-col sm:flex-row justify-center gap-4">
-        <Button variant="whiteOutline" size="lg">
-          <Users className="mr-2 h-5 w-5" />
-          Host an Event
+        <Button variant="whiteOutline" size="lg" asChild>
+          <Link to="/host-event">
+            <Users className="mr-2 h-5 w-5" />
+            Host an Event
+          </Link>
         </Button>
         <Button variant="white" size="lg">
           <Calendar className="mr-2 h-5 w-5" />

@@ -23,9 +23,11 @@ const EventsHero = () => {
                 View All Events
               </Link>
             </Button>
-            <Button variant="whiteOutline" size="lg">
-              <Users className="mr-2 h-5 w-5" />
-              Host an Event
+            <Button variant="whiteOutline" size="lg" asChild>
+              <Link to="/host-event">
+                <Users className="mr-2 h-5 w-5" />
+                Host an Event
+              </Link>
             </Button>
           </div>
         </div>

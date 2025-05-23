@@ -17,6 +17,7 @@ import Footer from "./components/Footer";
 import InvestmentDetails from "./pages/InvestmentDetails";
 import InvestNow from "./pages/InvestNow";
 import SubmitProject from "./pages/SubmitProject";
+import HostEvent from "./pages/HostEvent"; // Add the new import
 import { Toaster } from "@/components/ui/toaster"
 import MainHeader from "./components/MainHeader";
 
@@ -37,6 +38,7 @@ function App() {
             <Route path="/forum" element={<Forum />} />
             <Route path="/events" element={<Events />} />
             <Route path="/all-events" element={<AllEvents />} />
+            <Route path="/host-event" element={<HostEvent />} /> {/* Add the new route */}
             <Route path="/newsletter" element={<Newsletter />} />
             <Route path="/about" element={<About />} />
             <Route path="/contribute" element={<Contribute />} />
