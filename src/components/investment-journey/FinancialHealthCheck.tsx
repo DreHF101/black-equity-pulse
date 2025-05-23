@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -7,10 +6,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from "recharts";
-import { DollarSign, TrendingUp, AlertTriangle, CheckCircle, PiggyBank, CreditCard } from "lucide-react";
+import { DollarSign, TrendingUp, AlertTriangle, CheckCircle, PiggyBank, CreditCard, RefreshCw, User } from "lucide-react";
+import { AssessmentFormData } from "./types";
+import { generateMockFinancialData, MockFinancialData } from "./utils/mockDataGenerator";
 
-const FinancialHealthCheck = () => {
-  const [financialData, setFinancialData] = useState({
+interface FinancialHealthCheckProps {
+  assessmentData: AssessmentFormData | null;
+  onComplete?: () => void;
+}
+
+const FinancialHealthCheck = ({ assessmentData, onComplete }: FinancialHealthCheckProps) => {
+  const [financialData, setFinancialData] = useState<MockFinancialData>({
     monthlyIncome: "",
     monthlyExpenses: "",
     savings: "",
@@ -20,9 +26,27 @@ const FinancialHealthCheck = () => {
   });
 
   const [healthScore, setHealthScore] = useState(0);
+  const [isCalculated, setIsCalculated] = useState(false);
+
+  // Generate mock data when assessment data is available
+  useEffect(() => {
+    if (assessmentData) {
+      const mockData = generateMockFinancialData(assessmentData);
+      setFinancialData(mockData);
+    }
+  }, [assessmentData]);
+
+  const handleRefreshData = () => {
+    if (assessmentData) {
+      const mockData = generateMockFinancialData(assessmentData);
+      setFinancialData(mockData);
+      setHealthScore(0);
+      setIsCalculated(false);
+    }
+  };
 
   const calculateHealthScore = () => {
-    // Simple scoring algorithm
+    // ... keep existing code (calculation logic)
     let score = 0;
     const income = parseFloat(financialData.monthlyIncome) || 0;
     const expenses = parseFloat(financialData.monthlyExpenses) || 0;
@@ -63,8 +87,14 @@ const FinancialHealthCheck = () => {
     else if (credit >= 600) score += 4;
 
     setHealthScore(score);
+    setIsCalculated(true);
+    
+    if (onComplete && score > 0) {
+      onComplete();
+    }
   };
 
+  // ... keep existing code (expense breakdown, benchmark data, helper functions)
   const expenseBreakdown = [
     { name: "Housing", value: 35, color: "#8884d8" },
     { name: "Transportation", value: 15, color: "#82ca9d" },
@@ -95,14 +125,42 @@ const FinancialHealthCheck = () => {
 
   return (
     <div className="space-y-8">
+      {assessmentData && (
+        <Card className="border-green-200 bg-green-50/50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <User className="h-5 w-5 text-green-600" />
+              Your Investment Profile Summary
+            </CardTitle>
+            <CardDescription>
+              Based on your assessment: {assessmentData.age} years old, {assessmentData.income} income, {assessmentData.investmentExperience} experience
+            </CardDescription>
+          </CardHeader>
+        </Card>
+      )}
+
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <PiggyBank className="h-5 w-5" />
             Financial Health Assessment
+            {assessmentData && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleRefreshData}
+                className="ml-auto"
+              >
+                <RefreshCw className="h-4 w-4 mr-2" />
+                Refresh Mock Data
+              </Button>
+            )}
           </CardTitle>
           <CardDescription>
-            Let's evaluate your current financial situation to provide personalized investment recommendations
+            {assessmentData 
+              ? "Pre-populated with mock data based on your assessment. You can modify values or refresh for new mock data."
+              : "Let's evaluate your current financial situation to provide personalized investment recommendations"
+            }
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -170,13 +228,14 @@ const FinancialHealthCheck = () => {
           </div>
           
           <Button onClick={calculateHealthScore} className="w-full">
-            Calculate Financial Health Score
+            {isCalculated ? 'Recalculate Financial Health Score' : 'Calculate Financial Health Score'}
           </Button>
         </CardContent>
       </Card>
 
       {healthScore > 0 && (
         <>
+          {/* ... keep existing code (score display cards and charts) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Card>
               <CardHeader>

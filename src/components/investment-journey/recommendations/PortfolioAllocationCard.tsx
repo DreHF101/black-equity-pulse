@@ -8,9 +8,10 @@ interface PortfolioAllocationProps {
     moderate: number;
     aggressive: number;
   };
+  investmentAmount?: number;
 }
 
-const PortfolioAllocationCard = ({ portfolioSuggestion }: PortfolioAllocationProps) => {
+const PortfolioAllocationCard = ({ portfolioSuggestion, investmentAmount = 1000 }: PortfolioAllocationProps) => {
   return (
     <Card>
       <CardHeader>
@@ -21,28 +22,28 @@ const PortfolioAllocationCard = ({ portfolioSuggestion }: PortfolioAllocationPro
         <div>
           <div className="flex justify-between text-sm mb-1">
             <span>Conservative ({portfolioSuggestion.conservative}%)</span>
-            <span className="text-green-600">${(portfolioSuggestion.conservative * 10).toFixed(0)}</span>
+            <span className="text-green-600">${((portfolioSuggestion.conservative / 100) * investmentAmount).toFixed(0)}</span>
           </div>
           <Progress value={portfolioSuggestion.conservative} className="h-2" />
         </div>
         <div>
           <div className="flex justify-between text-sm mb-1">
             <span>Moderate ({portfolioSuggestion.moderate}%)</span>
-            <span className="text-yellow-600">${(portfolioSuggestion.moderate * 10).toFixed(0)}</span>
+            <span className="text-yellow-600">${((portfolioSuggestion.moderate / 100) * investmentAmount).toFixed(0)}</span>
           </div>
           <Progress value={portfolioSuggestion.moderate} className="h-2" />
         </div>
         <div>
           <div className="flex justify-between text-sm mb-1">
             <span>Aggressive ({portfolioSuggestion.aggressive}%)</span>
-            <span className="text-red-600">${(portfolioSuggestion.aggressive * 10).toFixed(0)}</span>
+            <span className="text-red-600">${((portfolioSuggestion.aggressive / 100) * investmentAmount).toFixed(0)}</span>
           </div>
           <Progress value={portfolioSuggestion.aggressive} className="h-2" />
         </div>
         <div className="pt-4 border-t">
           <div className="flex justify-between font-medium">
             <span>Total Investment</span>
-            <span>$1,000</span>
+            <span>${investmentAmount.toLocaleString()}</span>
           </div>
         </div>
       </CardContent>

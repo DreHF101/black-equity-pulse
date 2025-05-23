@@ -12,7 +12,13 @@ import { toast } from "sonner";
 const StartInvestmentJourney = () => {
   const [activeTab, setActiveTab] = useState("assessment");
   const [journeyProgress, setJourneyProgress] = useState(20);
-  const [assessmentComplete, setAssessmentComplete] = useState(false);
+  const [completionStatus, setCompletionStatus] = useState({
+    assessment: false,
+    financialHealth: false,
+    recommendations: false,
+    plan: false,
+    communityImpact: false
+  });
   const [showResults, setShowResults] = useState(false);
   const [formData, setFormData] = useState<AssessmentFormData | null>(null);
 
@@ -33,7 +39,7 @@ const StartInvestmentJourney = () => {
 
   const handleAssessmentComplete = (data: AssessmentFormData) => {
     setFormData(data);
-    setAssessmentComplete(true);
+    setCompletionStatus(prev => ({ ...prev, assessment: true }));
     setShowResults(true);
     toast.success("Assessment completed successfully!", {
       description: "Your personalized investment profile has been created."
@@ -42,13 +48,17 @@ const StartInvestmentJourney = () => {
 
   const handleCloseResults = () => {
     setShowResults(false);
-    setActiveTab("recommendations");
-    updateProgress("recommendations");
+    setActiveTab("financial-health");
+    updateProgress("financial-health");
   };
 
   const handleTabChange = (value: string) => {
     setActiveTab(value);
     updateProgress(value);
+  };
+
+  const handleTabComplete = (tabName: string) => {
+    setCompletionStatus(prev => ({ ...prev, [tabName]: true }));
   };
 
   return (
@@ -62,9 +72,11 @@ const StartInvestmentJourney = () => {
         ) : (
           <JourneyTabs 
             activeTab={activeTab}
-            assessmentComplete={assessmentComplete}
+            completionStatus={completionStatus}
+            assessmentData={formData}
             onTabChange={handleTabChange}
             onAssessmentComplete={handleAssessmentComplete}
+            onTabComplete={handleTabComplete}
           />
         )}
 

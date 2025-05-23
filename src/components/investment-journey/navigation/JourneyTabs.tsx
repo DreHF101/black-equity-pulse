@@ -7,34 +7,74 @@ import InvestmentRecommendations from "../InvestmentRecommendations";
 import CommunityImpactTracker from "../CommunityImpactTracker";
 import WealthBuildingPlan from "../WealthBuildingPlan";
 
+interface CompletionStatus {
+  assessment: boolean;
+  financialHealth: boolean;
+  recommendations: boolean;
+  plan: boolean;
+  communityImpact: boolean;
+}
+
 interface JourneyTabsProps {
   activeTab: string;
-  assessmentComplete: boolean;
+  completionStatus: CompletionStatus;
+  assessmentData: AssessmentFormData | null;
   onTabChange: (value: string) => void;
   onAssessmentComplete: (data: AssessmentFormData) => void;
+  onTabComplete: (tabName: string) => void;
 }
 
 const JourneyTabs = ({ 
   activeTab, 
-  assessmentComplete, 
+  completionStatus, 
+  assessmentData,
   onTabChange, 
-  onAssessmentComplete 
+  onAssessmentComplete,
+  onTabComplete
 }: JourneyTabsProps) => {
   return (
     <Tabs defaultValue="assessment" value={activeTab} onValueChange={onTabChange} className="w-full">
       <TabsList className="grid w-full max-w-5xl mx-auto grid-cols-2 md:grid-cols-5 mb-8">
         <TabsTrigger value="assessment" className="relative">
           Assessment
-          {assessmentComplete && (
+          {completionStatus.assessment && (
             <span className="absolute -right-1 -top-1">
               <Check className="h-4 w-4 text-green-600" />
             </span>
           )}
         </TabsTrigger>
-        <TabsTrigger value="financial-health" disabled={!assessmentComplete}>Financial Health</TabsTrigger>
-        <TabsTrigger value="recommendations" disabled={!assessmentComplete}>Recommendations</TabsTrigger>
-        <TabsTrigger value="plan" disabled={!assessmentComplete}>Wealth Plan</TabsTrigger>
-        <TabsTrigger value="community-impact" disabled={!assessmentComplete}>Community Impact</TabsTrigger>
+        <TabsTrigger value="financial-health" disabled={!completionStatus.assessment} className="relative">
+          Financial Health
+          {completionStatus.financialHealth && (
+            <span className="absolute -right-1 -top-1">
+              <Check className="h-4 w-4 text-green-600" />
+            </span>
+          )}
+        </TabsTrigger>
+        <TabsTrigger value="recommendations" disabled={!completionStatus.assessment} className="relative">
+          Recommendations
+          {completionStatus.recommendations && (
+            <span className="absolute -right-1 -top-1">
+              <Check className="h-4 w-4 text-green-600" />
+            </span>
+          )}
+        </TabsTrigger>
+        <TabsTrigger value="plan" disabled={!completionStatus.assessment} className="relative">
+          Wealth Plan
+          {completionStatus.plan && (
+            <span className="absolute -right-1 -top-1">
+              <Check className="h-4 w-4 text-green-600" />
+            </span>
+          )}
+        </TabsTrigger>
+        <TabsTrigger value="community-impact" disabled={!completionStatus.assessment} className="relative">
+          Community Impact
+          {completionStatus.communityImpact && (
+            <span className="absolute -right-1 -top-1">
+              <Check className="h-4 w-4 text-green-600" />
+            </span>
+          )}
+        </TabsTrigger>
       </TabsList>
       
       <TabsContent value="assessment" className="space-y-8">
@@ -42,19 +82,31 @@ const JourneyTabs = ({
       </TabsContent>
       
       <TabsContent value="financial-health" className="space-y-8">
-        <FinancialHealthCheck />
+        <FinancialHealthCheck 
+          assessmentData={assessmentData}
+          onComplete={() => onTabComplete('financialHealth')}
+        />
       </TabsContent>
       
       <TabsContent value="recommendations" className="space-y-8">
-        <InvestmentRecommendations />
+        <InvestmentRecommendations 
+          assessmentData={assessmentData}
+          onComplete={() => onTabComplete('recommendations')}
+        />
       </TabsContent>
       
       <TabsContent value="plan" className="space-y-8">
-        <WealthBuildingPlan />
+        <WealthBuildingPlan 
+          assessmentData={assessmentData}
+          onComplete={() => onTabComplete('plan')}
+        />
       </TabsContent>
       
       <TabsContent value="community-impact" className="space-y-8">
-        <CommunityImpactTracker />
+        <CommunityImpactTracker 
+          assessmentData={assessmentData}
+          onComplete={() => onTabComplete('communityImpact')}
+        />
       </TabsContent>
     </Tabs>
   );
