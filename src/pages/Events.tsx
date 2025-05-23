@@ -1,6 +1,6 @@
 
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import EventsHero from "@/components/events/EventsHero";
 import EventsCalendar from "@/components/events/EventsCalendar";
 import EventsList from "@/components/events/EventsList";
@@ -14,10 +14,19 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, Users } from "lucide-react";
 
 const Events = () => {
+  const [searchParams] = useSearchParams();
   const [filterCategory, setFilterCategory] = useState<string>("all");
   const [filterType, setFilterType] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [viewMode, setViewMode] = useState<"list" | "calendar">("list");
+  
+  // Check URL parameters on component mount
+  useEffect(() => {
+    const viewParam = searchParams.get("view");
+    if (viewParam === "calendar") {
+      setViewMode("calendar");
+    }
+  }, [searchParams]);
   
   return (
     <div className="container mx-auto px-4 py-8">

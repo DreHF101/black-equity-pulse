@@ -15,7 +15,7 @@ const EventCalendarPreview = () => {
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold text-gray-900">Upcoming Events Calendar</h2>
         <Button variant="outline" className="border-green-700 text-green-700 hover:bg-green-50" asChild>
-          <Link to="/events">
+          <Link to="/events?view=calendar">
             View Full Calendar
           </Link>
         </Button>
@@ -31,7 +31,7 @@ const EventCalendarPreview = () => {
                 View all events in calendar format with filtering options by category, type, and location.
               </p>
               <Button className="bg-green-700 hover:bg-green-800" asChild>
-                <Link to="/events">
+                <Link to="/events?view=calendar">
                   View Calendar
                 </Link>
               </Button>
