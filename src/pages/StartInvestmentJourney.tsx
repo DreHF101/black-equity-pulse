@@ -1,5 +1,6 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { AssessmentFormData } from "@/components/investment-journey/InvestmentAssessmentForm";
 import AssessmentResults from "@/components/investment-journey/AssessmentResults";
 import JourneyHero from "@/components/investment-journey/hero/JourneyHero";
@@ -10,6 +11,9 @@ import CallToAction from "@/components/investment-journey/cta/CallToAction";
 import { toast } from "sonner";
 
 const StartInvestmentJourney = () => {
+  const [searchParams] = useSearchParams();
+  const stepParam = searchParams.get("step");
+  
   const [activeTab, setActiveTab] = useState("assessment");
   const [journeyProgress, setJourneyProgress] = useState(20);
   const [completionStatus, setCompletionStatus] = useState({
@@ -29,6 +33,16 @@ const StartInvestmentJourney = () => {
     { id: "plan", title: "Wealth Building Plan", progress: 80 },
     { id: "community-impact", title: "Community Impact", progress: 100 }
   ];
+
+  // Handle URL parameter for direct navigation to goals step
+  useEffect(() => {
+    if (stepParam === "goals") {
+      // Show a message about starting with assessment first
+      toast.info("Start with the assessment to unlock goal setting!", {
+        description: "Complete your investment assessment first to access personalized goal setting."
+      });
+    }
+  }, [stepParam]);
 
   const updateProgress = (step: string) => {
     const currentStep = journeySteps.find(s => s.id === step);

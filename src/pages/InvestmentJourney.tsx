@@ -92,7 +92,7 @@ const InvestmentJourney = () => {
               <li>• Community impact goals</li>
             </ul>
             <Button className="w-full" asChild>
-              <Link to="/start-investment-journey">Set Goals</Link>
+              <Link to="/start-investment-journey?step=goals">Set Goals</Link>
             </Button>
           </CardContent>
         </Card>
