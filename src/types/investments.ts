@@ -1,4 +1,5 @@
 
+
 export interface Startup {
   id: string;
   name: string;
@@ -50,4 +51,3 @@ export interface CompanyUpdate {
   content: string;
   link?: string;
 }
-

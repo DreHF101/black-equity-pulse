@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { 
@@ -433,17 +432,20 @@ const defaultUpdates = [
   {
     title: "Q1 2025 Results Exceed Expectations",
     date: "April 15, 2025",
-    content: "We're excited to announce that we've exceeded our Q1 2025 targets by 27%. Our customer acquisition costs have decreased by 18% while our retention rate has improved to 92%."
+    content: "We're excited to announce that we've exceeded our Q1 2025 targets by 27%. Our customer acquisition costs have decreased by 18% while our retention rate has improved to 92%.",
+    link: ""
   },
   {
     title: "New Strategic Partnership Announced",
     date: "March 8, 2025",
-    content: "We've finalized a strategic partnership with IndustryLeader Inc. that will expand our market reach and provide additional distribution channels for our products."
+    content: "We've finalized a strategic partnership with IndustryLeader Inc. that will expand our market reach and provide additional distribution channels for our products.",
+    link: ""
   },
   {
     title: "Product Launch Success",
     date: "February 12, 2025",
-    content: "Our new product line has launched successfully with over 5,000 sign-ups in the first week, exceeding our projections by 40%."
+    content: "Our new product line has launched successfully with over 5,000 sign-ups in the first week, exceeding our projections by 40%.",
+    link: ""
   }
 ];
 
