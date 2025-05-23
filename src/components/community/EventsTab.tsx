@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 // Events data for the community page
 const upcomingEvents = [
@@ -64,8 +65,10 @@ const EventsTab = () => {
               <p className="text-sm text-gray-600">Location: {event.location}</p>
             </CardContent>
             <CardFooter className="flex justify-end border-t pt-4">
-              <Button variant="outline" className="text-green-700 border-green-700 hover:bg-green-50">
-                Register
+              <Button variant="outline" className="text-green-700 border-green-700 hover:bg-green-50" asChild>
+                <Link to={`/event-registration/${event.id}`}>
+                  Register
+                </Link>
               </Button>
             </CardFooter>
           </Card>
@@ -86,16 +89,20 @@ const EventsTab = () => {
             </p>
           </CardContent>
           <CardFooter>
-            <Button className="bg-green-700 hover:bg-green-800">
-              Propose an Event
+            <Button className="bg-green-700 hover:bg-green-800" asChild>
+              <Link to="/host-event">
+                Propose an Event
+              </Link>
             </Button>
           </CardFooter>
         </Card>
       </div>
       
       <div className="flex justify-center mt-4">
-        <Button className="bg-green-700 hover:bg-green-800">
-          View Full Calendar <ArrowRight className="ml-2 h-4 w-4" />
+        <Button className="bg-green-700 hover:bg-green-800" asChild>
+          <Link to="/all-events">
+            View Full Calendar <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
         </Button>
       </div>
     </div>

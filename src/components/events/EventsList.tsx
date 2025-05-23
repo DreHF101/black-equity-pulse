@@ -5,6 +5,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { CalendarIcon, Clock, MapPin, Users, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { eventData } from "./EventsData";
+import { Link } from "react-router-dom";
 
 interface EventsListProps {
   searchQuery: string;
@@ -97,8 +98,10 @@ const EventsList = ({ searchQuery, filterCategory, filterType }: EventsListProps
             </CardContent>
             
             <CardFooter className="pt-4">
-              <Button className="w-full bg-green-700 hover:bg-green-800">
-                Register
+              <Button className="w-full bg-green-700 hover:bg-green-800" asChild>
+                <Link to={`/event-registration/${event.id}`}>
+                  Register
+                </Link>
               </Button>
             </CardFooter>
           </Card>

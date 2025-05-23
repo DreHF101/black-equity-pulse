@@ -9,6 +9,7 @@ import {
   TableRow 
 } from "@/components/ui/table";
 import { workshopData } from "./EventsData";
+import { Link } from "react-router-dom";
 
 interface UpcomingWorkshopsProps {
   category: string;
@@ -55,8 +56,10 @@ const UpcomingWorkshops = ({ category }: UpcomingWorkshopsProps) => {
                 </span>
               </TableCell>
               <TableCell className="text-right">
-                <Button size="sm" variant="outline" className="text-green-700 border-green-700">
-                  Enroll
+                <Button size="sm" variant="outline" className="text-green-700 border-green-700" asChild>
+                  <Link to={`/event-registration/${workshop.id}`}>
+                    Enroll
+                  </Link>
                 </Button>
               </TableCell>
             </TableRow>

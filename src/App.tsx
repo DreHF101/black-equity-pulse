@@ -18,7 +18,8 @@ import InvestmentDetails from "./pages/InvestmentDetails";
 import InvestNow from "./pages/InvestNow";
 import SubmitProject from "./pages/SubmitProject";
 import HostEvent from "./pages/HostEvent";
-import EventRegistration from "./pages/EventRegistration"; // Add the new import
+import EventRegistration from "./pages/EventRegistration";
+import EnrollCourse from "./pages/EnrollCourse"; // Add import for EnrollCourse
 import { Toaster } from "@/components/ui/toaster"
 import MainHeader from "./components/MainHeader";
 
@@ -40,13 +41,14 @@ function App() {
             <Route path="/events" element={<Events />} />
             <Route path="/all-events" element={<AllEvents />} />
             <Route path="/host-event" element={<HostEvent />} />
-            <Route path="/event-registration/:eventId?" element={<EventRegistration />} /> {/* Add the new route with optional ID parameter */}
+            <Route path="/event-registration/:eventId?" element={<EventRegistration />} />
             <Route path="/newsletter" element={<Newsletter />} />
             <Route path="/about" element={<About />} />
             <Route path="/contribute" element={<Contribute />} />
             <Route path="/investment/:id" element={<InvestmentDetails />} />
             <Route path="/invest-now" element={<InvestNow />} />
             <Route path="/submit-project" element={<SubmitProject />} />
+            <Route path="/investments/enroll/:courseId" element={<EnrollCourse />} /> {/* Add route for EnrollCourse */}
           </Routes>
         </main>
         <Footer />
