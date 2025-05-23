@@ -78,7 +78,7 @@ const NewsletterArchive = () => {
               </div>
             </CardContent>
             <CardFooter>
-              <Button variant="outline" className="w-full" asChild>
+              <Button variant="green" className="w-full" asChild>
                 <Link to={`/newsletter/${item.id}`}>
                   Read Newsletter
                 </Link>

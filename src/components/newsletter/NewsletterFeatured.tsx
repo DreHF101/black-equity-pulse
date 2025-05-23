@@ -74,7 +74,7 @@ const NewsletterFeatured = () => {
               </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full bg-green-700 hover:bg-green-800" asChild>
+              <Button variant="green" className="w-full" asChild>
                 <Link to={`/newsletter/${item.id}`}>
                   Read Featured Newsletter
                 </Link>

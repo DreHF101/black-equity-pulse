@@ -70,7 +70,7 @@ const EventCard = ({
       </CardContent>
       
       <CardFooter className="pt-4">
-        <Button className="w-full bg-green-700 hover:bg-green-800" asChild>
+        <Button variant="green" className="w-full" asChild>
           <Link to={`/event-registration/${id}`}>
             Register
           </Link>
