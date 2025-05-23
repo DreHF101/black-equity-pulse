@@ -1,18 +1,35 @@
-
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { User, DollarSign, Target, Clock, TrendingUp } from "lucide-react";
+import { toast } from "sonner";
 
-const InvestmentAssessmentForm = () => {
+// Define the assessment form data structure
+export interface AssessmentFormData {
+  age: string;
+  income: string;
+  investmentExperience: string;
+  riskTolerance: string;
+  investmentGoals: string[];
+  investmentAmount: number[];
+  timeHorizon: string;
+  communityFocus: string[];
+}
+
+interface InvestmentAssessmentFormProps {
+  onComplete?: (data: AssessmentFormData) => void;
+}
+
+const InvestmentAssessmentForm = ({ onComplete }: InvestmentAssessmentFormProps) => {
+  const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(1);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<AssessmentFormData>({
     age: "",
     income: "",
     investmentExperience: "",
@@ -63,6 +80,31 @@ const InvestmentAssessmentForm = () => {
   const prevStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1);
+    }
+  };
+
+  const handleCompleteAssessment = () => {
+    // Check if all required fields are filled
+    const requiredFields = ['age', 'income', 'investmentExperience', 'riskTolerance', 'timeHorizon'];
+    const missingFields = requiredFields.filter(field => !formData[field as keyof AssessmentFormData]);
+    
+    if (missingFields.length > 0) {
+      toast.error("Please complete all required fields before submitting", {
+        description: "Some information is missing or incomplete"
+      });
+      return;
+    }
+    
+    // If onComplete prop exists, call it with the form data
+    if (onComplete) {
+      onComplete(formData);
+    } else {
+      toast.success("Assessment completed!", {
+        description: "Your investment profile has been generated."
+      });
+      
+      // Default behavior if no onComplete handler is provided
+      navigate("/recommendations");
     }
   };
 
@@ -344,12 +386,19 @@ const InvestmentAssessmentForm = () => {
         >
           Previous
         </Button>
-        <Button
-          onClick={nextStep}
-          disabled={currentStep === totalSteps}
-        >
-          {currentStep === totalSteps ? 'Complete Assessment' : 'Next'}
-        </Button>
+        
+        {currentStep === totalSteps ? (
+          <Button 
+            onClick={handleCompleteAssessment}
+            className="bg-green-700 hover:bg-green-800"
+          >
+            Complete Assessment
+          </Button>
+        ) : (
+          <Button onClick={nextStep}>
+            Next
+          </Button>
+        )}
       </div>
     </div>
   );

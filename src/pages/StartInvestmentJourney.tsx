@@ -1,27 +1,32 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { Link } from "react-router-dom";
-import { TrendingUp, DollarSign, Users, Target, BarChart3, PieChart, LineChart, BookOpen } from "lucide-react";
-import InvestmentAssessmentForm from "@/components/investment-journey/InvestmentAssessmentForm";
+import { TrendingUp, DollarSign, Users, Target, BarChart3, BookOpen, ArrowRight, Check } from "lucide-react";
+import InvestmentAssessmentForm, { AssessmentFormData } from "@/components/investment-journey/InvestmentAssessmentForm";
 import FinancialHealthCheck from "@/components/investment-journey/FinancialHealthCheck";
 import InvestmentRecommendations from "@/components/investment-journey/InvestmentRecommendations";
 import CommunityImpactTracker from "@/components/investment-journey/CommunityImpactTracker";
 import WealthBuildingPlan from "@/components/investment-journey/WealthBuildingPlan";
-import EducationalResources from "@/components/investment-journey/EducationalResources";
+import AssessmentResults from "@/components/investment-journey/AssessmentResults";
+import { toast } from "sonner";
 
 const StartInvestmentJourney = () => {
   const [activeTab, setActiveTab] = useState("assessment");
-  const [journeyProgress, setJourneyProgress] = useState(0);
+  const [journeyProgress, setJourneyProgress] = useState(20);
+  const [assessmentComplete, setAssessmentComplete] = useState(false);
+  const [showResults, setShowResults] = useState(false);
+  const [formData, setFormData] = useState<AssessmentFormData | null>(null);
 
   const journeySteps = [
     { id: "assessment", title: "Investment Assessment", progress: 20 },
     { id: "financial-health", title: "Financial Health Check", progress: 40 },
     { id: "recommendations", title: "Personalized Recommendations", progress: 60 },
     { id: "plan", title: "Wealth Building Plan", progress: 80 },
-    { id: "start-investing", title: "Start Investing", progress: 100 }
+    { id: "community-impact", title: "Community Impact", progress: 100 }
   ];
 
   const updateProgress = (step: string) => {
@@ -29,6 +34,22 @@ const StartInvestmentJourney = () => {
     if (currentStep) {
       setJourneyProgress(currentStep.progress);
     }
+  };
+
+  const handleAssessmentComplete = (data: AssessmentFormData) => {
+    setFormData(data);
+    setAssessmentComplete(true);
+    setShowResults(true);
+    toast.success("Assessment completed successfully!", {
+      description: "Your personalized investment profile has been created."
+    });
+  };
+
+  const handleCloseResults = () => {
+    setShowResults(false);
+    // Move to recommendations tab
+    setActiveTab("recommendations");
+    updateProgress("recommendations");
   };
 
   return (
@@ -86,39 +107,51 @@ const StartInvestmentJourney = () => {
           </div>
         </div>
 
-        {/* Main Journey Tabs */}
-        <Tabs defaultValue="assessment" value={activeTab} onValueChange={(value) => {
-          setActiveTab(value);
-          updateProgress(value);
-        }} className="w-full">
-          <TabsList className="grid w-full max-w-5xl mx-auto grid-cols-2 md:grid-cols-5 mb-8">
-            <TabsTrigger value="assessment">Assessment</TabsTrigger>
-            <TabsTrigger value="financial-health">Financial Health</TabsTrigger>
-            <TabsTrigger value="recommendations">Recommendations</TabsTrigger>
-            <TabsTrigger value="plan">Wealth Plan</TabsTrigger>
-            <TabsTrigger value="community-impact">Community Impact</TabsTrigger>
-          </TabsList>
-          
-          <TabsContent value="assessment" className="space-y-8">
-            <InvestmentAssessmentForm />
-          </TabsContent>
-          
-          <TabsContent value="financial-health" className="space-y-8">
-            <FinancialHealthCheck />
-          </TabsContent>
-          
-          <TabsContent value="recommendations" className="space-y-8">
-            <InvestmentRecommendations />
-          </TabsContent>
-          
-          <TabsContent value="plan" className="space-y-8">
-            <WealthBuildingPlan />
-          </TabsContent>
-          
-          <TabsContent value="community-impact" className="space-y-8">
-            <CommunityImpactTracker />
-          </TabsContent>
-        </Tabs>
+        {/* Main Journey Content */}
+        {showResults && formData ? (
+          <AssessmentResults formData={formData} onClose={handleCloseResults} />
+        ) : (
+          /* Main Journey Tabs */
+          <Tabs defaultValue="assessment" value={activeTab} onValueChange={(value) => {
+            setActiveTab(value);
+            updateProgress(value);
+          }} className="w-full">
+            <TabsList className="grid w-full max-w-5xl mx-auto grid-cols-2 md:grid-cols-5 mb-8">
+              <TabsTrigger value="assessment" className="relative">
+                Assessment
+                {assessmentComplete && (
+                  <span className="absolute -right-1 -top-1">
+                    <Check className="h-4 w-4 text-green-600" />
+                  </span>
+                )}
+              </TabsTrigger>
+              <TabsTrigger value="financial-health" disabled={!assessmentComplete}>Financial Health</TabsTrigger>
+              <TabsTrigger value="recommendations" disabled={!assessmentComplete}>Recommendations</TabsTrigger>
+              <TabsTrigger value="plan" disabled={!assessmentComplete}>Wealth Plan</TabsTrigger>
+              <TabsTrigger value="community-impact" disabled={!assessmentComplete}>Community Impact</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="assessment" className="space-y-8">
+              <InvestmentAssessmentForm onComplete={handleAssessmentComplete} />
+            </TabsContent>
+            
+            <TabsContent value="financial-health" className="space-y-8">
+              <FinancialHealthCheck />
+            </TabsContent>
+            
+            <TabsContent value="recommendations" className="space-y-8">
+              <InvestmentRecommendations />
+            </TabsContent>
+            
+            <TabsContent value="plan" className="space-y-8">
+              <WealthBuildingPlan />
+            </TabsContent>
+            
+            <TabsContent value="community-impact" className="space-y-8">
+              <CommunityImpactTracker />
+            </TabsContent>
+          </Tabs>
+        )}
 
         {/* Quick Access to Resources */}
         <div className="mt-16">

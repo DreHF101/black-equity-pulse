@@ -62,6 +62,7 @@ function App() {
             <Route path="/volunteer" element={<Volunteer />} />
             <Route path="/investments/startups" element={<Startups />} />
             <Route path="/education-sponsorship" element={<EducationSponsorship />} />
+            <Route path="/assessment-results" element={<StartInvestmentJourney />} />
           </Routes>
         </main>
         <Footer />
