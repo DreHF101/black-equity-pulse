@@ -13,7 +13,7 @@ import {
   ListChecks,
   Coins,
   BarChart2,
-  Graduation,
+  GraduationCap,
 } from "lucide-react";
 
 type NavigationItem = {

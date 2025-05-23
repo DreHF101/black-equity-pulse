@@ -1,5 +1,5 @@
 
-import { Graduation, ArrowRight } from "lucide-react";
+import { GraduationCap, ArrowRight } from "lucide-react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -25,7 +25,7 @@ const SponsorEducationCard = ({ className, variant = 'default' }: SponsorEducati
     <Card className={className}>
       <CardHeader className="pb-2">
         <div className="mb-3">
-          <Graduation className="h-10 w-10 text-green-600" />
+          <GraduationCap className="h-10 w-10 text-green-600" />
         </div>
         <h3 className="text-2xl font-bold">Education Sponsorship</h3>
         <CardDescription className="text-base">

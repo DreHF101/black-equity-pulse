@@ -1,6 +1,7 @@
+
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Home from './pages/Home';
+import Home from './pages/Index';
 import About from './pages/About';
 import Statistics from './pages/Statistics';
 import Investments from './pages/Investments';
@@ -9,15 +10,15 @@ import Community from './pages/Community';
 import Contribute from './pages/Contribute';
 import FinancialEducation from './components/investments/FinancialEducation';
 import InvestmentOpportunities from './components/investments/InvestmentOpportunities';
-import CommunityFund from './components/investments/CommunityFund';
-import EquityCrowdfunding from './components/investments/EquityCrowdfunding';
-import DirectInvestment from './components/investments/DirectInvestment';
-import ExploreFunds from './components/investments/ExploreFunds';
+import CommunityFund from './pages/CommunityFund';
+import EquityCrowdfunding from './pages/EquityCrowdfunding';
+import DirectInvestment from './pages/DirectInvestment';
+import ExploreFunds from './pages/ExploreFunds';
 import Events from './pages/Events';
 import Forum from './pages/Forum';
 import SubmitProject from './pages/SubmitProject';
-import Volunteer from './pages/Volunteer';
-import Startups from './pages/Startups';
+import Volunteer from './pages/Contribute';
+import Startups from './pages/Investments';
 import EducationSponsorship from './pages/EducationSponsorship';
 
 function App() {

@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Graduation, BookOpen, Users } from "lucide-react";
+import { GraduationCap, BookOpen, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -18,7 +18,7 @@ const sponsorshipOptions: SponsorshipOption[] = [
     id: "workshops",
     title: "Workshop Sponsorship",
     description: "Fund financial education workshops and courses for community members",
-    icon: <Graduation className="h-8 w-8 text-green-600" />,
+    icon: <GraduationCap className="h-8 w-8 text-green-600" />,
     benefits: [
       "Support 10-20 participants per workshop",
       "Branded materials and recognition",

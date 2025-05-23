@@ -1,8 +1,9 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "react-router-dom";
-import { Heart, Coins, DollarSign, Lightbulb, Users, Graduation } from "lucide-react";
+import { Heart, Coins, DollarSign, Lightbulb, Users, GraduationCap } from "lucide-react";
 import SponsorEducationCard from "@/components/education/SponsorEducationCard";
 
 const ContributeOptions = [
