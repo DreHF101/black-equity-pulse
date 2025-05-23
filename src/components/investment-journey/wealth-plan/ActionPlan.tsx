@@ -5,6 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Calendar, DollarSign, Target, TrendingUp } from "lucide-react";
 import { AssessmentFormData } from "../types";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface ActionPlanProps {
   assessmentData: AssessmentFormData;
@@ -12,6 +13,7 @@ interface ActionPlanProps {
 
 const ActionPlan = ({ assessmentData }: ActionPlanProps) => {
   const [checkedItems, setCheckedItems] = useState<string[]>([]);
+  const navigate = useNavigate();
 
   const handleCheckChange = (stepId: string, checked: boolean) => {
     if (checked) {
@@ -19,6 +21,10 @@ const ActionPlan = ({ assessmentData }: ActionPlanProps) => {
     } else {
       setCheckedItems(checkedItems.filter(id => id !== stepId));
     }
+  };
+
+  const handleGetStarted = () => {
+    navigate('/action-plan', { state: { assessmentData } });
   };
 
   const actionSteps = [
@@ -90,7 +96,7 @@ const ActionPlan = ({ assessmentData }: ActionPlanProps) => {
           ))}
         </div>
         <div className="mt-6 flex gap-4">
-          <Button className="flex-1">Get Started</Button>
+          <Button className="flex-1" onClick={handleGetStarted}>Get Started</Button>
           <Button variant="outline" className="flex-1">Schedule Consultation</Button>
         </div>
       </CardContent>
