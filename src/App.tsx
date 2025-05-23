@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Index from '@/pages/Index';
 import About from '@/pages/About';
@@ -24,6 +25,8 @@ import Investments from '@/pages/Investments';
 import InvestmentDetails from '@/pages/InvestmentDetails';
 import AllInvestments from '@/pages/AllInvestments';
 import DirectInvestment from '@/pages/DirectInvestment';
+import CommunityFund from '@/pages/CommunityFund';
+import ExploreFunds from '@/pages/ExploreFunds';
 import InvestNow from '@/pages/InvestNow';
 import AllProjects from '@/pages/AllProjects';
 import SubmitProject from '@/pages/SubmitProject';
@@ -62,6 +65,8 @@ function App() {
           <Route path="/investments/:id" element={<InvestmentDetails />} />
           <Route path="/all-investments" element={<AllInvestments />} />
           <Route path="/direct-investment" element={<DirectInvestment />} />
+          <Route path="/community-fund" element={<CommunityFund />} />
+          <Route path="/explore-funds" element={<ExploreFunds />} />
           <Route path="/invest-now" element={<InvestNow />} />
           <Route path="/projects" element={<AllProjects />} />
           <Route path="/submit-project" element={<SubmitProject />} />

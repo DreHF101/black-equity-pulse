@@ -1,3 +1,4 @@
+
 import {
   Home,
   LayoutDashboard,
@@ -49,6 +50,8 @@ export const navigationItems = [
     subItems: [
       { label: "Investment Opportunities", href: "/investments" },
       { label: "Direct Investment", href: "/direct-investment" },
+      { label: "Community Fund", href: "/community-fund" },
+      { label: "Explore Funds", href: "/explore-funds" },
       { label: "Wealth Gap Statistics", href: "/investments?tab=wealth-gap" },
       { label: "Financial Education", href: "/investments?tab=education" },
       { label: "Community Funding", href: "/investments?tab=funding" },

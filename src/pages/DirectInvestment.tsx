@@ -35,7 +35,8 @@ const DirectInvestment = () => {
         "Quarterly dividend payments"
       ],
       buttonText: "Explore Funds",
-      buttonLink: "/investments"
+      buttonLink: "/explore-funds",
+      buttonColor: "blue"
     },
     {
       id: "equity",
@@ -137,6 +138,7 @@ const DirectInvestment = () => {
               features={type.features}
               buttonText={type.buttonText}
               buttonLink={type.buttonLink}
+              buttonColor={type.buttonColor}
             />
           ))}
         </div>

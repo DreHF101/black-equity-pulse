@@ -13,6 +13,7 @@ interface InvestmentTypeCardProps {
   features: string[];
   buttonText: string;
   buttonLink: string;
+  buttonColor?: string;
 }
 
 const InvestmentTypeCard = ({
@@ -22,8 +23,14 @@ const InvestmentTypeCard = ({
   backgroundColor,
   features,
   buttonText,
-  buttonLink
+  buttonLink,
+  buttonColor = "green"
 }: InvestmentTypeCardProps) => {
+  const buttonColorClasses = 
+    buttonColor === "green" ? "bg-green-600 hover:bg-green-700" : 
+    buttonColor === "blue" ? "bg-blue-600 hover:bg-blue-700" : 
+    "bg-green-600 hover:bg-green-700";
+
   return (
     <Card className="border overflow-hidden h-full flex flex-col">
       <div className={`${backgroundColor} px-6 py-6`}>
@@ -48,7 +55,7 @@ const InvestmentTypeCard = ({
         </ul>
       </CardContent>
       <CardFooter>
-        <Button variant="green" className="w-full flex justify-between items-center" asChild>
+        <Button className={`w-full flex justify-between items-center text-white ${buttonColorClasses}`} asChild>
           <Link to={buttonLink}>
             <span>{buttonText}</span>
             <ArrowRight className="h-4 w-4" />
