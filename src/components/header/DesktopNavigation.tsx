@@ -10,6 +10,49 @@ import {
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
 import { navigationItems } from "./navigationItems";
+import {
+  ChevronDown,
+  Education,
+  Briefcase,
+  Home,
+  Building,
+  BarChart3,
+  UserCircle,
+  BookOpen,
+  Calendar,
+  Users
+} from "lucide-react";
+
+// Map of icons for each subcategory
+const getIcon = (title: string) => {
+  const iconMap: Record<string, React.ComponentType<any>> = {
+    // Statistics subcategories
+    "Education": Education,
+    "Employment": Briefcase,
+    "Housing": Home,
+    "Criminal Justice": Building,
+    "Income & Wealth": BarChart3,
+    "Health": UserCircle,
+    
+    // Investments subcategories
+    "Opportunities": Briefcase,
+    "Wealth Gap": BarChart3,
+    "Financial Education": BookOpen,
+    "Community Funding": Users,
+    
+    // Community subcategories
+    "Forum": Users,
+    "Events": Calendar,
+    "Resources": BookOpen,
+    
+    // Learn subcategories
+    "Methodology": BookOpen,
+    "Data Sources": BarChart3,
+    "Newsletter": BookOpen,
+  };
+  
+  return iconMap[title] || BookOpen;
+};
 
 const DesktopNavigation = () => {
   const location = useLocation();
@@ -28,19 +71,23 @@ const DesktopNavigation = () => {
                   {item.title}
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[200px] gap-1 p-2">
-                    {item.subItems.map((subItem) => (
-                      <li key={subItem.title}>
-                        <NavigationMenuLink asChild>
-                          <Link
-                            to={subItem.href}
-                            className="block select-none space-y-1 rounded-md p-3 text-sm leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                          >
-                            {subItem.title}
-                          </Link>
-                        </NavigationMenuLink>
-                      </li>
-                    ))}
+                  <ul className="grid w-[240px] gap-1 p-3">
+                    {item.subItems.map((subItem) => {
+                      const Icon = getIcon(subItem.title);
+                      return (
+                        <li key={subItem.title}>
+                          <NavigationMenuLink asChild>
+                            <Link
+                              to={subItem.href}
+                              className="flex items-center gap-2 rounded-md p-3 text-sm leading-none hover:bg-accent hover:text-accent-foreground"
+                            >
+                              <Icon className="h-4 w-4 text-gray-500" />
+                              <span>{subItem.title}</span>
+                            </Link>
+                          </NavigationMenuLink>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </NavigationMenuContent>
               </>
