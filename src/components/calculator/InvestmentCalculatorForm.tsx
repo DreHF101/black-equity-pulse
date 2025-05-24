@@ -19,21 +19,18 @@ interface InvestmentCalculatorFormProps {
 const InvestmentCalculatorForm = ({ formData, onFormChange, onSubmit, onReset }: InvestmentCalculatorFormProps) => {
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted via form handler');
+    console.log('Form submitted - triggering calculation');
+    console.log('Form data being calculated:', formData);
     onSubmit();
   };
 
-  const handleCalculateClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    console.log('Calculate button clicked directly');
+  const handleCalculateClick = () => {
+    console.log('Calculate button clicked - starting calculation');
     console.log('Current form data:', formData);
     onSubmit();
   };
 
-  const handleResetClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const handleResetClick = () => {
     console.log('Reset button clicked');
     onReset();
   };
@@ -166,17 +163,17 @@ const InvestmentCalculatorForm = ({ formData, onFormChange, onSubmit, onReset }:
 
           <div className="flex gap-4 pt-4">
             <Button 
-              onClick={handleCalculateClick} 
-              className="flex-1 bg-green-700 hover:bg-green-800"
               type="submit"
+              onClick={handleCalculateClick}
+              className="flex-1 bg-green-700 hover:bg-green-800"
             >
               Calculate Returns
             </Button>
             <Button 
-              onClick={handleResetClick} 
+              type="button"
+              onClick={handleResetClick}
               variant="outline" 
               className="flex items-center gap-2"
-              type="button"
             >
               <RotateCcw className="h-4 w-4" />
               Reset

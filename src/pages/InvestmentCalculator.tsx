@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import InvestmentCalculatorForm from '@/components/calculator/InvestmentCalculatorForm';
 import CalculatorResults from '@/components/calculator/CalculatorResults';
@@ -9,6 +9,7 @@ import CommunityImpactProjections from '@/components/calculator/CommunityImpactP
 import { useInvestmentCalculator } from '@/hooks/useInvestmentCalculator';
 
 const InvestmentCalculator = () => {
+  const [activeTab, setActiveTab] = useState('calculator');
   const {
     formData,
     results,
@@ -18,6 +19,20 @@ const InvestmentCalculator = () => {
     resetCalculator,
     downloadResults
   } = useInvestmentCalculator();
+
+  const handleCalculation = () => {
+    console.log('Starting calculation process...');
+    handleFormSubmit();
+    // Switch to results tab after calculation
+    console.log('Switching to results tab...');
+    setActiveTab('results');
+  };
+
+  const handleReset = () => {
+    console.log('Resetting calculator...');
+    resetCalculator();
+    setActiveTab('calculator');
+  };
 
   return (
     <div className="container mx-auto py-8 px-4">
@@ -32,7 +47,7 @@ const InvestmentCalculator = () => {
           </p>
         </div>
 
-        <Tabs defaultValue="calculator" className="w-full">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 mb-8">
             <TabsTrigger value="calculator">Calculator</TabsTrigger>
             <TabsTrigger value="results">Results</TabsTrigger>
@@ -45,8 +60,8 @@ const InvestmentCalculator = () => {
             <InvestmentCalculatorForm 
               formData={formData}
               onFormChange={handleFormChange}
-              onSubmit={handleFormSubmit}
-              onReset={resetCalculator}
+              onSubmit={handleCalculation}
+              onReset={handleReset}
             />
           </TabsContent>
 

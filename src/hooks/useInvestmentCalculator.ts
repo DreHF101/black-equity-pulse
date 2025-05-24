@@ -58,6 +58,8 @@ export function useInvestmentCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
 
   const calculateInvestmentReturns = (data: InvestmentFormData): CalculationResults => {
+    console.log('Starting calculation with data:', data);
+    
     const { initialAmount, monthlyContribution, annualReturn, timeHorizon, taxRate, inflationRate } = data;
     
     const monthlyReturn = annualReturn / 100 / 12;
@@ -69,6 +71,8 @@ export function useInvestmentCalculator() {
     const yearlyBreakdown = [];
     const monthlyProjections = [];
     let totalContributions = initialAmount;
+    
+    console.log('Initial setup:', { monthlyReturn, totalMonths, monthlyInflation, taxRateDecimal });
     
     // Calculate month by month with compound interest
     for (let month = 1; month <= totalMonths; month++) {
@@ -127,7 +131,7 @@ export function useInvestmentCalculator() {
     const purchasingPower = (inflationAdjustedAmount / totalContributions) * 100;
     const netWorthIncrease = afterTaxAmount - totalContributions;
     
-    return {
+    const calculationResults = {
       finalAmount: Math.round(finalAmount),
       totalContributions: Math.round(totalContributions),
       totalGains: Math.round(totalGains),
@@ -144,16 +148,25 @@ export function useInvestmentCalculator() {
         netWorthIncrease: Math.round(netWorthIncrease),
       },
     };
+    
+    console.log('Calculation completed:', calculationResults);
+    return calculationResults;
   };
 
   const handleFormSubmit = () => {
-    const calculatedResults = calculateInvestmentReturns(formData);
-    setResults(calculatedResults);
-    setIsCalculated(true);
-    console.log('Investment calculation completed:', calculatedResults);
+    console.log('Form submit triggered - calculating returns...');
+    try {
+      const calculatedResults = calculateInvestmentReturns(formData);
+      setResults(calculatedResults);
+      setIsCalculated(true);
+      console.log('Results set successfully:', calculatedResults);
+    } catch (error) {
+      console.error('Error during calculation:', error);
+    }
   };
 
   const handleFormChange = (field: keyof InvestmentFormData, value: any) => {
+    console.log(`Updating ${field} to:`, value);
     setFormData(prev => ({
       ...prev,
       [field]: value,
@@ -161,6 +174,7 @@ export function useInvestmentCalculator() {
   };
 
   const resetCalculator = () => {
+    console.log('Resetting calculator to default values');
     setResults(null);
     setIsCalculated(false);
     setFormData({
@@ -176,7 +190,12 @@ export function useInvestmentCalculator() {
   };
 
   const downloadResults = () => {
-    if (!results) return;
+    if (!results) {
+      console.log('No results to download');
+      return;
+    }
+
+    console.log('Generating download report...');
 
     const formatCurrency = (amount: number) => {
       return new Intl.NumberFormat('en-US', {
@@ -234,6 +253,8 @@ Visit our website for more financial tools and resources.
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+    
+    console.log('Download initiated successfully');
   };
 
   return {
