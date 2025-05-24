@@ -14,6 +14,8 @@ import {
   Coins,
   BarChart2,
   GraduationCap,
+  Heart,
+  DollarSign,
 } from "lucide-react";
 
 type NavigationItem = {
@@ -79,9 +81,12 @@ export const navigationItems = [
     href: "/contribute",
     subItems: [
       { label: "Ways to Support", href: "/contribute" },
+      { label: "Donate", href: "/donate" },
       { label: "Sponsor Education", href: "/education-sponsorship" },
       { label: "Submit Project", href: "/submit-project" },
+      { label: "Submit Ideas", href: "/submit-idea" },
       { label: "Volunteer", href: "/volunteer" },
+      { label: "Schedule Consultation", href: "/schedule-consultation" },
     ],
   },
 ];

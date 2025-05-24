@@ -14,6 +14,11 @@ import HostEvent from './pages/HostEvent';
 import Forum from "@/pages/Forum";
 import NewTopic from "@/pages/NewTopic";
 import ScheduleConsultation from "@/pages/ScheduleConsultation";
+import Contribute from "@/pages/Contribute";
+import Volunteer from "@/pages/Volunteer";
+import Donate from "@/pages/Donate";
+import SubmitProject from "@/pages/SubmitProject";
+import SubmitIdea from "@/pages/SubmitIdea";
 
 function App() {
   return (
@@ -33,6 +38,11 @@ function App() {
             <Route path="/forum" element={<Forum />} />
             <Route path="/forum/new" element={<NewTopic />} />
             <Route path="/schedule-consultation" element={<ScheduleConsultation />} />
+            <Route path="/contribute" element={<Contribute />} />
+            <Route path="/volunteer" element={<Volunteer />} />
+            <Route path="/donate" element={<Donate />} />
+            <Route path="/submit-project" element={<SubmitProject />} />
+            <Route path="/submit-idea" element={<SubmitIdea />} />
           </Routes>
         </main>
         <Footer />
