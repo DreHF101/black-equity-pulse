@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { MessageSquare, Calendar, BookOpen } from 'lucide-react';
+import { MessageSquare, Calendar, BookOpen, Calculator } from 'lucide-react';
 
 const CallToAction = () => {
   return (
@@ -16,6 +16,11 @@ const CallToAction = () => {
         
         <div className="flex flex-wrap gap-4 justify-center">
           <Button size="lg" className="bg-white text-green-800 hover:bg-gray-100 font-semibold" asChild>
+            <Link to="/investment-calculator">
+              Calculate Returns <Calculator className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+          <Button size="lg" className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-green-800 font-semibold" asChild>
             <Link to="/forum/new">
               Start a Discussion <MessageSquare className="ml-2 h-4 w-4" />
             </Link>
