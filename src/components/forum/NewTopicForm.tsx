@@ -23,9 +23,9 @@ import { forumCategories } from "@/data/forumData";
 import { useNavigate } from "react-router-dom";
 
 interface NewTopicFormData {
-  title: string;
-  category: string;
-  content: string;
+  title?: string;
+  category?: string;
+  content?: string;
   tags?: string;
 }
 
