@@ -255,9 +255,11 @@ const ImpactDashboard = ({ assessmentData, onBack }: ImpactDashboardProps) => {
             <Download className="h-4 w-4 mr-2" />
             Download Report
           </Button>
-          <Button className="bg-green-600 hover:bg-green-700">
-            <FileText className="h-4 w-4 mr-2" />
-            Schedule Consultation
+          <Button className="bg-green-600 hover:bg-green-700" asChild>
+            <Link to="/schedule-consultation">
+              <FileText className="h-4 w-4 mr-2" />
+              Schedule Consultation
+            </Link>
           </Button>
         </div>
       </div>

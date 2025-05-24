@@ -13,6 +13,7 @@ import StartInvestmentJourney from './pages/StartInvestmentJourney';
 import HostEvent from './pages/HostEvent';
 import Forum from "@/pages/Forum";
 import NewTopic from "@/pages/NewTopic";
+import ScheduleConsultation from "@/pages/ScheduleConsultation";
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
             <Route path="/host-event" element={<HostEvent />} />
             <Route path="/forum" element={<Forum />} />
             <Route path="/forum/new" element={<NewTopic />} />
+            <Route path="/schedule-consultation" element={<ScheduleConsultation />} />
           </Routes>
         </main>
         <Footer />
