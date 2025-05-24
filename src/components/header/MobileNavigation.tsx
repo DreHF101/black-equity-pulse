@@ -3,6 +3,7 @@ import { useState } from "react";
 import { navigationItems } from "./navigationItems";
 import MobileNavigationItem from "./components/MobileNavigationItem";
 import MobileAuthButtons from "./components/MobileAuthButtons";
+import LanguageSelector from "./LanguageSelector";
 
 interface MobileNavigationProps {
   isMenuOpen: boolean;
@@ -37,6 +38,15 @@ const MobileNavigation = ({ isMenuOpen, setIsMenuOpen }: MobileNavigationProps) 
             onCloseMenu={handleCloseMenu}
           />
         ))}
+        
+        <div className="pt-4 border-t border-gray-200">
+          <div className="flex items-center justify-between mb-4">
+            <span className="text-sm font-medium text-gray-700">Language</span>
+            <div className="bg-black rounded-md p-2">
+              <LanguageSelector />
+            </div>
+          </div>
+        </div>
         
         <MobileAuthButtons onCloseMenu={handleCloseMenu} />
       </div>

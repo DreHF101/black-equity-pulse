@@ -1,8 +1,9 @@
 
 import { Link } from "react-router-dom";
-import { Globe, ChevronDown, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
+import LanguageSelector from "./LanguageSelector";
 
 interface TopBarProps {
   isMenuOpen: boolean;
@@ -39,11 +40,7 @@ const TopBar = ({ isMenuOpen, toggleMenu }: TopBarProps) => {
             Sources
           </Link>
           
-          <div className="flex items-center text-white hover:text-green-400 px-3 cursor-pointer">
-            <Globe className="h-4 w-4 mr-1" />
-            <span className="font-medium">US</span>
-            <ChevronDown className="h-4 w-4 ml-1" />
-          </div>
+          <LanguageSelector />
           
           <Button asChild variant="whiteOutline">
             <Link to="/auth">
