@@ -2,13 +2,13 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import StatisticsLayout from "@/components/statistics/StatisticsLayout";
-import RevolutionaryStatisticsContainer from "@/components/statistics/RevolutionaryStatisticsContainer";
-import RevolutionaryStatisticsTabs from "@/components/statistics/RevolutionaryStatisticsTabs";
-import { REVOLUTIONARY_STATISTICS_CATEGORIES, getRevolutionarySubcategories } from "@/constants/revolutionaryStatistics";
+import EnhancedStatisticsContainer from "@/components/statistics/EnhancedStatisticsContainer";
+import StatisticsTabs from "@/components/statistics/StatisticsTabs";
+import { STATISTICS_CATEGORIES, getSubcategoriesForCategory } from "@/constants/statistics";
 
 const Statistics = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeCategory, setActiveCategory] = useState('wealth-building');
+  const [activeCategory, setActiveCategory] = useState('education');
   const [activeSubcategory, setActiveSubcategory] = useState('');
 
   // Initialize category and subcategory from URL or defaults
@@ -16,10 +16,10 @@ const Statistics = () => {
     const categoryParam = searchParams.get("category");
     const subcategoryParam = searchParams.get("subcategory");
     
-    if (categoryParam && REVOLUTIONARY_STATISTICS_CATEGORIES[categoryParam]) {
+    if (categoryParam && STATISTICS_CATEGORIES[categoryParam]) {
       setActiveCategory(categoryParam);
       
-      const subcategories = getRevolutionarySubcategories(categoryParam);
+      const subcategories = getSubcategoriesForCategory(categoryParam);
       const subcategoryKeys = Object.keys(subcategories);
       
       if (subcategoryParam && subcategories[subcategoryParam]) {
@@ -28,9 +28,9 @@ const Statistics = () => {
         setActiveSubcategory(subcategoryKeys[0]);
       }
     } else {
-      // Default to wealth-building category
-      setActiveCategory('wealth-building');
-      const subcategories = getRevolutionarySubcategories('wealth-building');
+      // Default to education category
+      setActiveCategory('education');
+      const subcategories = getSubcategoriesForCategory('education');
       const subcategoryKeys = Object.keys(subcategories);
       if (subcategoryKeys.length > 0) {
         setActiveSubcategory(subcategoryKeys[0]);
@@ -42,7 +42,7 @@ const Statistics = () => {
     setActiveCategory(category);
     
     // Set first subcategory as default
-    const subcategories = getRevolutionarySubcategories(category);
+    const subcategories = getSubcategoriesForCategory(category);
     const subcategoryKeys = Object.keys(subcategories);
     const firstSubcategory = subcategoryKeys.length > 0 ? subcategoryKeys[0] : '';
     setActiveSubcategory(firstSubcategory);
@@ -53,7 +53,7 @@ const Statistics = () => {
       ...(firstSubcategory && { subcategory: firstSubcategory })
     });
     
-    console.log(`Revolutionary category changed to: ${category}, subcategory: ${firstSubcategory}`);
+    console.log(`Category changed to: ${category}, subcategory: ${firstSubcategory}`);
   };
 
   const handleSubcategoryChange = (subcategory: string) => {
@@ -63,16 +63,28 @@ const Statistics = () => {
       subcategory 
     });
     
-    console.log(`Revolutionary subcategory changed to: ${subcategory}`);
+    console.log(`Subcategory changed to: ${subcategory}`);
   };
 
   return (
     <StatisticsLayout>
-      <RevolutionaryStatisticsTabs 
-        activeCategory={activeCategory}
-        onCategoryChange={handleCategoryChange}
-      />
-      <RevolutionaryStatisticsContainer
+      <div className="mb-8">
+        <div className="text-center mb-6">
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">
+            Black Community Statistics
+          </h1>
+          <p className="text-xl text-gray-600 max-w-4xl mx-auto">
+            Comprehensive statistical analysis of key areas affecting the Black community
+          </p>
+        </div>
+
+        <StatisticsTabs 
+          activeCategory={activeCategory}
+          onCategoryChange={handleCategoryChange}
+        />
+      </div>
+      
+      <EnhancedStatisticsContainer
         activeCategory={activeCategory}
         activeSubcategory={activeSubcategory}
         onSubcategoryChange={handleSubcategoryChange}
