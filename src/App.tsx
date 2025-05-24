@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import MainHeader from '@/components/header/MainHeader';
 import Footer from '@/components/Footer';
 import Homepage from '@/pages/Homepage';
+import About from '@/pages/About';
+import Sources from '@/pages/Sources';
 import Auth from '@/pages/Auth';
 import Investments from '@/pages/Investments';
 import InvestNow from '@/pages/InvestNow';
@@ -34,6 +36,8 @@ function App() {
           <MainHeader />
           <Routes>
             <Route path="/" element={<Homepage />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/sources" element={<Sources />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/investments" element={<Investments />} />
             <Route path="/invest-now" element={<InvestNow />} />
