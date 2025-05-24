@@ -1,8 +1,9 @@
+
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { QueryClient } from 'react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import MainHeader from '@/components/header/MainHeader';
-import Footer from '@/components/footer/Footer';
+import Footer from '@/components/Footer';
 import Homepage from '@/pages/Homepage';
 import Investments from '@/pages/Investments';
 import InvestNow from '@/pages/InvestNow';
@@ -13,9 +14,11 @@ import Events from '@/pages/Events';
 import InvestmentJourney from '@/pages/InvestmentJourney';
 import InvestmentCalculator from '@/pages/InvestmentCalculator';
 
+const queryClient = new QueryClient();
+
 function App() {
   return (
-    <QueryClient>
+    <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <div className="min-h-screen bg-gray-50">
           <MainHeader />
@@ -33,7 +36,7 @@ function App() {
           <Footer />
         </div>
       </BrowserRouter>
-    </QueryClient>
+    </QueryClientProvider>
   );
 }
 
