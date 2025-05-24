@@ -20,10 +20,10 @@ const DataDrivenInsights = () => {
                         educationData?.['educational-attainment']?.charts?.[0] ||
                         educationData?.['achievement-gap']?.charts?.[0];
   
-  // For wealth, try multiple data keys to find charts  
-  const wealthChart = wealthData?.['net-worth']?.charts?.[0] ||
-                     wealthData?.['financial-assets']?.charts?.[0] ||
-                     wealthData?.['debt-burden']?.charts?.[0];
+  // For wealth, get the actual chart objects directly from the data structure
+  const wealthChart = wealthData?.['net-worth'] ||
+                     wealthData?.['financial-assets'] ||
+                     wealthData?.['debt-burden'];
 
   // Debug logging to help identify issues
   console.log("Homepage - Crime data:", crimeData);
