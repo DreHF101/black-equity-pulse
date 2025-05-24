@@ -17,6 +17,18 @@ interface InvestmentCalculatorFormProps {
 }
 
 const InvestmentCalculatorForm = ({ formData, onFormChange, onSubmit, onReset }: InvestmentCalculatorFormProps) => {
+  const handleCalculateClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    console.log('Calculate button clicked');
+    onSubmit();
+  };
+
+  const handleResetClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    console.log('Reset button clicked');
+    onReset();
+  };
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <Card>
@@ -144,10 +156,19 @@ const InvestmentCalculatorForm = ({ formData, onFormChange, onSubmit, onReset }:
           </div>
 
           <div className="flex gap-4 pt-4">
-            <Button onClick={onSubmit} className="flex-1 bg-green-700 hover:bg-green-800">
+            <Button 
+              onClick={handleCalculateClick} 
+              className="flex-1 bg-green-700 hover:bg-green-800"
+              type="button"
+            >
               Calculate Returns
             </Button>
-            <Button onClick={onReset} variant="outline" className="flex items-center gap-2">
+            <Button 
+              onClick={handleResetClick} 
+              variant="outline" 
+              className="flex items-center gap-2"
+              type="button"
+            >
               <RotateCcw className="h-4 w-4" />
               Reset
             </Button>
