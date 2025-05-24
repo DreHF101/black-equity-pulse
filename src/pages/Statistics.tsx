@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import StatisticsLayout from "@/components/statistics/StatisticsLayout";
-import StatisticsContainer from "@/components/statistics/StatisticsContainer";
+import EnhancedStatisticsContainer from "@/components/statistics/EnhancedStatisticsContainer";
 import { useStatisticsNavigation } from "@/hooks/useStatisticsNavigation";
 import StatisticsTabs from "@/components/statistics/StatisticsTabs";
 
@@ -39,7 +39,7 @@ const Statistics = () => {
         activeCategory={activeCategory}
         onCategoryChange={handleCategoryChange}
       />
-      <StatisticsContainer
+      <EnhancedStatisticsContainer
         activeCategory={activeCategory}
         activeSubcategory={activeSubcategory}
         onSubcategoryChange={handleSubcategoryChange}
