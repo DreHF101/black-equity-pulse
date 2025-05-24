@@ -1,7 +1,7 @@
 
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import EnrollmentForm from "@/components/investments/EnrollmentForm";
+import EnrollmentFormContainer from "@/components/investments/enrollment/EnrollmentFormContainer";
 import { Link } from "react-router-dom";
 import { courses } from "@/components/investments/education/EducationData";
 
@@ -31,7 +31,7 @@ const EnrollCourse = () => {
           {selectedCourse.description}
         </p>
         
-        <EnrollmentForm 
+        <EnrollmentFormContainer 
           courseTitle={selectedCourse.title} 
           courseId={selectedCourse.id}
           courseLevel={selectedCourse.level}
@@ -44,3 +44,4 @@ const EnrollCourse = () => {
 };
 
 export default EnrollCourse;
+
