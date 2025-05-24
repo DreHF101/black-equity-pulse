@@ -17,6 +17,7 @@ import {
   Heart,
   DollarSign,
   Database,
+  Info,
 } from "lucide-react";
 
 type NavigationItem = {

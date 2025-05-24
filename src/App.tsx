@@ -22,6 +22,7 @@ import SubmitIdea from "@/pages/SubmitIdea";
 import EducationSponsorship from "@/pages/EducationSponsorship";
 import Sources from "@/pages/Sources";
 import Newsletter from "@/pages/Newsletter";
+import About from "@/pages/About";
 import Investments from "@/pages/Investments";
 import AllInvestmentOpportunities from "@/pages/AllInvestmentOpportunities";
 import DirectInvestment from "@/pages/DirectInvestment";
@@ -38,6 +39,7 @@ function App() {
         <main className="pb-16">
           <Routes>
             <Route path="/" element={<Homepage />} />
+            <Route path="/about" element={<About />} />
             <Route path="/community" element={<Community />} />
             <Route path="/events" element={<Events />} />
             <Route path="/resources" element={<Resources />} />
