@@ -27,6 +27,10 @@ const ActionPlan = ({ assessmentData }: ActionPlanProps) => {
     navigate('/action-plan', { state: { assessmentData } });
   };
 
+  const handleStartAssessment = () => {
+    navigate('/start-investment-journey');
+  };
+
   const actionSteps = [
     {
       id: "step1",
@@ -95,9 +99,45 @@ const ActionPlan = ({ assessmentData }: ActionPlanProps) => {
             </div>
           ))}
         </div>
-        <div className="mt-6 flex gap-4">
-          <Button className="flex-1" onClick={handleGetStarted}>Get Started</Button>
-          <Button variant="outline" className="flex-1">Schedule Consultation</Button>
+        
+        {/* Get Started Buttons */}
+        <div className="mt-8 space-y-4">
+          <Button 
+            className="w-full bg-gray-800 hover:bg-gray-900 text-white py-3 text-lg font-semibold"
+            onClick={handleGetStarted}
+          >
+            Get Started
+          </Button>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Button 
+              onClick={handleStartAssessment}
+              className="bg-blue-600 hover:bg-blue-700"
+            >
+              Start Assessment
+            </Button>
+            <Button 
+              variant="outline" 
+              onClick={() => navigate('/investments/invest-now')}
+            >
+              Invest Now
+            </Button>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Button 
+              variant="outline"
+              onClick={() => navigate('/investments/projects')}
+            >
+              View All Projects
+            </Button>
+            <Button 
+              variant="outline"
+              onClick={() => navigate('/community')}
+            >
+              Join Community
+            </Button>
+          </div>
         </div>
       </CardContent>
     </Card>

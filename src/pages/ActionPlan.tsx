@@ -13,9 +13,11 @@ import ActionPlanCharts from "@/components/action-plan/ActionPlanCharts";
 import CommunityStatistics from "@/components/action-plan/CommunityStatistics";
 import PoliceDiscriminationData from "@/components/action-plan/PoliceDiscriminationData";
 import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
 
 const ActionPlan = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const assessmentData = location.state?.assessmentData as AssessmentFormData | null;
   const [completedSteps, setCompletedSteps] = useState<string[]>([]);
   const [currentStep, setCurrentStep] = useState(0);
@@ -35,6 +37,15 @@ const ActionPlan = () => {
 
   const calculateProgress = () => {
     return (completedSteps.length / 8) * 100; // 8 total steps
+  };
+
+  const handleGetStarted = () => {
+    // Navigate to first uncompleted step or investment page
+    if (completedSteps.length === 0) {
+      navigate('/start-investment-journey');
+    } else {
+      navigate('/investments/invest-now');
+    }
   };
 
   return (
@@ -91,6 +102,16 @@ const ActionPlan = () => {
               </div>
               <Progress value={calculateProgress()} className="h-3" />
             </div>
+
+            {/* Get Started Button */}
+            <div className="mt-6">
+              <Button 
+                className="w-full bg-gray-800 hover:bg-gray-900 text-white py-3 text-lg font-semibold"
+                onClick={handleGetStarted}
+              >
+                Get Started
+              </Button>
+            </div>
           </CardContent>
         </Card>
 
@@ -125,7 +146,7 @@ const ActionPlan = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="flex flex-col md:flex-row gap-4">
+            <div className="flex flex-col md:flex-row gap-4 mb-4">
               <Button className="flex-1 bg-green-600 hover:bg-green-700" size="lg">
                 <Target className="h-5 w-5 mr-2" />
                 Start First Step
@@ -135,6 +156,14 @@ const ActionPlan = () => {
                 Schedule Consultation
               </Button>
             </div>
+            
+            {/* Additional Get Started Button */}
+            <Button 
+              className="w-full bg-gray-800 hover:bg-gray-900 text-white py-3 text-lg font-semibold mt-4"
+              onClick={handleGetStarted}
+            >
+              Get Started
+            </Button>
           </CardContent>
         </Card>
       </div>
