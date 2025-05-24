@@ -1,12 +1,18 @@
+
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { AssessmentFormData } from "@/components/investment-journey/InvestmentAssessmentForm";
+import InvestmentAssessmentForm from "@/components/investment-journey/InvestmentAssessmentForm";
 import AssessmentResults from "@/components/investment-journey/AssessmentResults";
 import JourneyHero from "@/components/investment-journey/hero/JourneyHero";
 import StatisticsCards from "@/components/investment-journey/hero/StatisticsCards";
 import JourneyTabs from "@/components/investment-journey/navigation/JourneyTabs";
 import ResourcesSection from "@/components/investment-journey/resources/ResourcesSection";
 import CallToAction from "@/components/investment-journey/cta/CallToAction";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Users, TrendingUp, Target, BookOpen, Calculator, BarChart } from "lucide-react";
 import { toast } from "sonner";
 
 const StartInvestmentJourney = () => {
@@ -26,11 +32,11 @@ const StartInvestmentJourney = () => {
   const [formData, setFormData] = useState<AssessmentFormData | null>(null);
 
   const journeySteps = [
-    { id: "assessment", title: "Investment Assessment", progress: 20 },
-    { id: "financial-health", title: "Financial Health Check", progress: 40 },
-    { id: "recommendations", title: "Personalized Recommendations", progress: 60 },
-    { id: "plan", title: "Wealth Building Plan", progress: 80 },
-    { id: "community-impact", title: "Community Impact", progress: 100 }
+    { id: "assessment", title: "Investment Assessment", progress: 20, icon: Calculator },
+    { id: "financial-health", title: "Financial Health Check", progress: 40, icon: BarChart },
+    { id: "recommendations", title: "Personalized Recommendations", progress: 60, icon: Target },
+    { id: "plan", title: "Wealth Building Plan", progress: 80, icon: TrendingUp },
+    { id: "community-impact", title: "Community Impact", progress: 100, icon: Users }
   ];
 
   // Handle URL parameter for direct navigation to goals step
@@ -59,6 +65,7 @@ const StartInvestmentJourney = () => {
     setFormData(data);
     setCompletionStatus(prev => ({ ...prev, assessment: true }));
     setShowResults(true);
+    setJourneyProgress(40);
     toast.success("Assessment completed successfully!", {
       description: "Your personalized investment profile has been created."
     });
@@ -83,40 +90,96 @@ const StartInvestmentJourney = () => {
   return (
     <div className="container mx-auto py-8 px-4">
       <div className="max-w-7xl mx-auto">
-        <JourneyHero journeyProgress={journeyProgress} />
-        <StatisticsCards />
-
-        {/* Add a visual indicator for debugging */}
-        <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-          <p className="text-sm text-blue-800">
-            <strong>Debug Info:</strong> Active Tab: {activeTab} | Show Results: {showResults ? 'Yes' : 'No'} | Step Param: {stepParam || 'None'}
-          </p>
-          <p className="text-sm text-blue-600 mt-2">
-            Form Data: {formData ? 'Present' : 'None'} | Assessment Complete: {completionStatus.assessment ? 'Yes' : 'No'}
-          </p>
+        {/* Enhanced Hero Section with Cohesive Branding */}
+        <div className="text-center mb-12 bg-gradient-to-r from-green-50 to-blue-50 rounded-3xl p-8">
+          <div className="max-w-4xl mx-auto">
+            <Badge className="mb-4 bg-green-100 text-green-800 border-green-200">
+              Investment Journey
+            </Badge>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+              Start Your Investment Journey
+            </h1>
+            <p className="text-xl text-gray-600 mb-8">
+              Join our mission to close the racial wealth gap by 2040. Together, we can create a more 
+              equitable economic future through strategic investments in the Black community.
+            </p>
+            
+            {/* Progress Indicator */}
+            <div className="max-w-2xl mx-auto mb-8">
+              <div className="flex justify-between text-sm text-gray-600 mb-2">
+                <span>Your Journey Progress</span>
+                <span>{journeyProgress}% Complete</span>
+              </div>
+              <Progress value={journeyProgress} className="h-3" />
+            </div>
+          </div>
         </div>
 
-        {/* Clear visual indicator when the form should be showing */}
-        {!showResults && activeTab === "assessment" && (
-          <div className="mb-4 p-4 bg-green-50 border border-green-200 rounded-lg">
-            <p className="text-sm text-green-800">
-              ✅ Assessment form should be visible below. If you don't see it, there may be a rendering issue.
-            </p>
-          </div>
-        )}
+        {/* Journey Steps Overview */}
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
+          {journeySteps.map((step, index) => {
+            const IconComponent = step.icon;
+            const isCompleted = completionStatus[step.id as keyof typeof completionStatus];
+            const isCurrent = activeTab === step.id;
+            
+            return (
+              <Card 
+                key={step.id} 
+                className={`transition-all duration-200 ${
+                  isCurrent ? 'ring-2 ring-green-500 bg-green-50' : 
+                  isCompleted ? 'bg-green-100 border-green-200' : 
+                  'hover:shadow-md'
+                }`}
+              >
+                <CardContent className="p-4 text-center">
+                  <div className={`w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center ${
+                    isCompleted ? 'bg-green-500' : 
+                    isCurrent ? 'bg-green-600' : 
+                    'bg-gray-200'
+                  }`}>
+                    <IconComponent className={`h-6 w-6 ${
+                      isCompleted || isCurrent ? 'text-white' : 'text-gray-500'
+                    }`} />
+                  </div>
+                  <h3 className="font-semibold text-sm mb-1">{step.title}</h3>
+                  <div className="text-xs text-gray-500">Step {index + 1}</div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
 
-        {showResults && formData ? (
-          <AssessmentResults formData={formData} onClose={handleCloseResults} />
-        ) : (
-          <JourneyTabs 
-            activeTab={activeTab}
-            completionStatus={completionStatus}
-            assessmentData={formData}
-            onTabChange={handleTabChange}
-            onAssessmentComplete={handleAssessmentComplete}
-            onTabComplete={handleTabComplete}
-          />
-        )}
+        <StatisticsCards />
+
+        {/* Main Content Area */}
+        <div className="mb-12">
+          {showResults && formData ? (
+            <AssessmentResults formData={formData} onClose={handleCloseResults} />
+          ) : activeTab === "assessment" ? (
+            <div>
+              <Card className="mb-8 bg-white shadow-lg border-0">
+                <CardHeader className="text-center pb-6">
+                  <CardTitle className="text-2xl text-gray-900">Investment Assessment</CardTitle>
+                  <CardDescription className="text-lg">
+                    Let's understand your investment goals and build a personalized strategy
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <InvestmentAssessmentForm onComplete={handleAssessmentComplete} />
+                </CardContent>
+              </Card>
+            </div>
+          ) : (
+            <JourneyTabs 
+              activeTab={activeTab}
+              completionStatus={completionStatus}
+              assessmentData={formData}
+              onTabChange={handleTabChange}
+              onAssessmentComplete={handleAssessmentComplete}
+              onTabComplete={handleTabComplete}
+            />
+          )}
+        </div>
 
         <ResourcesSection />
         <CallToAction />

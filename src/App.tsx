@@ -12,6 +12,8 @@ import Forum from '@/pages/Forum';
 import Resources from '@/pages/Resources';
 import Events from '@/pages/Events';
 import InvestmentJourney from '@/pages/InvestmentJourney';
+import StartInvestmentJourney from '@/pages/StartInvestmentJourney';
+import ActionPlan from '@/pages/ActionPlan';
 import InvestmentCalculator from '@/pages/InvestmentCalculator';
 
 const queryClient = new QueryClient();
@@ -31,6 +33,8 @@ function App() {
             <Route path="/resources" element={<Resources />} />
             <Route path="/events" element={<Events />} />
             <Route path="/investment-journey" element={<InvestmentJourney />} />
+            <Route path="/start-investment-journey" element={<StartInvestmentJourney />} />
+            <Route path="/action-plan" element={<ActionPlan />} />
             <Route path="/investment-calculator" element={<InvestmentCalculator />} />
           </Routes>
           <Footer />
