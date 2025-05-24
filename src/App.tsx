@@ -19,6 +19,7 @@ import Volunteer from "@/pages/Volunteer";
 import Donate from "@/pages/Donate";
 import SubmitProject from "@/pages/SubmitProject";
 import SubmitIdea from "@/pages/SubmitIdea";
+import EducationSponsorship from "@/pages/EducationSponsorship";
 
 function App() {
   return (
@@ -43,6 +44,7 @@ function App() {
             <Route path="/donate" element={<Donate />} />
             <Route path="/submit-project" element={<SubmitProject />} />
             <Route path="/submit-idea" element={<SubmitIdea />} />
+            <Route path="/education-sponsorship" element={<EducationSponsorship />} />
           </Routes>
         </main>
         <Footer />

@@ -1,3 +1,4 @@
+
 import { Link, useLocation } from "react-router-dom";
 import { 
   NavigationMenu,
@@ -19,6 +20,9 @@ import {
   Calendar,
   Users,
   GraduationCap,
+  Heart,
+  DollarSign,
+  Lightbulb,
   ChevronDown
 } from "lucide-react";
 
@@ -48,6 +52,15 @@ const getIcon = (title: string) => {
     "Methodology": BookOpen,
     "Data Sources": BarChart3,
     "Newsletter": BookOpen,
+    
+    // Contribute subcategories
+    "Ways to Support": Heart,
+    "Donate": Heart,
+    "Sponsor Education": GraduationCap,
+    "Submit Project": Lightbulb,
+    "Submit Ideas": Lightbulb,
+    "Volunteer": Users,
+    "Schedule Consultation": Calendar,
   };
   
   return iconMap[title] || BookOpen;
