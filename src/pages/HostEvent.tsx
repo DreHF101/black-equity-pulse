@@ -82,6 +82,14 @@ const HostEvent = () => {
     setTimeout(() => navigate("/events"), 2000);
   };
 
+  // Function to scroll to the form section
+  const scrollToForm = () => {
+    const formElement = document.getElementById('event-form-section');
+    if (formElement) {
+      formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
       {/* Hero Section */}
@@ -100,7 +108,7 @@ const HostEvent = () => {
       </div>
 
       {/* Main Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8" id="event-form-section">
         {/* Left Column - Form */}
         <div className="lg:col-span-2">
           <Card>
@@ -697,7 +705,7 @@ const HostEvent = () => {
           By sharing your knowledge and expertise, you directly contribute to building economic 
           power in the Black community. Submit your event proposal today.
         </p>
-        <Button variant="white" size="lg" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
+        <Button variant="white" size="lg" onClick={scrollToForm}>
           Start Your Event Proposal
         </Button>
       </div>
