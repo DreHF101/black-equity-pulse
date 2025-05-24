@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -36,6 +35,12 @@ import HostEvent from "./pages/HostEvent";
 import AllProjects from "./pages/AllProjects";
 import ActionPlan from "./pages/ActionPlan";
 import SubmitIdea from "./pages/SubmitIdea";
+
+// Import volunteer application pages
+import DataRolesApplication from "./pages/volunteer/DataRolesApplication";
+import EducationRolesApplication from "./pages/volunteer/EducationRolesApplication";
+import OutreachRolesApplication from "./pages/volunteer/OutreachRolesApplication";
+import TechRolesApplication from "./pages/volunteer/TechRolesApplication";
 
 // Import new resource pages
 import TermSheets from "./pages/resources/TermSheets";
@@ -93,6 +98,12 @@ const App = () => (
               <Route path="/investments/startups" element={<AllInvestments />} />
               <Route path="/investments/startup/:id" element={<StartupDetails />} />
               <Route path="/investments/projects" element={<AllProjects />} />
+              
+              {/* Volunteer application routes */}
+              <Route path="/volunteer/apply/data-roles" element={<DataRolesApplication />} />
+              <Route path="/volunteer/apply/education-roles" element={<EducationRolesApplication />} />
+              <Route path="/volunteer/apply/outreach-roles" element={<OutreachRolesApplication />} />
+              <Route path="/volunteer/apply/tech-roles" element={<TechRolesApplication />} />
               
               {/* Resource pages */}
               <Route path="/investments/resources/term-sheets" element={<TermSheets />} />

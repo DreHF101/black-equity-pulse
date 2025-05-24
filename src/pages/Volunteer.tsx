@@ -78,7 +78,9 @@ const Volunteer = () => {
               <li>• Fact-check community impact metrics</li>
               <li>• Develop methodology documentation</li>
             </ul>
-            <Button className="w-full">Apply for Data Roles</Button>
+            <Button className="w-full" asChild>
+              <Link to="/volunteer/apply/data-roles">Apply for Data Roles</Link>
+            </Button>
           </CardContent>
         </Card>
 
@@ -94,7 +96,9 @@ const Volunteer = () => {
               <li>• Mentor new investors</li>
               <li>• Review and vet investment opportunities</li>
             </ul>
-            <Button className="w-full">Apply for Education Roles</Button>
+            <Button className="w-full" asChild>
+              <Link to="/volunteer/apply/education-roles">Apply for Education Roles</Link>
+            </Button>
           </CardContent>
         </Card>
 
@@ -110,7 +114,9 @@ const Volunteer = () => {
               <li>• Build partnerships with organizations</li>
               <li>• Support forum moderation</li>
             </ul>
-            <Button className="w-full">Apply for Outreach Roles</Button>
+            <Button className="w-full" asChild>
+              <Link to="/volunteer/apply/outreach-roles">Apply for Outreach Roles</Link>
+            </Button>
           </CardContent>
         </Card>
 
@@ -126,7 +132,9 @@ const Volunteer = () => {
               <li>• Data automation and tools</li>
               <li>• Technical documentation</li>
             </ul>
-            <Button className="w-full">Apply for Tech Roles</Button>
+            <Button className="w-full" asChild>
+              <Link to="/volunteer/apply/tech-roles">Apply for Tech Roles</Link>
+            </Button>
           </CardContent>
         </Card>
       </div>
