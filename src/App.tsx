@@ -28,6 +28,8 @@ import ForumGuidelines from '@/pages/ForumGuidelines';
 import Methodology from '@/pages/Methodology';
 import Newsletter from '@/pages/Newsletter';
 import NewsletterFullArchive from '@/pages/NewsletterFullArchive';
+import TermsOfService from '@/pages/TermsOfService';
+import PrivacyPolicy from '@/pages/PrivacyPolicy';
 
 const queryClient = new QueryClient();
 
@@ -44,6 +46,10 @@ function App() {
             <Route path="/methodology" element={<Methodology />} />
             <Route path="/newsletter" element={<Newsletter />} />
             <Route path="/newsletter/archive" element={<NewsletterFullArchive />} />
+            <Route path="/terms" element={<TermsOfService />} />
+            <Route path="/terms-of-service" element={<TermsOfService />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/investments" element={<Investments />} />
             <Route path="/invest-now" element={<InvestNow />} />
