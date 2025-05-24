@@ -208,22 +208,25 @@ const ComprehensiveAnalytics = () => {
           <div className="flex flex-wrap gap-4">
             <Button 
               onClick={handleDownload}
-              className="bg-white text-green-800 hover:bg-gray-100 flex items-center gap-2"
+              className="bg-white text-green-800 hover:bg-gray-100 flex items-center gap-2 font-medium px-6 py-3 min-h-[48px]"
             >
               <Download className="h-4 w-4" />
-              Download Report
+              <span className="text-green-800">Download Report</span>
             </Button>
             <Button 
               onClick={handleShare}
               variant="outline" 
-              className="border-white text-white hover:bg-white/10 flex items-center gap-2"
+              className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-green-800 flex items-center gap-2 font-medium px-6 py-3 min-h-[48px]"
             >
               <Share2 className="h-4 w-4" />
-              Share Analytics
+              <span className="text-white hover:text-green-800">Share Analytics</span>
             </Button>
             <Link to="/statistics">
-              <Button variant="outline" className="border-white text-white hover:bg-white/10">
-                View Detailed Statistics
+              <Button 
+                variant="outline" 
+                className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-green-800 font-medium px-6 py-3 min-h-[48px]"
+              >
+                <span className="text-white hover:text-green-800">View Detailed Statistics</span>
               </Button>
             </Link>
           </div>
@@ -307,24 +310,30 @@ const ComprehensiveAnalytics = () => {
         {/* Call to Action */}
         <Card className="mt-12 bg-green-700 text-white">
           <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-bold mb-4">Take Action Based on Data</h3>
+            <h3 className="text-2xl font-bold mb-4 text-white">Take Action Based on Data</h3>
             <p className="text-lg mb-6 text-green-100">
               Use these insights to make informed decisions about investments, advocacy, and community development.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link to="/start-investment-journey">
-                <Button className="bg-white text-green-800 hover:bg-gray-100">
-                  Start Investment Journey
+                <Button className="bg-white text-green-800 hover:bg-gray-100 font-medium px-6 py-3 min-h-[48px]">
+                  <span className="text-green-800">Start Investment Journey</span>
                 </Button>
               </Link>
               <Link to="/contribute">
-                <Button variant="outline" className="border-white text-white hover:bg-white/10">
-                  Contribute to Change
+                <Button 
+                  variant="outline" 
+                  className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-green-800 font-medium px-6 py-3 min-h-[48px]"
+                >
+                  <span className="text-white hover:text-green-800">Contribute to Change</span>
                 </Button>
               </Link>
               <Link to="/community">
-                <Button variant="outline" className="border-white text-white hover:bg-white/10">
-                  Join Community
+                <Button 
+                  variant="outline" 
+                  className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-green-800 font-medium px-6 py-3 min-h-[48px]"
+                >
+                  <span className="text-white hover:text-green-800">Join Community</span>
                 </Button>
               </Link>
             </div>

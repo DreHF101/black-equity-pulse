@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -129,14 +128,17 @@ const AllInvestmentOpportunities = () => {
           </p>
           <div className="flex flex-wrap gap-4">
             <Link to="/comprehensive-analytics">
-              <Button className="bg-white text-green-800 hover:bg-gray-100 flex items-center gap-2">
+              <Button className="bg-white text-green-800 hover:bg-gray-100 flex items-center gap-2 font-medium px-6 py-3 min-h-[48px]">
                 <BarChart3 className="h-4 w-4" />
-                View Comprehensive Analytics & Statistics
+                <span className="text-green-800">View Comprehensive Analytics & Statistics</span>
               </Button>
             </Link>
             <Link to="/start-investment-journey">
-              <Button variant="outline" className="border-white text-white hover:bg-white/10">
-                Start Your Journey
+              <Button 
+                variant="outline" 
+                className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-green-800 font-medium px-6 py-3 min-h-[48px]"
+              >
+                <span className="text-white hover:text-green-800">Start Your Journey</span>
               </Button>
             </Link>
           </div>
@@ -270,19 +272,22 @@ const AllInvestmentOpportunities = () => {
         {/* Call to Action */}
         <Card className="mt-16 bg-green-700 text-white">
           <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-bold mb-4">Ready to Start Investing?</h3>
+            <h3 className="text-2xl font-bold mb-4 text-white">Ready to Start Investing?</h3>
             <p className="text-lg mb-6 text-green-100">
               Join hundreds of investors building wealth within the Black community
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link to="/start-investment-journey">
-                <Button className="bg-white text-green-800 hover:bg-gray-100">
-                  Start Assessment
+                <Button className="bg-white text-green-800 hover:bg-gray-100 font-medium px-6 py-3 min-h-[48px]">
+                  <span className="text-green-800">Start Assessment</span>
                 </Button>
               </Link>
               <Link to="/comprehensive-analytics">
-                <Button variant="outline" className="border-white text-white hover:bg-white/10">
-                  View Analytics
+                <Button 
+                  variant="outline" 
+                  className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-green-800 font-medium px-6 py-3 min-h-[48px]"
+                >
+                  <span className="text-white hover:text-green-800">View Analytics</span>
                 </Button>
               </Link>
             </div>
