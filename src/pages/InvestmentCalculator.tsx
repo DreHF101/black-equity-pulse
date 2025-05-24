@@ -15,7 +15,8 @@ const InvestmentCalculator = () => {
     isCalculated,
     handleFormSubmit,
     handleFormChange,
-    resetCalculator
+    resetCalculator,
+    downloadResults
   } = useInvestmentCalculator();
 
   return (
@@ -54,6 +55,7 @@ const InvestmentCalculator = () => {
               results={results}
               isCalculated={isCalculated}
               formData={formData}
+              onDownload={downloadResults}
             />
           </TabsContent>
 
