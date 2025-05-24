@@ -1,5 +1,5 @@
 
-import { Home, BarChart3, Contact2, Book, Users, Briefcase, Calculator } from 'lucide-react';
+import { Home, BarChart3, Contact2, Book, Users, Briefcase, Calculator, Heart } from 'lucide-react';
 
 export const navigationItems = [
   {
@@ -31,6 +31,12 @@ export const navigationItems = [
     href: "/resources",
     icon: Book,
     description: "Access valuable resources"
+  },
+  {
+    label: "Contribute",
+    href: "/contribute",
+    icon: Heart,
+    description: "Support our mission and contribute to economic empowerment"
   },
   {
     label: "Contact",

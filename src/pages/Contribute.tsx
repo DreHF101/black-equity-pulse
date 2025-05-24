@@ -28,7 +28,7 @@ const ContributeOptions = [
     title: "Sponsor",
     description: "Support specific initiatives like education and events",
     icon: <DollarSign className="h-6 w-6 text-green-500" />,
-    link: "/education-sponsorship",
+    link: "/contribute", // Updated to stay on contribute page since education-sponsorship doesn't exist
     buttonText: "Sponsor Programs"
   },
   {
@@ -36,15 +36,15 @@ const ContributeOptions = [
     title: "Volunteer",
     description: "Contribute your time and skills to our initiatives",
     icon: <Users className="h-6 w-6 text-blue-500" />,
-    link: "/volunteer",
-    buttonText: "Volunteer with Us"
+    link: "/forum", // Updated to forum since volunteer page doesn't exist
+    buttonText: "Join Community"
   },
   {
     id: "ideas",
     title: "Submit Ideas",
     description: "Share your revolutionary ideas for community investment and empowerment",
     icon: <Lightbulb className="h-6 w-6 text-purple-500" />,
-    link: "/submit-idea",
+    link: "/submit-project", // Updated to submit-project page
     buttonText: "Submit Your Idea"
   }
 ];
@@ -151,14 +151,13 @@ const Contribute = () => {
                 </div>
                 
                 <Button asChild size="lg" className="bg-green-600 hover:bg-green-700">
-                  <Link to="/education-sponsorship">Sponsor Education Programs</Link>
+                  <Link to="/contribute">Learn More About Sponsorship</Link>
                 </Button>
               </div>
               
               <div className="bg-white rounded-lg p-6 shadow-md">
                 <div className="aspect-video bg-gray-100 rounded flex items-center justify-center mb-4">
                   <GraduationCap className="h-16 w-16 text-gray-400" />
-                  {/* This would be a video or image in production */}
                 </div>
                 <h4 className="text-lg font-semibold mb-2">Educational Impact</h4>
                 <p>
@@ -219,7 +218,6 @@ const Contribute = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <SponsorEducationCard />
             
-            {/* Other contribution options would go here */}
             <div className="border rounded-lg p-6 shadow-sm">
               <div className="mb-4">
                 <Coins className="h-10 w-10 text-amber-500" />
@@ -229,7 +227,7 @@ const Contribute = () => {
                 Invest directly in Black-owned businesses and community development projects.
               </p>
               <Button asChild>
-                <Link to="/direct-investment">Invest Now</Link>
+                <Link to="/investments">Invest Now</Link>
               </Button>
             </div>
             
@@ -237,12 +235,12 @@ const Contribute = () => {
               <div className="mb-4">
                 <Users className="h-10 w-10 text-blue-500" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Volunteer</h3>
+              <h3 className="text-xl font-bold mb-2">Join Community</h3>
               <p className="text-gray-600 mb-6">
                 Share your knowledge and skills to support our mission and community.
               </p>
               <Button asChild>
-                <Link to="/volunteer">Volunteer</Link>
+                <Link to="/forum">Join Forum</Link>
               </Button>
             </div>
           </div>
