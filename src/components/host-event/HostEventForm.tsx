@@ -25,19 +25,19 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface HostEventFormValues {
-  eventName: string;
-  eventType: string;
-  category: string;
-  description: string;
-  date: string;
-  time: string;
-  duration: string;
-  location: string;
-  format: string;
-  capacity: string;
-  facilitatorName: string;
-  facilitatorBio: string;
-  contactEmail: string;
+  eventName?: string;
+  eventType?: string;
+  category?: string;
+  description?: string;
+  date?: string;
+  time?: string;
+  duration?: string;
+  location?: string;
+  format?: string;
+  capacity?: string;
+  facilitatorName?: string;
+  facilitatorBio?: string;
+  contactEmail?: string;
   contactPhone?: string;
   additionalInfo?: string;
 }
