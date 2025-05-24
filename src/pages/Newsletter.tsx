@@ -3,6 +3,7 @@ import NewsletterBenefits from "@/components/newsletter/NewsletterBenefits";
 import NewsletterStats from "@/components/newsletter/NewsletterStats";
 import NewsletterSubscriptionCard from "@/components/newsletter/NewsletterSubscriptionCard";
 import NewsletterContentTabs from "@/components/newsletter/NewsletterContentTabs";
+import NewsletterCharts from "@/components/newsletter/NewsletterCharts";
 
 const Newsletter = () => {
   return (
@@ -28,6 +29,11 @@ const Newsletter = () => {
 
         <div className="mb-16">
           <NewsletterStats />
+        </div>
+
+        <div className="mb-16">
+          <h2 className="text-2xl font-bold mb-6">Newsletter Impact</h2>
+          <NewsletterCharts />
         </div>
         
         <NewsletterContentTabs />

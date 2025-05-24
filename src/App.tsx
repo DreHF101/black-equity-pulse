@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -13,6 +12,7 @@ import DataSources from "./pages/DataSources";
 import Methodology from "./pages/Methodology";
 import Investments from "./pages/Investments";
 import Newsletter from "./pages/Newsletter";
+import NewsletterFullArchive from "./pages/NewsletterFullArchive";
 import Community from "./pages/Community";
 import Forum from "./pages/Forum";
 import Events from "./pages/Events";
@@ -43,6 +43,8 @@ import GenerationalWealth from "./pages/webinars/GenerationalWealth";
 import DiversificationStrategies from "./pages/webinars/DiversificationStrategies";
 import StartupValuation from "./pages/webinars/StartupValuation";
 
+import NewsletterDetail from "./pages/NewsletterDetail";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -62,6 +64,8 @@ const App = () => (
               <Route path="/methodology" element={<Methodology />} />
               <Route path="/investments" element={<Investments />} />
               <Route path="/newsletter" element={<Newsletter />} />
+              <Route path="/newsletter/archive" element={<NewsletterFullArchive />} />
+              <Route path="/newsletter/:id" element={<NewsletterDetail />} />
               <Route path="/community" element={<Community />} />
               <Route path="/forum" element={<Forum />} />
               <Route path="/events" element={<Events />} />
