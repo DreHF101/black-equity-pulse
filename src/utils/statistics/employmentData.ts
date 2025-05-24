@@ -69,7 +69,7 @@ export const getMockEmploymentData = () => {
             datasets: [
               {
                 name: 'Median Weekly Earnings ($)',
-                data: [762, 1,005, 760, 1,336]
+                data: [762, 1005, 760, 1336]
               }
             ]
           }
