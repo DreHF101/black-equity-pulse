@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -8,6 +9,8 @@ import Investments from '@/pages/Investments';
 import InvestNow from '@/pages/InvestNow';
 import Statistics from '@/pages/Statistics';
 import Forum from '@/pages/Forum';
+import ForumCategory from '@/pages/ForumCategory';
+import ForumTopic from '@/pages/ForumTopic';
 import Resources from '@/pages/Resources';
 import Events from '@/pages/Events';
 import InvestmentJourney from '@/pages/InvestmentJourney';
@@ -33,6 +36,8 @@ function App() {
             <Route path="/invest-now" element={<InvestNow />} />
             <Route path="/statistics" element={<Statistics />} />
             <Route path="/forum" element={<Forum />} />
+            <Route path="/forum/category/:categoryId" element={<ForumCategory />} />
+            <Route path="/forum/:topicId" element={<ForumTopic />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/events" element={<Events />} />
             <Route path="/investment-journey" element={<InvestmentJourney />} />

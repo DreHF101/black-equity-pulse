@@ -1,72 +1,64 @@
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, PlusCircle, Filter } from "lucide-react";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Search, Plus } from "lucide-react";
 
 interface ForumHeaderProps {
   title: string;
   description?: string;
   onSearch?: (query: string) => void;
   showNewTopicButton?: boolean;
+  onNewTopic?: () => void;
 }
 
 const ForumHeader = ({ 
   title, 
   description, 
-  onSearch,
-  showNewTopicButton = true 
+  onSearch, 
+  showNewTopicButton = false,
+  onNewTopic 
 }: ForumHeaderProps) => {
   const [searchQuery, setSearchQuery] = useState("");
-  const navigate = useNavigate();
-  
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const query = e.target.value;
+    setSearchQuery(query);
     if (onSearch) {
-      onSearch(searchQuery);
+      onSearch(query);
     }
   };
-  
+
   return (
-    <div className="bg-gradient-to-r from-green-800 to-green-700 text-white p-8 rounded-lg mb-8">
-      <div className="max-w-5xl mx-auto">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 text-white">{title}</h1>
-        {description && (
-          <p className="text-white mb-6 md:text-lg max-w-3xl">{description}</p>
-        )}
-        
-        <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
-          <form onSubmit={handleSearch} className="flex-1">
-            <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
+    <div className="bg-white border-b border-gray-200 mb-8">
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="flex-1">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">{title}</h1>
+            {description && (
+              <p className="text-lg text-gray-600 max-w-3xl">{description}</p>
+            )}
+          </div>
+          
+          <div className="flex flex-col sm:flex-row gap-4 lg:items-center">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
-                type="search"
-                placeholder="Search forum discussions..."
-                className="pl-10 w-full bg-white text-gray-800 placeholder:text-gray-500"
+                type="text"
+                placeholder="Search discussions..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={handleSearchChange}
+                className="pl-10 w-full sm:w-80 bg-white text-gray-900 placeholder-gray-500"
               />
             </div>
-          </form>
-          
-          <div className="flex gap-2">
-            <Button 
-              variant="outline" 
-              className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-green-800 font-medium"
-            >
-              <Filter className="mr-2 h-4 w-4" />
-              <span className="text-current">Filter</span>
-            </Button>
             
-            {showNewTopicButton && (
+            {showNewTopicButton && onNewTopic && (
               <Button 
-                variant="white" 
-                onClick={() => navigate('/forum/new')}
-                className="bg-white text-green-800 hover:bg-gray-100 font-medium"
+                onClick={onNewTopic}
+                className="bg-green-700 hover:bg-green-800 text-white whitespace-nowrap"
               >
-                <PlusCircle className="mr-2 h-4 w-4" />
-                <span className="text-green-800">New Topic</span>
+                <Plus className="h-4 w-4 mr-2" />
+                New Topic
               </Button>
             )}
           </div>
