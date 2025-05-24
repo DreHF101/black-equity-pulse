@@ -21,6 +21,12 @@ export const navigationItems = [
     description: "Discover investment opportunities"
   },
   {
+    label: "Community",
+    href: "/community",
+    icon: Users,
+    description: "Join our community and connect with others"
+  },
+  {
     label: "Forum",
     href: "/forum",
     icon: Users,

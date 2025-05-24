@@ -31,6 +31,8 @@ import NewsletterFullArchive from '@/pages/NewsletterFullArchive';
 import TermsOfService from '@/pages/TermsOfService';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import ComprehensiveAnalytics from '@/pages/ComprehensiveAnalytics';
+import Community from '@/pages/Community';
+import Volunteer from '@/pages/Volunteer';
 
 const queryClient = new QueryClient();
 
@@ -52,6 +54,8 @@ function App() {
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/comprehensive-analytics" element={<ComprehensiveAnalytics />} />
+            <Route path="/community" element={<Community />} />
+            <Route path="/volunteer" element={<Volunteer />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/investments" element={<Investments />} />
             <Route path="/invest-now" element={<InvestNow />} />
