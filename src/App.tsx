@@ -5,12 +5,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import MainHeader from '@/components/header/MainHeader';
 import Footer from '@/components/Footer';
 import Homepage from '@/pages/Homepage';
+import Auth from '@/pages/Auth';
 import Investments from '@/pages/Investments';
 import InvestNow from '@/pages/InvestNow';
 import Statistics from '@/pages/Statistics';
 import Forum from '@/pages/Forum';
 import ForumCategory from '@/pages/ForumCategory';
 import ForumTopic from '@/pages/ForumTopic';
+import NewTopic from '@/pages/NewTopic';
 import Resources from '@/pages/Resources';
 import Events from '@/pages/Events';
 import InvestmentJourney from '@/pages/InvestmentJourney';
@@ -32,12 +34,14 @@ function App() {
           <MainHeader />
           <Routes>
             <Route path="/" element={<Homepage />} />
+            <Route path="/auth" element={<Auth />} />
             <Route path="/investments" element={<Investments />} />
             <Route path="/invest-now" element={<InvestNow />} />
             <Route path="/statistics" element={<Statistics />} />
             <Route path="/forum" element={<Forum />} />
             <Route path="/forum/category/:categoryId" element={<ForumCategory />} />
             <Route path="/forum/:topicId" element={<ForumTopic />} />
+            <Route path="/forum/new" element={<NewTopic />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/events" element={<Events />} />
             <Route path="/investment-journey" element={<InvestmentJourney />} />
