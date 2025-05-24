@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { 
   Users, 
   DollarSign, 
@@ -15,7 +16,9 @@ import {
   Heart,
   AlertTriangle,
   FileText,
-  Download
+  Download,
+  Share2,
+  BookOpen
 } from "lucide-react";
 import { AssessmentFormData } from "../types";
 import ImpactMetricsCards from "./ImpactMetricsCards";
@@ -153,7 +156,7 @@ const ImpactDashboard = ({ assessmentData, onBack }: ImpactDashboardProps) => {
         </CardContent>
       </Card>
 
-      {/* Action Items */}
+      {/* Maximize Your Community Impact Section */}
       <Card>
         <CardHeader>
           <CardTitle>Maximize Your Community Impact</CardTitle>
@@ -162,38 +165,82 @@ const ImpactDashboard = ({ assessmentData, onBack }: ImpactDashboardProps) => {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 border rounded-lg">
-              <h4 className="font-semibold mb-2">Share Your Journey</h4>
-              <p className="text-sm text-gray-600 mb-3">
-                Encourage friends and family to join the movement
-              </p>
-              <Button variant="outline" size="sm">Share Impact</Button>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="border-green-200">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-green-800">
+                  <Share2 className="h-5 w-5" />
+                  Share Your Journey
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">
+                  Encourage friends and family to join the movement
+                </p>
+                <Button className="w-full bg-green-700 hover:bg-green-800" asChild>
+                  <Link to="/forum">
+                    Share Impact
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
             
-            <div className="p-4 border rounded-lg">
-              <h4 className="font-semibold mb-2">Increase Investment</h4>
-              <p className="text-sm text-gray-600 mb-3">
-                Double your community impact with additional investments
-              </p>
-              <Button variant="outline" size="sm">Invest More</Button>
-            </div>
+            <Card className="border-green-200">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-green-800">
+                  <TrendingUp className="h-5 w-5" />
+                  Increase Investment
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">
+                  Double your community impact with additional investments
+                </p>
+                <Button className="w-full bg-green-700 hover:bg-green-800" asChild>
+                  <Link to="/investments">
+                    Invest More
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
             
-            <div className="p-4 border rounded-lg">
-              <h4 className="font-semibold mb-2">Community Advocacy</h4>
-              <p className="text-sm text-gray-600 mb-3">
-                Support policy changes that benefit the Black community
-              </p>
-              <Button variant="outline" size="sm">Learn More</Button>
-            </div>
+            <Card className="border-green-200">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-green-800">
+                  <Users className="h-5 w-5" />
+                  Community Advocacy
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">
+                  Support policy changes that benefit the Black community
+                </p>
+                <Button className="w-full bg-green-700 hover:bg-green-800" asChild>
+                  <Link to="/community">
+                    Learn More
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
             
-            <div className="p-4 border rounded-lg">
-              <h4 className="font-semibold mb-2">Educational Resources</h4>
-              <p className="text-sm text-gray-600 mb-3">
-                Access tools to improve financial literacy
-              </p>
-              <Button variant="outline" size="sm">Access Resources</Button>
-            </div>
+            <Card className="border-green-200">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-green-800">
+                  <BookOpen className="h-5 w-5" />
+                  Educational Resources
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">
+                  Access tools to improve financial literacy
+                </p>
+                <Button className="w-full bg-green-700 hover:bg-green-800" asChild>
+                  <Link to="/resources">
+                    Access Resources
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
           </div>
         </CardContent>
       </Card>
