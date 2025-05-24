@@ -17,20 +17,29 @@ interface InvestmentCalculatorFormProps {
 }
 
 const InvestmentCalculatorForm = ({ formData, onFormChange, onSubmit, onReset }: InvestmentCalculatorFormProps) => {
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Form submitted via form handler');
+    onSubmit();
+  };
+
   const handleCalculateClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    console.log('Calculate button clicked');
+    e.stopPropagation();
+    console.log('Calculate button clicked directly');
+    console.log('Current form data:', formData);
     onSubmit();
   };
 
   const handleResetClick = (e: React.MouseEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     console.log('Reset button clicked');
     onReset();
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <form onSubmit={handleFormSubmit} className="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -159,7 +168,7 @@ const InvestmentCalculatorForm = ({ formData, onFormChange, onSubmit, onReset }:
             <Button 
               onClick={handleCalculateClick} 
               className="flex-1 bg-green-700 hover:bg-green-800"
-              type="button"
+              type="submit"
             >
               Calculate Returns
             </Button>
@@ -175,7 +184,7 @@ const InvestmentCalculatorForm = ({ formData, onFormChange, onSubmit, onReset }:
           </div>
         </CardContent>
       </Card>
-    </div>
+    </form>
   );
 };
 
