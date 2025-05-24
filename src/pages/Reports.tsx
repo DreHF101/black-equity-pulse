@@ -15,6 +15,7 @@ import ReportsList from "@/components/reports/ReportsList";
 import ReportDetail from "@/components/reports/ReportDetail";
 import ReportFilter from "@/components/reports/ReportFilter";
 import StatisticChart from "@/components/StatisticChart";
+import { Link } from "react-router-dom";
 
 const Reports = () => {
   const { reportId } = useParams<{ reportId?: string }>();
@@ -79,8 +80,10 @@ const Reports = () => {
             <p className="text-sm text-gray-600 mb-3">
               Access educational materials on investment strategies and wealth building.
             </p>
-            <Button variant="outline" className="w-full text-green-700 border-green-200 hover:bg-green-100">
-              Browse Resources
+            <Button variant="outline" className="w-full text-green-700 border-green-200 hover:bg-green-100" asChild>
+              <Link to="/investments?tab=education">
+                Browse Resources
+              </Link>
             </Button>
           </div>
           
