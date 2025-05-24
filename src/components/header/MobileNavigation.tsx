@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { navigationItems } from "./navigationItems";
@@ -97,7 +96,7 @@ const MobileNavigation = ({ isMenuOpen, setIsMenuOpen }: MobileNavigationProps) 
             <div className="flex justify-between items-center">
               <Link 
                 to={item.href}
-                className="font-medium text-lg block py-2"
+                className="font-medium text-lg block py-2 text-gray-900 hover:text-green-600"
                 onClick={() => !item.subItems?.length && setIsMenuOpen(false)}
               >
                 {item.label}
@@ -140,17 +139,67 @@ const MobileNavigation = ({ isMenuOpen, setIsMenuOpen }: MobileNavigationProps) 
         ))}
         
         <div className="pt-4 flex flex-col space-y-2">
-          <Button variant="outline" className="w-full justify-center">
-            Log in
+          <Button asChild variant="outline" className="w-full justify-center border-gray-300 text-gray-700 hover:bg-gray-50">
+            <Link to="/auth" onClick={() => setIsMenuOpen(false)}>
+              <span className="text-gray-700 font-medium">Log in</span>
+            </Link>
           </Button>
           
-          <Button className="w-full justify-center bg-green-600 hover:bg-green-700">
-            Sign up
+          <Button asChild className="w-full justify-center bg-green-600 hover:bg-green-700 text-white font-bold">
+            <Link to="/auth" onClick={() => setIsMenuOpen(false)}>
+              <span className="text-white font-bold">Sign up</span>
+            </Link>
           </Button>
         </div>
       </div>
     </div>
   );
+};
+
+// Map of icons for each subcategory
+const getIcon = (title: string) => {
+  const iconMap: Record<string, React.ComponentType<any>> = {
+    // Statistics subcategories
+    "Education": GraduationCap,
+    "Employment": Briefcase,
+    "Housing": Home,
+    "Criminal Justice": Building,
+    "Income & Wealth": BarChart3,
+    "Health": UserCircle,
+    
+    // Investments subcategories
+    "Investment Opportunities": TrendingUp,
+    "All Investments": BarChart3,
+    "Direct Investment": DollarSign,
+    "Community Fund": PiggyBank,
+    "Equity Crowdfunding": Coins,
+    "Explore Funds": Target,
+    "View Startups": Briefcase,
+    "Wealth Gap Statistics": BarChart3,
+    "Financial Education": BookOpen,
+    "Community Funding": Users,
+    
+    // Community subcategories
+    "Forum": Users,
+    "Events": Calendar,
+    "Resources": BookOpen,
+    
+    // Learn subcategories
+    "Methodology": BookOpen,
+    "Data Sources": Database,
+    "Newsletter": Mail,
+    
+    // Contribute subcategories
+    "Ways to Support": Heart,
+    "Donate": Heart,
+    "Sponsor Education": GraduationCap,
+    "Submit Project": Lightbulb,
+    "Submit Ideas": Lightbulb,
+    "Volunteer": Users,
+    "Schedule Consultation": Calendar,
+  };
+  
+  return iconMap[title] || BookOpen;
 };
 
 export default MobileNavigation;

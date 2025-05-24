@@ -31,6 +31,7 @@ import InvestmentDetails from "@/pages/InvestmentDetails";
 import InvestNow from "@/pages/InvestNow";
 import StartupDetails from "@/pages/StartupDetails";
 import ComprehensiveAnalytics from "@/pages/ComprehensiveAnalytics";
+import Auth from "@/pages/Auth";
 
 function App() {
   return (
@@ -41,6 +42,9 @@ function App() {
           <Routes>
             <Route path="/" element={<Homepage />} />
             <Route path="/about" element={<About />} />
+            <Route path="/auth" element={<Auth />} />
+            <Route path="/signup" element={<Auth />} />
+            <Route path="/login" element={<Auth />} />
             <Route path="/community" element={<Community />} />
             <Route path="/events" element={<Events />} />
             <Route path="/resources" element={<Resources />} />
