@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -29,10 +28,26 @@ const Homepage = () => {
   const educationData = getMockDataForCategory("education");
   const wealthData = getMockDataForCategory("wealth");
   
-  // Extract key charts for homepage display
+  // Extract key charts for homepage display with better error handling
   const policeStopsChart = crimeData?.['policing-disparities']?.charts?.[0];
-  const educationChart = educationData?.['graduation']?.charts?.[0];
-  const wealthChart = wealthData?.['net-worth']?.charts?.[0];
+  
+  // For education, try multiple data keys to find charts
+  const educationChart = educationData?.['graduation-rates']?.charts?.[0] || 
+                        educationData?.['educational-attainment']?.charts?.[0] ||
+                        educationData?.['achievement-gap']?.charts?.[0];
+  
+  // For wealth, try multiple data keys to find charts  
+  const wealthChart = wealthData?.['net-worth']?.charts?.[0] ||
+                     wealthData?.['financial-assets']?.charts?.[0] ||
+                     wealthData?.['debt-burden']?.charts?.[0];
+
+  // Debug logging to help identify issues
+  console.log("Homepage - Crime data:", crimeData);
+  console.log("Homepage - Education data:", educationData);
+  console.log("Homepage - Wealth data:", wealthData);
+  console.log("Homepage - Police stops chart:", policeStopsChart);
+  console.log("Homepage - Education chart:", educationChart);
+  console.log("Homepage - Wealth chart:", wealthChart);
 
   const keyStats = [
     {
