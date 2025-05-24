@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import MainHeader from './components/MainHeader';
@@ -8,6 +9,7 @@ import Events from './pages/Events';
 import Resources from './pages/Resources';
 import Statistics from './pages/Statistics';
 import InvestmentJourney from './pages/InvestmentJourney';
+import StartInvestmentJourney from './pages/StartInvestmentJourney';
 import HostEvent from './pages/HostEvent';
 import Forum from "@/pages/Forum";
 import NewTopic from "@/pages/NewTopic";
@@ -25,6 +27,7 @@ function App() {
             <Route path="/resources" element={<Resources />} />
             <Route path="/statistics" element={<Statistics />} />
             <Route path="/investment-journey" element={<InvestmentJourney />} />
+            <Route path="/start-investment-journey" element={<StartInvestmentJourney />} />
             <Route path="/host-event" element={<HostEvent />} />
             <Route path="/forum" element={<Forum />} />
             <Route path="/forum/new" element={<NewTopic />} />
