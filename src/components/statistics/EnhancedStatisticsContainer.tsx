@@ -116,22 +116,22 @@ const EnhancedStatisticsContainer = ({
       )}
 
       {/* Subcategory tabs */}
-      {subcategories.length > 0 && (
+      {Object.keys(subcategories).length > 0 && (
         <Tabs value={activeSubcategory} onValueChange={onSubcategoryChange}>
           <TabsList className="grid w-full grid-cols-4 lg:grid-cols-6">
-            {subcategories.map((subcategory) => (
+            {Object.entries(subcategories).map(([key, label]) => (
               <TabsTrigger 
-                key={subcategory.id} 
-                value={subcategory.id}
+                key={key} 
+                value={key}
                 className="text-xs"
               >
-                {subcategory.label}
+                {label}
               </TabsTrigger>
             ))}
           </TabsList>
           
-          {subcategories.map((subcategory) => (
-            <TabsContent key={subcategory.id} value={subcategory.id}>
+          {Object.entries(subcategories).map(([key, label]) => (
+            <TabsContent key={key} value={key}>
               <StatisticsContent 
                 currentSubcategoryData={getCurrentSubcategoryData()}
               />
@@ -141,7 +141,7 @@ const EnhancedStatisticsContainer = ({
       )}
 
       {/* Default content when no subcategories */}
-      {subcategories.length === 0 && (
+      {Object.keys(subcategories).length === 0 && (
         <StatisticsContent 
           currentSubcategoryData={getCurrentSubcategoryData()}
         />
