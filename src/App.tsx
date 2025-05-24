@@ -21,6 +21,7 @@ import SubmitProject from "@/pages/SubmitProject";
 import SubmitIdea from "@/pages/SubmitIdea";
 import EducationSponsorship from "@/pages/EducationSponsorship";
 import Sources from "@/pages/Sources";
+import Newsletter from "@/pages/Newsletter";
 import Investments from "@/pages/Investments";
 import AllInvestmentOpportunities from "@/pages/AllInvestmentOpportunities";
 import DirectInvestment from "@/pages/DirectInvestment";
@@ -55,6 +56,7 @@ function App() {
             <Route path="/education-sponsorship" element={<EducationSponsorship />} />
             <Route path="/sources" element={<Sources />} />
             <Route path="/data-sources" element={<Sources />} />
+            <Route path="/newsletter" element={<Newsletter />} />
             
             {/* Investment Routes */}
             <Route path="/investments" element={<Investments />} />

@@ -21,7 +21,8 @@ import {
   TrendingUp,
   Coins,
   Target,
-  PiggyBank
+  PiggyBank,
+  Mail
 } from "lucide-react";
 import { useState } from "react";
 
@@ -61,7 +62,7 @@ const getIcon = (title: string) => {
     // Learn subcategories
     "Methodology": BookOpen,
     "Data Sources": Database,
-    "Newsletter": BookOpen,
+    "Newsletter": Mail,
     
     // Contribute subcategories
     "Ways to Support": Heart,

@@ -1,5 +1,4 @@
 
-
 import { Link, useLocation } from "react-router-dom";
 import { 
   NavigationMenu,
@@ -29,7 +28,8 @@ import {
   TrendingUp,
   Coins,
   Target,
-  PiggyBank
+  PiggyBank,
+  Mail
 } from "lucide-react";
 
 // Map of icons for each subcategory
@@ -63,7 +63,7 @@ const getIcon = (title: string) => {
     // Learn subcategories
     "Methodology": BookOpen,
     "Data Sources": Database,
-    "Newsletter": BookOpen,
+    "Newsletter": Mail,
     
     // Contribute subcategories
     "Ways to Support": Heart,
