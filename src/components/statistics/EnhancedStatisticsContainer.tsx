@@ -8,7 +8,7 @@ import { Settings, Info } from "lucide-react";
 import StatisticsContent from "./StatisticsContent";
 import RealTimeDataToggle from "./RealTimeDataToggle";
 import APIConnectionStatus from "./APIConnectionStatus";
-import { useRealTimeData } from "@/hooks/useRealTimeData";
+import { useEnhancedRealTimeData } from "@/hooks/useEnhancedRealTimeData";
 import { getSubcategoriesForCategory } from "@/constants/statistics";
 
 interface EnhancedStatisticsContainerProps {
@@ -32,7 +32,7 @@ const EnhancedStatisticsContainer = ({
     isRealData,
     refreshData,
     clearCache
-  } = useRealTimeData({
+  } = useEnhancedRealTimeData({
     category: activeCategory,
     subcategory: activeSubcategory,
     autoRefresh: true,
