@@ -81,6 +81,7 @@ const App = () => (
               <Route path="/event-registration" element={<EventRegistration />} />
               <Route path="/event-registration/:eventId" element={<EventRegistration />} />
               <Route path="/contribute" element={<Contribute />} />
+              <Route path="/submit-idea" element={<SubmitIdea />} />
               <Route path="/education-sponsorship" element={<EducationSponsorship />} />
               <Route path="/submit-project" element={<SubmitProject />} />
               <Route path="/volunteer" element={<Volunteer />} />

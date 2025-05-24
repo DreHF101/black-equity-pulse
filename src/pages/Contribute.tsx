@@ -42,10 +42,10 @@ const ContributeOptions = [
   {
     id: "ideas",
     title: "Submit Ideas",
-    description: "Share your ideas for community investment and education",
+    description: "Share your revolutionary ideas for community investment and empowerment",
     icon: <Lightbulb className="h-6 w-6 text-purple-500" />,
     link: "/submit-idea",
-    buttonText: "Submit an Idea"
+    buttonText: "Submit Your Idea"
   }
 ];
 
