@@ -109,7 +109,7 @@ const EnhancedStatisticsContainer = ({
           <CardHeader>
             <CardTitle className="text-red-800">Data Connection Issue</CardTitle>
             <CardDescription className="text-red-600">
-              {error}. Displaying cached or mock data instead.
+              {String(error)}. Displaying cached or mock data instead.
             </CardDescription>
           </CardHeader>
         </Card>
@@ -125,7 +125,7 @@ const EnhancedStatisticsContainer = ({
                 value={key}
                 className="text-xs"
               >
-                {label}
+                {String(label)}
               </TabsTrigger>
             ))}
           </TabsList>
