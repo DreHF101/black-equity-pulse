@@ -57,7 +57,11 @@ const ForumHeader = ({
             </Button>
             
             {showNewTopicButton && (
-              <Button variant="white" onClick={() => navigate('/forum/new')}>
+              <Button 
+                variant="white" 
+                onClick={() => navigate('/forum/new')}
+                className="bg-white text-green-800 hover:bg-green-50"
+              >
                 <PlusCircle className="mr-2 h-4 w-4" />
                 New Topic
               </Button>
