@@ -89,9 +89,9 @@ export const resources: Resources = {
     { title: "Real Estate Investing for Beginners: First Steps to Property Ownership", duration: "52 min", url: "#" },
   ],
   tools: [
-    { title: "Investment Return Calculator", description: "Calculate potential returns on various investments", url: "#" },
-    { title: "Budget Planner", description: "Create a personalized budget plan to reach your financial goals", url: "#" },
-    { title: "Debt Reduction Planner", description: "Develop a strategy to eliminate debt and build wealth", url: "#" },
-    { title: "Retirement Savings Calculator", description: "Plan your path to a secure retirement", url: "#" },
+    { title: "Investment Return Calculator", description: "Calculate potential returns on various investments", url: "/investment-calculator" },
+    { title: "Budget Planner", description: "Create a personalized budget plan to reach your financial goals", url: "/investment-calculator" },
+    { title: "Debt Reduction Planner", description: "Develop a strategy to eliminate debt and build wealth", url: "/investment-calculator" },
+    { title: "Retirement Savings Calculator", description: "Plan your path to a secure retirement", url: "/investment-calculator" },
   ],
 };
