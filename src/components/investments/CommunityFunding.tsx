@@ -12,7 +12,7 @@ const CommunityFunding = () => {
       <div className="flex justify-between items-center">
         <CommunityFundingHeader />
         <Button className="bg-green-700 hover:bg-green-800" asChild>
-          <Link to="/investments/submit-project">
+          <Link to="/submit-project">
             Submit Your Project
           </Link>
         </Button>
