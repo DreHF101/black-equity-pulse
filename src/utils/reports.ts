@@ -1,115 +1,149 @@
+import { Report, ReportCategory } from "@/types/reports";
+import { ChartData } from "@/types/charts";
 
-import { Report } from "@/types/reports";
+export const reportCategories: ReportCategory[] = [
+  { id: "investment", name: "Investment Opportunities" },
+  { id: "wealth", name: "Wealth Building" },
+  { id: "business", name: "Business Development" },
+  { id: "education", name: "Financial Education" },
+  { id: "housing", name: "Housing & Real Estate" }
+];
 
-// Mock data for reports
-export const getMockReportsData = (): Report[] => [
-  {
-    id: "wealth-gap-2024",
-    title: "Black-White Wealth Gap Analysis 2024",
-    description: "Comprehensive analysis of the current wealth gap between Black and White households, including trends and projections through 2040.",
-    date: "March 15, 2024",
-    category: "investment",
-    content: "This report provides an in-depth analysis of the persistent wealth gap between Black and White households in America...",
-    charts: [
+// Sample chart data for reports
+const wealthGapChart: ChartData = {
+  id: "wealth-gap",
+  title: "Black-White Wealth Gap Trends",
+  description: "Median wealth by race, 2010-2023",
+  type: "line",
+  data: {
+    labels: ["2010", "2013", "2016", "2019", "2021", "2023"],
+    datasets: [
       {
-        id: "wealth-gap-trends",
-        title: "Wealth Gap Trends Over Time",
-        description: "Historical and projected wealth gap between Black and White households",
-        type: "line",
-        data: {
-          labels: ["2000", "2005", "2010", "2015", "2020", "2025", "2030", "2035", "2040"],
-          datasets: [
-            {
-              name: "Current Trend",
-              data: [7.8, 8.2, 10.1, 11.3, 12.1, 13.5, 14.8, 15.9, 16.7]
-            },
-            {
-              name: "With Intervention",
-              data: [7.8, 8.2, 10.1, 11.3, 10.8, 8.9, 6.2, 3.8, 1.5]
-            }
-          ]
-        }
+        name: "Black Households",
+        data: [16000, 13700, 17600, 24100, 28000, 40300]
       },
       {
-        id: "investment-allocation",
-        title: "Investment Allocation by Community",
-        description: "Current investment distribution across Black communities",
-        type: "pie",
-        data: {
-          labels: ["Real Estate", "Small Business", "Education", "Stocks", "Bonds", "Other"],
-          datasets: [
-            {
-              name: "Percentage",
-              data: [32, 28, 18, 12, 7, 3]
-            }
-          ]
-        }
-      }
-    ],
-    recommendations: [
-      "Increase community investment fund participation by 40%",
-      "Establish 500 new Black-owned businesses by 2025",
-      "Launch financial literacy programs in 100 communities",
-      "Create targeted homeownership assistance programs"
-    ]
-  },
-  {
-    id: "community-investment-q1-2024",
-    title: "Community Investment Report Q1 2024",
-    description: "Quarterly analysis of investment flows and impact within Black communities, highlighting successful initiatives and growth opportunities.",
-    date: "April 1, 2024",
-    category: "community",
-    content: "The first quarter of 2024 has shown promising trends in community investment...",
-    charts: [
-      {
-        id: "quarterly-growth",
-        title: "Quarterly Investment Growth",
-        description: "Investment growth across different sectors in Q1 2024",
-        type: "bar",
-        data: {
-          labels: ["Tech Startups", "Real Estate", "Small Business", "Education", "Healthcare"],
-          datasets: [
-            {
-              name: "Q1 2024 Growth (%)",
-              data: [15, 12, 8, 18, 10]
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    id: "education-funding-impact-2024",
-    title: "Education Funding Impact Study 2024",
-    description: "Assessment of educational funding programs and their impact on Black student achievement and community development.",
-    date: "February 20, 2024",
-    category: "education",
-    content: "This comprehensive study examines the impact of targeted education funding...",
-    charts: [
-      {
-        id: "graduation-rates",
-        title: "Graduation Rate Improvements",
-        description: "High school graduation rates in communities with increased funding",
-        type: "line",
-        data: {
-          labels: ["2019", "2020", "2021", "2022", "2023"],
-          datasets: [
-            {
-              name: "Funded Schools",
-              data: [72, 76, 80, 84, 87]
-            },
-            {
-              name: "National Average",
-              data: [85, 85, 86, 87, 87]
-            }
-          ]
-        }
+        name: "White Households",
+        data: [134000, 141900, 171000, 188200, 256900, 285000]
       }
     ]
   }
+};
+
+const businessGrowthChart: ChartData = {
+  id: "business-growth",
+  title: "Black-Owned Business Growth",
+  description: "Annual growth rate of Black-owned businesses",
+  type: "bar",
+  data: {
+    labels: ["2018", "2019", "2020", "2021", "2022", "2023"],
+    datasets: [
+      {
+        name: "Growth Rate (%)",
+        data: [2.1, 2.8, 3.2, 4.5, 6.1, 8.0]
+      }
+    ]
+  }
+};
+
+const investmentDistributionChart: ChartData = {
+  id: "investment-distribution",
+  title: "Investment Distribution by Sector",
+  description: "Where Black community investments are directed",
+  type: "pie",
+  data: {
+    labels: ["Real Estate", "Business", "Education", "Stock Market", "Bonds"],
+    datasets: [
+      {
+        name: "Percentage",
+        data: [45, 25, 15, 10, 5]
+      }
+    ]
+  }
+};
+
+const homeownershipChart: ChartData = {
+  id: "homeownership",
+  title: "Homeownership Rates",
+  description: "Percentage of households that own their homes by race",
+  type: "line",
+  data: {
+    labels: ["2018", "2019", "2020", "2021", "2022", "2023"],
+    datasets: [
+      {
+        name: "Black",
+        data: [41.1, 42.1, 44.1, 44.6, 43.5, 44.8]
+      },
+      {
+        name: "White",
+        data: [73.0, 73.2, 74.5, 74.0, 74.1, 73.8]
+      }
+    ]
+  }
+};
+
+// Sample reports data
+const mockReports: Report[] = [
+  {
+    id: "black-wealth-2023",
+    title: "Black Wealth Report 2023",
+    description: "Annual analysis of wealth building and investment trends in the Black community",
+    date: "May 15, 2023",
+    category: "wealth",
+    charts: [wealthGapChart, businessGrowthChart, investmentDistributionChart]
+  },
+  {
+    id: "investment-opportunities-q1-2023",
+    title: "Investment Opportunities Q1 2023",
+    description: "Quarterly overview of high-potential investment opportunities in Black communities",
+    date: "April 2, 2023",
+    category: "investment",
+    charts: [investmentDistributionChart, businessGrowthChart]
+  },
+  {
+    id: "community-real-estate-trends",
+    title: "Community Real Estate Investment Analysis",
+    description: "Analysis of housing market and real estate investment opportunities in predominantly Black neighborhoods",
+    date: "March 10, 2023",
+    category: "housing",
+    charts: [homeownershipChart]
+  },
+  {
+    id: "business-development-strategies",
+    title: "Black Business Development Strategies",
+    description: "Strategic approaches to fostering Black entrepreneurship and business growth",
+    date: "February 18, 2023",
+    category: "business",
+    charts: [businessGrowthChart]
+  },
+  {
+    id: "financial-literacy-impact",
+    title: "Financial Literacy Impact Study",
+    description: "How financial education programs are affecting wealth building in the Black community",
+    date: "January 25, 2023",
+    category: "education"
+  },
+  {
+    id: "investment-circles-study",
+    title: "Community Investment Circles: A Case Study",
+    description: "Analysis of community-based investment groups and their impact on local economies",
+    date: "December 12, 2022",
+    category: "investment"
+  }
 ];
 
+// Get all reports
+export const getMockReportsData = (): Report[] => {
+  return mockReports;
+};
+
+// Get a specific report by ID
 export const getReportById = (id: string): Report | null => {
-  const reports = getMockReportsData();
-  return reports.find(report => report.id === id) || null;
+  return mockReports.find(report => report.id === id) || null;
+};
+
+// Get reports by category
+export const getReportsByCategory = (category: string): Report[] => {
+  if (category === "all") return mockReports;
+  return mockReports.filter(report => report.category === category);
 };
