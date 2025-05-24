@@ -1,4 +1,5 @@
 
+
 import { Link, useLocation } from "react-router-dom";
 import { 
   NavigationMenu,
@@ -23,7 +24,8 @@ import {
   Heart,
   DollarSign,
   Lightbulb,
-  ChevronDown
+  ChevronDown,
+  Database
 } from "lucide-react";
 
 // Map of icons for each subcategory
@@ -50,7 +52,7 @@ const getIcon = (title: string) => {
     
     // Learn subcategories
     "Methodology": BookOpen,
-    "Data Sources": BarChart3,
+    "Data Sources": Database,
     "Newsletter": BookOpen,
     
     // Contribute subcategories

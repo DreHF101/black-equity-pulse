@@ -16,6 +16,7 @@ import {
   GraduationCap,
   Heart,
   DollarSign,
+  Database,
 } from "lucide-react";
 
 type NavigationItem = {
@@ -47,6 +48,10 @@ export const navigationItems = [
       { label: "Wealth", href: "/statistics?category=wealth" },
       { label: "Demographics", href: "/statistics?category=demographics" },
     ],
+  },
+  {
+    label: "Data Sources",
+    href: "/sources",
   },
   {
     label: "Investments",

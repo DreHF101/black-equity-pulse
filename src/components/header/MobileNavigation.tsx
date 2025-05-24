@@ -16,7 +16,8 @@ import {
   ChevronUp,
   Heart,
   DollarSign,
-  Lightbulb
+  Lightbulb,
+  Database
 } from "lucide-react";
 import { useState } from "react";
 
@@ -49,7 +50,7 @@ const getIcon = (title: string) => {
     
     // Learn subcategories
     "Methodology": BookOpen,
-    "Data Sources": BarChart3,
+    "Data Sources": Database,
     "Newsletter": BookOpen,
     
     // Contribute subcategories
