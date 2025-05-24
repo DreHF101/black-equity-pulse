@@ -35,6 +35,7 @@ import NotFound from "./pages/NotFound";
 import HostEvent from "./pages/HostEvent";
 import AllProjects from "./pages/AllProjects";
 import ActionPlan from "./pages/ActionPlan";
+import SubmitIdea from "./pages/SubmitIdea";
 
 // Import new resource pages
 import TermSheets from "./pages/resources/TermSheets";
