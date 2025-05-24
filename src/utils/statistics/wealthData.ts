@@ -1,96 +1,95 @@
 
-import { generateStatId } from "./utils";
+import { generateStatId } from './utils';
 
 export const getMockWealthData = () => {
-  // Wealth gap data
-  const netWorthData = {
-    id: generateStatId(),
-    title: "Median Net Worth by Race",
-    description: "Comparison of median net worth between Black and White households over time",
-    type: "bar",
-    data: {
-      labels: ["1990", "2000", "2010", "2020", "2023"],
-      datasets: [
-        {
-          name: "Black Households",
-          data: [7500, 11000, 12000, 23000, 24700]
-        },
-        {
-          name: "White Households",
-          data: [75000, 121000, 139000, 184000, 206000]
-        }
-      ]
-    }
-  };
-
-  // Financial assets data
-  const financialAssetsData = {
-    id: generateStatId(),
-    title: "Financial Asset Ownership",
-    description: "Percentage of households owning various financial assets by race",
-    type: "bar",
-    data: {
-      labels: ["Stocks", "Retirement Accounts", "Business Equity", "Bonds", "Cash Savings"],
-      datasets: [
-        {
-          name: "Black Households",
-          data: [33.5, 44, 3.8, 1.2, 62]
-        },
-        {
-          name: "White Households",
-          data: [61, 65, 14.4, 6.8, 74.5]
-        }
-      ]
-    }
-  };
-
-  // Debt burden data
-  const debtBurdenData = {
-    id: generateStatId(),
-    title: "Debt Burden by Race",
-    description: "Average debt as a percentage of assets by race",
-    type: "line",
-    data: {
-      labels: ["2010", "2013", "2016", "2019", "2022"],
-      datasets: [
-        {
-          name: "Black Households",
-          data: [27, 30.5, 29, 32.1, 35.2]
-        },
-        {
-          name: "White Households",
-          data: [14.5, 15.2, 15, 14.8, 16.3]
-        }
-      ]
-    }
-  };
-
-  // Business ownership data
-  const businessOwnershipData = {
-    id: generateStatId(),
-    title: "Business Ownership by Race",
-    description: "Business ownership rates and equity value by race",
-    type: "bar",
-    data: {
-      labels: ["Ownership Rate", "Mean Business Equity", "Access to Business Loans", "5-Year Success Rate", "Annual Revenue"],
-      datasets: [
-        {
-          name: "Black-Owned",
-          data: [3.56, 25000, 14.5, 25, 75000]
-        },
-        {
-          name: "White-Owned",
-          data: [10.23, 110000, 31.2, 51, 205000]
-        }
-      ]
-    }
-  };
-
-  // Return all the data for various wealth statistics
   return {
-    "net-worth": netWorthData,
-    "financial-assets": financialAssetsData,
-    "debt-burden": debtBurdenData,
-    "business-ownership": businessOwnershipData,
+    'net-worth': {
+      id: generateStatId('wealth'),
+      title: 'Net Worth Analysis Across Demographics',
+      description: 'Comprehensive analysis of median household net worth across all major demographic groups',
+      type: 'bar',
+      data: {
+        labels: ['Black', 'White', 'Hispanic', 'Asian'],
+        datasets: [
+          {
+            name: 'Median Net Worth ($)',
+            data: [40300, 285000, 61600, 536200]
+          }
+        ]
+      }
+    },
+    'financial-assets': {
+      id: generateStatId('wealth'),
+      title: 'Financial Assets Distribution',
+      description: 'Average financial asset holdings by demographic group',
+      type: 'bar',
+      data: {
+        labels: ['Retirement Accounts', 'Stocks/Bonds', 'Bank Accounts', 'Other Financial Assets'],
+        datasets: [
+          {
+            name: 'Black ($)',
+            data: [28400, 12800, 8900, 6200]
+          },
+          {
+            name: 'White ($)',
+            data: [134500, 89200, 23400, 31800]
+          },
+          {
+            name: 'Hispanic ($)',
+            data: [35600, 18400, 11200, 8900]
+          },
+          {
+            name: 'Asian ($)',
+            data: [201800, 145600, 31200, 52400]
+          }
+        ]
+      }
+    },
+    'debt-burden': {
+      id: generateStatId('wealth'),
+      title: 'Household Debt Analysis',
+      description: 'Average household debt levels across demographic groups',
+      type: 'bar',
+      data: {
+        labels: ['Total Debt', 'Mortgage Debt', 'Credit Card Debt', 'Student Loan Debt'],
+        datasets: [
+          {
+            name: 'Black ($)',
+            data: [89400, 62800, 8900, 32100]
+          },
+          {
+            name: 'White ($)',
+            data: [142300, 112400, 6200, 28900]
+          },
+          {
+            name: 'Hispanic ($)',
+            data: [95600, 71200, 7800, 26400]
+          },
+          {
+            name: 'Asian ($)',
+            data: [159800, 134200, 5400, 31200]
+          }
+        ]
+      }
+    },
+    'business-ownership': {
+      id: generateStatId('wealth'),
+      title: 'Business Ownership Rates',
+      description: 'Business ownership and entrepreneurship rates by demographic group',
+      type: 'bar',
+      data: {
+        labels: ['Black', 'White', 'Hispanic', 'Asian'],
+        datasets: [
+          {
+            name: 'Business Ownership Rate (%)',
+            data: [7.1, 11.9, 10.4, 14.8]
+          },
+          {
+            name: 'Average Business Value ($)',
+            data: [85600, 189400, 124800, 234500]
+          }
+        ]
+      }
+    }
   };
 };

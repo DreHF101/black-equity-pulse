@@ -5,172 +5,138 @@ export const getMockEmploymentData = () => {
   return {
     'unemployment-rates': {
       title: 'Unemployment Rates',
-      description: 'Analysis of unemployment rates across different demographics',
+      description: 'Comprehensive unemployment statistics across all major demographic groups',
       charts: [
         {
           id: generateStatId('employment'),
-          title: 'Unemployment Rates by Race (2023)',
-          description: 'Percentage of labor force that is unemployed',
+          title: 'Unemployment Rates by Race/Ethnicity (2023)',
+          description: 'Current unemployment rates across all major demographic groups',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
-                name: 'Unemployment Rate',
-                data: [3.2, 6.8, 4.1, 2.9]
+                name: 'Unemployment Rate (%)',
+                data: [5.5, 2.9, 4.0, 2.8]
               }
             ]
           }
         },
         {
           id: generateStatId('employment'),
-          title: 'Historical Unemployment Trends (2015-2023)',
-          description: 'Unemployment rates over time by racial group',
+          title: 'Unemployment Rate Trends (2015-2023)',
+          description: 'Historical unemployment trends by demographic group',
           type: 'line',
           data: {
             labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'],
             datasets: [
               {
-                name: 'White',
-                data: [4.6, 4.2, 3.8, 3.5, 3.3, 7.3, 5.1, 3.4, 3.2]
+                name: 'Black',
+                data: [9.6, 8.4, 7.5, 6.2, 5.4, 9.9, 8.6, 6.4, 5.5]
               },
               {
-                name: 'Black',
-                data: [9.5, 8.9, 7.9, 6.5, 6.1, 11.4, 9.1, 7.2, 6.8]
+                name: 'White',
+                data: [4.6, 4.3, 3.8, 3.2, 2.8, 7.0, 5.2, 3.1, 2.9]
+              },
+              {
+                name: 'Hispanic',
+                data: [6.6, 5.8, 4.8, 4.2, 3.7, 8.4, 6.6, 4.4, 4.0]
+              },
+              {
+                name: 'Asian',
+                data: [4.0, 3.6, 3.1, 2.8, 2.5, 5.8, 4.6, 3.2, 2.8]
               }
             ]
           }
         }
       ],
       sources: [
-        'U.S. Bureau of Labor Statistics, Labor Force Statistics (2023)',
+        'Bureau of Labor Statistics, Employment Status by Race and Ethnicity (2023)',
         'Economic Policy Institute, State of Working America (2023)'
-      ]
-    },
-    'occupation-distribution': {
-      title: 'Occupational Distribution',
-      description: 'Analysis of job types and industries by race',
-      charts: [
-        {
-          id: generateStatId('employment'),
-          title: 'Occupation Distribution by Race (2023)',
-          description: 'Percentage of workers in each major occupational category',
-          type: 'bar',
-          data: {
-            labels: ['Management', 'Professional', 'Service', 'Sales', 'Office Admin', 'Construction', 'Production'],
-            datasets: [
-              {
-                name: 'White',
-                data: [18, 26, 15, 10, 12, 8, 11]
-              },
-              {
-                name: 'Black',
-                data: [10, 21, 24, 11, 14, 6, 14]
-              }
-            ]
-          }
-        },
-        {
-          id: generateStatId('employment'),
-          title: 'Industry Representation (2023)',
-          description: 'Black workers as percentage of total workforce by industry',
-          type: 'pie',
-          data: {
-            labels: ['Healthcare', 'Retail', 'Education', 'Manufacturing', 'Transportation', 'Finance', 'Tech'],
-            datasets: [
-              {
-                name: 'Percentage',
-                data: [16, 13, 10, 9, 18, 8, 7]
-              }
-            ]
-          }
-        }
-      ],
-      sources: [
-        'U.S. Bureau of Labor Statistics, Current Population Survey (2023)',
-        'U.S. Equal Employment Opportunity Commission, Job Patterns Report (2023)'
       ]
     },
     'wage-disparities': {
       title: 'Wage Disparities',
-      description: 'Analysis of income inequality and wage gaps',
+      description: 'Analysis of wage gaps and income differences across demographic groups',
       charts: [
         {
           id: generateStatId('employment'),
-          title: 'Median Hourly Wage by Race & Gender (2023)',
-          description: 'Median hourly earnings in dollars',
+          title: 'Median Weekly Earnings by Race/Ethnicity (2023)',
+          description: 'Full-time workers median weekly earnings by demographic group',
           type: 'bar',
           data: {
-            labels: ['White Men', 'White Women', 'Black Men', 'Black Women', 'Hispanic Men', 'Hispanic Women'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
-                name: 'Hourly Wage ($)',
-                data: [28.50, 23.40, 19.80, 17.30, 18.90, 16.10]
+                name: 'Median Weekly Earnings ($)',
+                data: [762, 1,005, 760, 1,336]
               }
             ]
           }
         },
         {
           id: generateStatId('employment'),
-          title: 'Wage Gap Over Time (2015-2023)',
-          description: 'Black workers\' wages as a percentage of white workers\' wages',
+          title: 'Wage Gap Trends (2015-2023)',
+          description: 'Earnings compared to white workers over time',
           type: 'line',
           data: {
             labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'],
             datasets: [
               {
-                name: 'Percentage',
-                data: [75, 75.2, 75.5, 76, 76.3, 76.8, 77, 77.5, 78]
+                name: 'Black vs White (%)',
+                data: [74, 75, 75, 76, 76, 77, 76, 76, 76]
+              },
+              {
+                name: 'Hispanic vs White (%)',
+                data: [71, 72, 72, 73, 74, 75, 75, 75, 76]
+              },
+              {
+                name: 'Asian vs White (%)',
+                data: [125, 127, 129, 130, 132, 133, 133, 133, 133]
               }
             ]
           }
         }
       ],
       sources: [
-        'Economic Policy Institute, State of Working America Data Library (2023)',
-        'U.S. Bureau of Labor Statistics, Highlights of Women\'s Earnings (2023)',
-        'Pew Research Center, Racial Wage Gap Analysis (2023)'
+        'Bureau of Labor Statistics, Usual Weekly Earnings (2023)',
+        'Economic Policy Institute, Wage Tracker (2023)'
       ]
     },
-    'discrimination': {
-      title: 'Workplace Discrimination',
-      description: 'Analysis of reported workplace discrimination incidents',
+    'occupation-distribution': {
+      title: 'Occupation Distribution',
+      description: 'Employment distribution across different occupational categories by demographic group',
       charts: [
         {
           id: generateStatId('employment'),
-          title: 'EEOC Discrimination Complaints by Type (2023)',
-          description: 'Number of racial discrimination complaints filed with EEOC',
+          title: 'Employment by Occupation Category (2023)',
+          description: 'Percentage distribution of workers by major occupation groups',
           type: 'bar',
           data: {
-            labels: ['Hiring', 'Promotion', 'Termination', 'Harassment', 'Pay', 'Other'],
+            labels: ['Management', 'Professional', 'Service', 'Sales', 'Construction', 'Production'],
             datasets: [
               {
-                name: 'Number of Complaints',
-                data: [9450, 7320, 12540, 13680, 6790, 5430]
-              }
-            ]
-          }
-        },
-        {
-          id: generateStatId('employment'),
-          title: 'Callback Rates from Resume Study (2023)',
-          description: 'Callback rates for job applications with identical qualifications but different names',
-          type: 'bar',
-          data: {
-            labels: ['White-sounding Names', 'Black-sounding Names'],
-            datasets: [
+                name: 'Black (%)',
+                data: [8.2, 23.1, 25.8, 10.4, 6.8, 8.9]
+              },
               {
-                name: 'Callback Rate (%)',
-                data: [36, 24]
+                name: 'White (%)',
+                data: [11.8, 25.2, 16.2, 10.8, 9.1, 7.4]
+              },
+              {
+                name: 'Hispanic (%)',
+                data: [7.1, 16.8, 22.5, 11.2, 16.8, 12.1]
+              },
+              {
+                name: 'Asian (%)',
+                data: [15.2, 39.8, 15.1, 8.9, 2.8, 6.2]
               }
             ]
           }
         }
       ],
       sources: [
-        'U.S. Equal Employment Opportunity Commission, Annual Report (2023)',
-        'National Bureau of Economic Research, Resume Audit Study (2023)',
-        'Harvard Business Review, Hiring Discrimination Research (2023)'
+        'Bureau of Labor Statistics, Labor Force Characteristics by Race and Ethnicity (2023)'
       ]
     }
   };

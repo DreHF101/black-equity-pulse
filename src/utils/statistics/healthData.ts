@@ -5,169 +5,181 @@ export const getMockHealthData = () => {
   return {
     'overview': {
       title: 'Health Overview',
-      description: 'Comprehensive overview of health disparities across racial demographics',
+      description: 'Comprehensive health statistics across all major demographic groups',
       charts: [
         {
           id: generateStatId('health'),
-          title: 'Life Expectancy by Race (2023)',
-          description: 'Life expectancy at birth in years',
+          title: 'Life Expectancy by Race/Ethnicity (2023)',
+          description: 'Average life expectancy at birth by demographic group',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
-                name: 'Life Expectancy (years)',
-                data: [78.8, 74.2, 81.9, 85.7, 74.3]
+                name: 'Life Expectancy (Years)',
+                data: [74.8, 78.8, 81.8, 85.6]
               }
             ]
           }
         },
         {
           id: generateStatId('health'),
-          title: 'Access to Healthcare by Race (2023)',
-          description: 'Percentage with regular access to healthcare',
+          title: 'Health Insurance Coverage Rates (2023)',
+          description: 'Percentage of population with health insurance by demographic group',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
-                name: 'Regular Healthcare Access (%)',
-                data: [86.4, 77.8, 69.3, 89.7, 71.2]
+                name: 'Insured Population (%)',
+                data: [89.2, 93.8, 81.7, 93.1]
               }
             ]
           }
         }
       ],
       sources: [
-        'CDC, National Center for Health Statistics (2023)',
-        'U.S. Department of Health and Human Services (2023)',
-        'American Public Health Association (2023)'
-      ]
-    },
-    'health-insurance': {
-      title: 'Health Insurance Coverage',
-      description: 'Analysis of health insurance coverage across different demographics',
-      charts: [
-        {
-          id: generateStatId('health'),
-          title: 'Uninsured Rates by Race (2023)',
-          description: 'Percentage of population without health insurance',
-          type: 'bar',
-          data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
-            datasets: [
-              {
-                name: 'Uninsured Rate (%)',
-                data: [7.5, 11.3, 19.4, 6.8, 22.5]
-              }
-            ]
-          }
-        },
-        {
-          id: generateStatId('health'),
-          title: 'Insurance Coverage Type (2023)',
-          description: 'Distribution of insurance types across racial groups',
-          type: 'pie',
-          data: {
-            labels: ['Employer', 'Direct-purchase', 'Medicaid', 'Medicare', 'Military', 'Uninsured'],
-            datasets: [
-              {
-                name: 'Distribution (%)',
-                data: [58.7, 10.8, 12.2, 8.3, 2.5, 7.5]
-              }
-            ]
-          }
-        }
-      ],
-      sources: [
-        'U.S. Census Bureau, Health Insurance Coverage in the United States (2023)',
-        'Kaiser Family Foundation, Key Facts about the Uninsured Population (2023)',
-        'CDC, National Health Interview Survey (2023)'
+        'Centers for Disease Control and Prevention, Health Statistics (2023)',
+        'U.S. Census Bureau, Health Insurance Coverage (2023)'
       ]
     },
     'life-expectancy': {
-      title: 'Life Expectancy',
-      description: 'Analysis of life expectancy trends across different demographics',
+      title: 'Life Expectancy Analysis',
+      description: 'Detailed analysis of life expectancy trends and disparities',
       charts: [
         {
           id: generateStatId('health'),
-          title: 'Life Expectancy Trends by Race (2010-2023)',
-          description: 'Life expectancy over time in years',
+          title: 'Life Expectancy Trends (2010-2023)',
+          description: 'Historical life expectancy trends by demographic group',
           type: 'line',
           data: {
-            labels: ['2010', '2013', '2016', '2019', '2023'],
+            labels: ['2010', '2012', '2014', '2016', '2018', '2020', '2022', '2023'],
             datasets: [
               {
-                name: 'White',
-                data: [78.9, 79.1, 78.8, 78.8, 78.8]
+                name: 'Black',
+                data: [74.7, 75.1, 75.6, 75.3, 75.0, 71.8, 73.8, 74.8]
               },
               {
-                name: 'Black',
-                data: [74.7, 75.1, 74.8, 74.7, 74.2]
+                name: 'White',
+                data: [78.9, 79.1, 79.0, 78.9, 78.7, 77.4, 78.2, 78.8]
               },
               {
                 name: 'Hispanic',
-                data: [81.8, 81.9, 81.8, 81.9, 81.9]
+                data: [81.2, 81.6, 81.8, 81.9, 81.8, 79.1, 80.8, 81.8]
+              },
+              {
+                name: 'Asian',
+                data: [86.3, 86.5, 86.8, 86.7, 86.2, 83.6, 84.9, 85.6]
               }
             ]
           }
         },
         {
           id: generateStatId('health'),
-          title: 'Leading Causes of Death by Race (2023)',
-          description: 'Top causes of mortality by percentage',
+          title: 'Infant Mortality Rates (2023)',
+          description: 'Deaths per 1,000 live births by demographic group',
           type: 'bar',
           data: {
-            labels: ['Heart Disease', 'Cancer', 'COVID-19', 'Stroke', 'Diabetes'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
-                name: 'White (%)',
-                data: [23.5, 21.2, 8.3, 5.1, 2.9]
-              },
-              {
-                name: 'Black (%)',
-                data: [24.1, 19.8, 10.5, 6.2, 4.6]
+                name: 'Infant Mortality Rate',
+                data: [10.8, 4.6, 5.0, 3.8]
               }
             ]
           }
         }
       ],
       sources: [
-        'CDC, National Vital Statistics System (2023)',
-        'National Institutes of Health (2023)',
-        'JAMA Network Open Research (2023)'
+        'National Center for Health Statistics, Vital Statistics (2023)',
+        'CDC Wonder Database, Mortality Data (2023)'
       ]
     },
-    'maternal-health': {
-      title: 'Maternal Health',
-      description: 'Analysis of maternal health outcomes across different demographics',
+    'chronic-diseases': {
+      title: 'Chronic Disease Prevalence',
+      description: 'Prevalence of major chronic diseases across demographic groups',
       charts: [
         {
           id: generateStatId('health'),
-          title: 'Maternal Mortality by Race (2023)',
-          description: 'Maternal deaths per 100,000 live births',
+          title: 'Diabetes Prevalence by Demographics (2023)',
+          description: 'Percentage of adults diagnosed with diabetes',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
-                name: 'Mortality Rate',
-                data: [14.9, 41.4, 11.6, 13.5, 28.3]
+                name: 'Diabetes Prevalence (%)',
+                data: [12.7, 7.4, 12.1, 9.5]
               }
             ]
           }
         },
         {
           id: generateStatId('health'),
-          title: 'Prenatal Care Access by Race (2023)',
-          description: 'Percentage receiving first-trimester prenatal care',
+          title: 'Hypertension Rates by Demographics (2023)',
+          description: 'Percentage of adults with high blood pressure',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
-                name: 'First Trimester Care (%)',
-                data: [82.3, 67.1, 72.2, 81.8, 63.9]
+                name: 'Hypertension Rate (%)',
+                data: [58.0, 43.0, 43.7, 39.2]
+              }
+            ]
+          }
+        },
+        {
+          id: generateStatId('health'),
+          title: 'Heart Disease Mortality Rates (2023)',
+          description: 'Age-adjusted death rates per 100,000 population',
+          type: 'bar',
+          data: {
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
+            datasets: [
+              {
+                name: 'Heart Disease Mortality Rate',
+                data: [208.4, 168.9, 117.5, 85.6]
+              }
+            ]
+          }
+        }
+      ],
+      sources: [
+        'CDC, Behavioral Risk Factor Surveillance System (2023)',
+        'American Heart Association, Heart Disease Statistics (2023)'
+      ]
+    },
+    'maternal-health': {
+      title: 'Maternal Health Outcomes',
+      description: 'Maternal and reproductive health statistics by demographic group',
+      charts: [
+        {
+          id: generateStatId('health'),
+          title: 'Maternal Mortality Rates (2023)',
+          description: 'Pregnancy-related deaths per 100,000 live births',
+          type: 'bar',
+          data: {
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
+            datasets: [
+              {
+                name: 'Maternal Mortality Rate',
+                data: [69.9, 26.9, 28.0, 18.2]
+              }
+            ]
+          }
+        },
+        {
+          id: generateStatId('health'),
+          title: 'Prenatal Care Access (2023)',
+          description: 'Percentage receiving prenatal care in first trimester',
+          type: 'bar',
+          data: {
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
+            datasets: [
+              {
+                name: 'Early Prenatal Care (%)',
+                data: [69.9, 83.1, 72.6, 84.0]
               }
             ]
           }
@@ -175,98 +187,84 @@ export const getMockHealthData = () => {
       ],
       sources: [
         'CDC, Pregnancy Mortality Surveillance System (2023)',
-        'American College of Obstetricians and Gynecologists (2023)',
-        'National Center for Health Statistics (2023)'
+        'National Center for Health Statistics, Natality Data (2023)'
       ]
     },
-    'chronic-diseases': {
-      title: 'Chronic Disease Prevalence',
-      description: 'Analysis of chronic disease rates across different demographics',
+    'health-insurance': {
+      title: 'Health Insurance Coverage',
+      description: 'Health insurance coverage patterns and access across groups',
       charts: [
         {
           id: generateStatId('health'),
-          title: 'Diabetes Prevalence by Race (2023)',
-          description: 'Percentage of adults diagnosed with diabetes',
+          title: 'Health Insurance Coverage by Type (2023)',
+          description: 'Percentage of population by insurance type and demographic group',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            labels: ['Private Insurance', 'Medicaid', 'Medicare', 'Uninsured'],
             datasets: [
               {
-                name: 'Diabetes Rate (%)',
-                data: [8.3, 13.2, 11.9, 9.2, 15.1]
-              }
-            ]
-          }
-        },
-        {
-          id: generateStatId('health'),
-          title: 'Hypertension Rates by Race (2023)',
-          description: 'Percentage of adults with hypertension',
-          type: 'line',
-          data: {
-            labels: ['2010', '2013', '2016', '2019', '2023'],
-            datasets: [
-              {
-                name: 'White',
-                data: [30.2, 31.5, 32.9, 33.7, 34.2]
+                name: 'Black (%)',
+                data: [55.4, 30.8, 14.2, 10.8]
               },
               {
-                name: 'Black',
-                data: [41.3, 43.7, 44.9, 46.1, 48.5]
+                name: 'White (%)',
+                data: [73.8, 16.2, 18.1, 6.2]
               },
               {
-                name: 'Hispanic',
-                data: [27.8, 28.1, 29.0, 30.2, 31.6]
+                name: 'Hispanic (%)',
+                data: [49.1, 30.1, 8.7, 18.3]
+              },
+              {
+                name: 'Asian (%)',
+                data: [71.2, 15.8, 10.1, 6.9]
               }
             ]
           }
         }
       ],
       sources: [
-        'CDC, National Diabetes Statistics Report (2023)',
-        'American Heart Association, Heart Disease and Stroke Statistics (2023)',
-        'National Institutes of Health, Minority Health Report (2023)'
+        'U.S. Census Bureau, Current Population Survey (2023)',
+        'Kaiser Family Foundation, Health Insurance Coverage (2023)'
       ]
     },
     'healthcare-access': {
       title: 'Healthcare Access and Quality',
-      description: 'Analysis of healthcare access disparities',
+      description: 'Healthcare access barriers and quality metrics by demographic group',
       charts: [
         {
           id: generateStatId('health'),
-          title: 'No Regular Healthcare Provider by Race (2023)',
-          description: 'Percentage of adults without a regular healthcare provider',
+          title: 'Healthcare Access Barriers (2023)',
+          description: 'Percentage reporting difficulty accessing healthcare',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
-                name: 'No Regular Provider (%)',
-                data: [16.4, 23.5, 32.8, 21.7, 25.3]
+                name: 'Access Barriers (%)',
+                data: [23.4, 14.2, 28.9, 12.8]
               }
             ]
           }
         },
         {
           id: generateStatId('health'),
-          title: 'Delayed Care Due to Cost by Race (2023)',
-          description: 'Percentage who delayed seeking medical care due to cost',
-          type: 'pie',
+          title: 'Primary Care Physician Access (2023)',
+          description: 'Percentage with a usual source of healthcare',
+          type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Native American'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
-                name: 'Delayed Care (%)',
-                data: [11.2, 17.3, 20.8, 9.6, 15.5]
+                name: 'Has Primary Care Physician (%)',
+                data: [75.6, 86.2, 68.4, 81.9]
               }
             ]
           }
         }
       ],
       sources: [
-        'CDC, National Health Interview Survey (2023)',
-        'Agency for Healthcare Research and Quality, National Healthcare Quality and Disparities Report (2023)',
-        'Commonwealth Fund, Healthcare Access Survey (2023)'
+        'Agency for Healthcare Research and Quality, Medical Expenditure Panel Survey (2023)',
+        'Commonwealth Fund, Health Care Access Survey (2023)'
       ]
     }
   };

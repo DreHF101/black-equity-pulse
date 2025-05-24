@@ -5,172 +5,131 @@ export const getMockHousingData = () => {
   return {
     'homeownership': {
       title: 'Homeownership Rates',
-      description: 'Analysis of homeownership rates across different demographics',
+      description: 'Comprehensive homeownership statistics across all major demographic groups',
       charts: [
         {
           id: generateStatId('housing'),
-          title: 'Homeownership Rates by Race (2023)',
-          description: 'Percentage of households that own their home',
+          title: 'Homeownership Rates by Race/Ethnicity (2023)',
+          description: 'Percentage of households that own their homes by demographic group',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
-                name: 'Homeownership Rate',
-                data: [74.5, 45.3, 49.1, 60.7]
+                name: 'Homeownership Rate (%)',
+                data: [44.8, 73.8, 51.1, 63.2]
               }
             ]
           }
         },
         {
           id: generateStatId('housing'),
-          title: 'Homeownership Trends (2015-2023)',
-          description: 'Homeownership rates over time by racial group',
+          title: 'Homeownership Rate Trends (2010-2023)',
+          description: 'Historical homeownership rates by demographic group',
           type: 'line',
           data: {
-            labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'],
+            labels: ['2010', '2012', '2014', '2016', '2018', '2020', '2022', '2023'],
             datasets: [
               {
-                name: 'White',
-                data: [72.1, 72.3, 72.5, 73.0, 73.7, 74.0, 74.2, 74.4, 74.5]
+                name: 'Black',
+                data: [49.1, 44.9, 42.1, 41.7, 41.1, 44.1, 43.5, 44.8]
               },
               {
-                name: 'Black',
-                data: [43.0, 42.7, 42.9, 43.6, 44.0, 44.5, 44.7, 45.1, 45.3]
+                name: 'White',
+                data: [74.4, 73.5, 72.9, 72.0, 73.0, 74.5, 74.1, 73.8]
+              },
+              {
+                name: 'Hispanic',
+                data: [47.5, 45.6, 45.4, 46.2, 47.4, 48.9, 50.8, 51.1]
+              },
+              {
+                name: 'Asian',
+                data: [59.3, 58.9, 57.8, 58.7, 59.8, 61.2, 62.8, 63.2]
               }
             ]
           }
         }
       ],
       sources: [
-        'U.S. Census Bureau, Housing Vacancies and Homeownership Survey (2023)',
-        'Urban Institute, Housing Finance Policy Center (2023)'
+        'U.S. Census Bureau, Quarterly Residential Vacancies and Homeownership (2023)',
+        'National Association of Realtors, Housing Statistics (2023)'
       ]
     },
     'housing-costs': {
       title: 'Housing Costs and Affordability',
-      description: 'Analysis of housing cost burden across different demographics',
+      description: 'Analysis of housing costs and affordability challenges across demographic groups',
       charts: [
         {
           id: generateStatId('housing'),
-          title: 'Housing Cost Burden by Race (2023)',
-          description: 'Percentage of households spending >30% of income on housing',
+          title: 'Median Home Values by Race/Ethnicity (2023)',
+          description: 'Median home values for owner-occupied housing by demographic group',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian'],
-            datasets: [
-              {
-                name: 'Cost-Burdened (%)',
-                data: [25.3, 43.6, 40.2, 32.8]
-              },
-              {
-                name: 'Severely Cost-Burdened (>50% of income) (%)',
-                data: [11.2, 24.7, 21.3, 15.6]
-              }
-            ]
-          }
-        },
-        {
-          id: generateStatId('housing'),
-          title: 'Median Home Value by Neighborhood Composition (2023)',
-          description: 'Median home values based on neighborhood racial demographics',
-          type: 'bar',
-          data: {
-            labels: ['Majority White', 'Majority Black', 'Majority Hispanic', 'Mixed'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
                 name: 'Median Home Value ($)',
-                data: [356000, 239000, 258000, 312000]
-              }
-            ]
-          }
-        }
-      ],
-      sources: [
-        'Joint Center for Housing Studies of Harvard University, State of the Nation\'s Housing (2023)',
-        'U.S. Department of Housing and Urban Development, Comprehensive Housing Affordability Strategy data (2023)'
-      ]
-    },
-    'mortgage-lending': {
-      title: 'Mortgage Lending Disparities',
-      description: 'Analysis of mortgage application outcomes and lending practices',
-      charts: [
-        {
-          id: generateStatId('housing'),
-          title: 'Mortgage Application Denial Rates (2023)',
-          description: 'Percentage of mortgage applications denied by race',
-          type: 'bar',
-          data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian'],
-            datasets: [
-              {
-                name: 'Denial Rate (%)',
-                data: [7.2, 18.9, 13.6, 9.1]
+                data: [230000, 275000, 265000, 485000]
               }
             ]
           }
         },
         {
           id: generateStatId('housing'),
-          title: 'Mortgage Interest Rates by Race (2023)',
-          description: 'Average mortgage interest rates for 30-year fixed loans',
+          title: 'Housing Cost Burden by Demographics (2023)',
+          description: 'Percentage of households spending >30% of income on housing',
           type: 'bar',
           data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian'],
+            labels: ['Black', 'White', 'Hispanic', 'Asian'],
             datasets: [
               {
-                name: 'Average Interest Rate (%)',
-                data: [6.1, 6.7, 6.5, 6.2]
+                name: 'Cost Burdened Households (%)',
+                data: [35.2, 28.4, 32.1, 29.8]
               }
             ]
           }
         }
       ],
       sources: [
-        'Consumer Financial Protection Bureau, Home Mortgage Disclosure Act Data (2023)',
-        'Federal Reserve Bank, Mortgage Market Trends Report (2023)',
-        'National Fair Housing Alliance, Fair Housing Trends Report (2023)'
+        'U.S. Census Bureau, American Community Survey (2023)',
+        'Department of Housing and Urban Development, Housing Affordability Index (2023)'
       ]
     },
     'residential-segregation': {
-      title: 'Residential Segregation',
-      description: 'Analysis of neighborhood racial composition and segregation patterns',
+      title: 'Residential Patterns',
+      description: 'Analysis of residential segregation and neighborhood demographics',
       charts: [
         {
           id: generateStatId('housing'),
-          title: 'Residential Segregation Index (2023)',
-          description: 'Dissimilarity index measuring segregation in major metropolitan areas',
+          title: 'Neighborhood Diversity Index (2023)',
+          description: 'Residential integration levels by metropolitan areas',
           type: 'bar',
           data: {
-            labels: ['New York', 'Chicago', 'Los Angeles', 'Detroit', 'Houston', 'Atlanta', 'Washington DC', 'Philadelphia'],
+            labels: ['Highly Segregated', 'Moderately Segregated', 'Integrated', 'Highly Integrated'],
             datasets: [
               {
-                name: 'Black-White Dissimilarity Index',
-                data: [65.3, 72.1, 59.7, 74.8, 56.4, 58.2, 62.7, 67.9]
-              }
-            ]
-          }
-        },
-        {
-          id: generateStatId('housing'),
-          title: 'Neighborhood Opportunity by Race (2023)',
-          description: 'Access to high-opportunity neighborhoods by race',
-          type: 'pie',
-          data: {
-            labels: ['White', 'Black', 'Hispanic', 'Asian', 'Other'],
-            datasets: [
+                name: 'Black Households (%)',
+                data: [42, 31, 18, 9]
+              },
               {
-                name: 'Percentage living in high-opportunity areas',
-                data: [57, 23, 27, 43, 31]
+                name: 'White Households (%)',
+                data: [15, 25, 35, 25]
+              },
+              {
+                name: 'Hispanic Households (%)',
+                data: [28, 32, 25, 15]
+              },
+              {
+                name: 'Asian Households (%)',
+                data: [12, 23, 38, 27]
               }
             ]
           }
         }
       ],
       sources: [
-        'Brookings Institution, Metro Segregation Analysis (2023)',
-        'Opportunity Insights, Neighborhood Opportunity Research (2023)',
-        'American Communities Project, Residential Patterns Study (2023)'
+        'Brookings Institution, Residential Segregation Studies (2023)',
+        'U.S. Census Bureau, Demographic and Housing Characteristics (2023)'
       ]
     }
   };
