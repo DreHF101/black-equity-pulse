@@ -45,15 +45,15 @@ const TopBar = ({ isMenuOpen, toggleMenu }: TopBarProps) => {
             <ChevronDown className="h-4 w-4 ml-1" />
           </div>
           
-          <Button asChild variant="outline" className="border-white text-white hover:bg-white hover:text-black font-medium">
+          <Button asChild variant="whiteOutline">
             <Link to="/auth">
-              <span className="text-white hover:text-black font-medium">Log in</span>
+              <span>Log in</span>
             </Link>
           </Button>
           
-          <Button asChild className="bg-[#00FF1A] hover:bg-[#00DD17] text-black font-bold">
+          <Button asChild variant="green">
             <Link to="/auth">
-              <span className="text-black font-bold">Sign up</span>
+              <span>Sign up</span>
             </Link>
           </Button>
         </div>

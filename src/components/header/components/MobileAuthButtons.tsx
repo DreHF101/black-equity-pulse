@@ -9,15 +9,15 @@ interface MobileAuthButtonsProps {
 const MobileAuthButtons = ({ onCloseMenu }: MobileAuthButtonsProps) => {
   return (
     <div className="pt-4 flex flex-col space-y-2">
-      <Button asChild variant="outline" className="w-full justify-center border-gray-300 text-gray-700 hover:bg-gray-50">
+      <Button asChild variant="authLogin" className="w-full justify-center">
         <Link to="/auth" onClick={onCloseMenu}>
-          <span className="text-gray-700 font-medium">Log in</span>
+          <span>Log in</span>
         </Link>
       </Button>
       
-      <Button asChild className="w-full justify-center bg-green-600 hover:bg-green-700 text-white font-bold">
+      <Button asChild variant="authSignup" className="w-full justify-center">
         <Link to="/auth" onClick={onCloseMenu}>
-          <span className="text-white font-bold">Sign up</span>
+          <span>Sign up</span>
         </Link>
       </Button>
     </div>

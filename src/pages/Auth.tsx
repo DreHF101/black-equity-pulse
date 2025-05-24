@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -126,7 +125,7 @@ const Auth = () => {
 
           {/* Auth Forms */}
           <div className="max-w-md mx-auto w-full">
-            <Card className="shadow-xl">
+            <Card className="shadow-xl border-2 border-gray-100">
               <CardHeader className="text-center">
                 <CardTitle className="text-2xl font-bold text-gray-900">Get Started Today</CardTitle>
                 <CardDescription>
@@ -135,9 +134,9 @@ const Auth = () => {
               </CardHeader>
               <CardContent>
                 <Tabs value={activeTab} onValueChange={setActiveTab}>
-                  <TabsList className="grid w-full grid-cols-2 mb-6">
-                    <TabsTrigger value="signup">Sign Up</TabsTrigger>
-                    <TabsTrigger value="login">Log In</TabsTrigger>
+                  <TabsList className="grid w-full grid-cols-2 mb-6 bg-gray-100">
+                    <TabsTrigger value="signup" className="data-[state=active]:bg-green-600 data-[state=active]:text-white font-medium">Sign Up</TabsTrigger>
+                    <TabsTrigger value="login" className="data-[state=active]:bg-green-600 data-[state=active]:text-white font-medium">Log In</TabsTrigger>
                   </TabsList>
 
                   <TabsContent value="signup">
@@ -219,8 +218,8 @@ const Auth = () => {
                           />
                         </div>
                       </div>
-                      <Button type="submit" className="w-full bg-green-600 hover:bg-green-700 text-white font-medium">
-                        <span className="text-white">Create Account</span>
+                      <Button type="submit" variant="authSignup" className="w-full">
+                        <span>Create Account</span>
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </form>
@@ -259,12 +258,12 @@ const Auth = () => {
                         </div>
                       </div>
                       <div className="flex justify-between items-center">
-                        <Link to="/forgot-password" className="text-sm text-green-600 hover:text-green-700">
+                        <Link to="/forgot-password" className="text-sm text-green-600 hover:text-green-700 font-medium">
                           Forgot password?
                         </Link>
                       </div>
-                      <Button type="submit" className="w-full bg-green-600 hover:bg-green-700 text-white font-medium">
-                        <span className="text-white">Sign In</span>
+                      <Button type="submit" variant="authSignup" className="w-full">
+                        <span>Sign In</span>
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </form>
@@ -276,11 +275,11 @@ const Auth = () => {
                 <div className="text-center">
                   <p className="text-sm text-gray-600">
                     By signing up, you agree to our{" "}
-                    <Link to="/terms" className="text-green-600 hover:text-green-700">
+                    <Link to="/terms" className="text-green-600 hover:text-green-700 font-medium">
                       Terms of Service
                     </Link>{" "}
                     and{" "}
-                    <Link to="/privacy" className="text-green-600 hover:text-green-700">
+                    <Link to="/privacy" className="text-green-600 hover:text-green-700 font-medium">
                       Privacy Policy
                     </Link>
                   </p>
@@ -293,17 +292,17 @@ const Auth = () => {
               <h4 className="font-semibold text-gray-900">Or explore without signing up:</h4>
               <div className="flex flex-wrap gap-2 justify-center">
                 <Link to="/statistics">
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" className="border-green-200 text-green-700 hover:bg-green-50">
                     View Statistics
                   </Button>
                 </Link>
                 <Link to="/investments">
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" className="border-green-200 text-green-700 hover:bg-green-50">
                     Browse Investments
                   </Button>
                 </Link>
                 <Link to="/comprehensive-analytics">
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" className="border-green-200 text-green-700 hover:bg-green-50">
                     See Analytics
                   </Button>
                 </Link>
