@@ -1,53 +1,20 @@
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import { useNavigate } from "react-router-dom";
 import NewTopicForm from "@/components/forum/NewTopicForm";
 import ForumHeader from "@/components/forum/ForumHeader";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Info, TrendingUp, Users, Target } from "lucide-react";
-import { toast } from "sonner";
-
-const newTopicSchema = z.object({
-  title: z.string().min(5, "Title must be at least 5 characters"),
-  category: z.string().min(1, "Please select a category"),
-  content: z.string().min(20, "Content must be at least 20 characters"),
-  tags: z.string().optional()
-});
-
-type NewTopicFormData = z.infer<typeof newTopicSchema>;
 
 const NewTopic = () => {
   const navigate = useNavigate();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  
-  const form = useForm<NewTopicFormData>({
-    resolver: zodResolver(newTopicSchema),
-    defaultValues: {
-      title: "",
-      category: "",
-      content: "",
-      tags: ""
-    }
-  });
 
-  const handleSubmit = async (data: NewTopicFormData) => {
-    setIsSubmitting(true);
-    
-    try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      toast.success("Your topic has been posted successfully!");
-      navigate("/forum");
-    } catch (error) {
-      toast.error("Failed to post topic. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
+  const handleTopicCreated = () => {
+    navigate("/forum");
+  };
+
+  const handleCancel = () => {
+    navigate("/forum");
   };
 
   return (
@@ -122,9 +89,8 @@ const NewTopic = () => {
           </CardHeader>
           <CardContent>
             <NewTopicForm 
-              form={form}
-              onSubmit={handleSubmit}
-              isSubmitting={isSubmitting}
+              onTopicCreated={handleTopicCreated}
+              onCancel={handleCancel}
             />
           </CardContent>
         </Card>
