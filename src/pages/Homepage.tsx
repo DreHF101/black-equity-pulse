@@ -158,17 +158,17 @@ const Homepage = () => {
             </p>
             
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button size="lg" className="bg-white text-green-800 hover:bg-green-50" asChild>
+              <Button size="lg" className="bg-white text-green-800 hover:bg-gray-100 font-semibold" asChild>
                 <Link to="/investment-journey">
                   Start Investing <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-green-800" asChild>
+              <Button size="lg" className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-green-800 font-semibold" asChild>
                 <Link to="/statistics">
                   View Statistics
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-green-800" asChild>
+              <Button size="lg" className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-green-800 font-semibold" asChild>
                 <Link to="/forum">
                   Join Community
                 </Link>
@@ -220,7 +220,7 @@ const Homepage = () => {
           </div>
 
           <div className="text-center">
-            <Button asChild className="bg-green-700 hover:bg-green-800">
+            <Button asChild className="bg-green-700 hover:bg-green-800 text-white font-semibold">
               <Link to="/statistics">
                 Explore Full Statistics <BarChart3 className="ml-2 h-4 w-4" />
               </Link>
@@ -281,7 +281,7 @@ const Homepage = () => {
                   <CardDescription className="mb-4 text-gray-700">
                     {category.description}
                   </CardDescription>
-                  <Button variant="outline" className="w-full" asChild>
+                  <Button className="w-full bg-green-700 hover:bg-green-800 text-white font-semibold" asChild>
                     <Link to={category.link}>
                       Learn More <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
@@ -330,7 +330,7 @@ const Homepage = () => {
           </div>
           
           <div className="text-center">
-            <Button asChild className="bg-red-700 hover:bg-red-800">
+            <Button asChild className="bg-red-700 hover:bg-red-800 text-white font-semibold">
               <Link to="/statistics?category=crime">
                 View Full Police Discrimination Analysis <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
@@ -393,17 +393,17 @@ const Homepage = () => {
           </p>
           
           <div className="flex flex-wrap gap-4 justify-center">
-            <Button size="lg" className="bg-white text-green-800 hover:bg-green-50" asChild>
+            <Button size="lg" className="bg-white text-green-800 hover:bg-gray-100 font-semibold" asChild>
               <Link to="/forum/new">
                 Start a Discussion <MessageSquare className="ml-2 h-4 w-4" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-green-700" asChild>
+            <Button size="lg" className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-green-800 font-semibold" asChild>
               <Link to="/events">
                 Find Events <Calendar className="ml-2 h-4 w-4" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-green-700" asChild>
+            <Button size="lg" className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-green-800 font-semibold" asChild>
               <Link to="/resources">
                 Get Resources <BookOpen className="ml-2 h-4 w-4" />
               </Link>
