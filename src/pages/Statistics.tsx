@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import StatisticsLayout from "@/components/statistics/StatisticsLayout";
 import EnhancedStatisticsContainer from "@/components/statistics/EnhancedStatisticsContainer";
 import StatisticsTabs from "@/components/statistics/StatisticsTabs";
+import AIDashboard from "@/components/statistics/AIDashboard";
 import { STATISTICS_CATEGORIES, getSubcategoriesForCategory } from "@/constants/statistics";
 
 const Statistics = () => {

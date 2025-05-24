@@ -95,7 +95,7 @@ const EnhancedStatisticsContainer = ({
         
         <Badge variant="outline" className="flex items-center gap-1">
           <Info className="h-3 w-3" />
-          Live Government Data
+          Live Government Data + AI Analysis
         </Badge>
       </div>
 
@@ -134,6 +134,8 @@ const EnhancedStatisticsContainer = ({
             <TabsContent key={key} value={key}>
               <StatisticsContent 
                 currentSubcategoryData={getCurrentSubcategoryData()}
+                category={activeCategory}
+                subcategory={activeSubcategory}
               />
             </TabsContent>
           ))}
@@ -144,6 +146,8 @@ const EnhancedStatisticsContainer = ({
       {Object.keys(subcategories).length === 0 && (
         <StatisticsContent 
           currentSubcategoryData={getCurrentSubcategoryData()}
+          category={activeCategory}
+          subcategory={activeSubcategory}
         />
       )}
     </div>
