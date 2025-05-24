@@ -1,5 +1,3 @@
-
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -39,6 +37,7 @@ import ActionPlan from "./pages/ActionPlan";
 import SubmitIdea from "./pages/SubmitIdea";
 import InvestmentDetails from "./pages/InvestmentDetails";
 import EnrollCourse from "./pages/EnrollCourse";
+import Reports from "./pages/Reports";
 
 // Import volunteer application pages
 import DataRolesApplication from "./pages/volunteer/DataRolesApplication";
@@ -105,6 +104,10 @@ const App = () => (
               <Route path="/investments/projects" element={<AllProjects />} />
               <Route path="/investments/enroll/:courseId" element={<EnrollCourse />} />
               
+              {/* Reports routes */}
+              <Route path="/reports" element={<Reports />} />
+              <Route path="/reports/:reportId" element={<Reports />} />
+              
               {/* Volunteer application routes */}
               <Route path="/volunteer/apply/data-roles" element={<DataRolesApplication />} />
               <Route path="/volunteer/apply/education-roles" element={<EducationRolesApplication />} />
@@ -132,4 +135,3 @@ const App = () => (
 );
 
 export default App;
-
