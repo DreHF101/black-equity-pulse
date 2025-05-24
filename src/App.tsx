@@ -25,6 +25,9 @@ import Contribute from '@/pages/Contribute';
 import SubmitProject from '@/pages/SubmitProject';
 import Contact from '@/pages/Contact';
 import ForumGuidelines from '@/pages/ForumGuidelines';
+import Methodology from '@/pages/Methodology';
+import Newsletter from '@/pages/Newsletter';
+import NewsletterFullArchive from '@/pages/NewsletterFullArchive';
 
 const queryClient = new QueryClient();
 
@@ -38,6 +41,9 @@ function App() {
             <Route path="/" element={<Homepage />} />
             <Route path="/about" element={<About />} />
             <Route path="/sources" element={<Sources />} />
+            <Route path="/methodology" element={<Methodology />} />
+            <Route path="/newsletter" element={<Newsletter />} />
+            <Route path="/newsletter/archive" element={<NewsletterFullArchive />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/investments" element={<Investments />} />
             <Route path="/invest-now" element={<InvestNow />} />
