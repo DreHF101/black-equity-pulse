@@ -30,6 +30,7 @@ import EquityCrowdfunding from "@/pages/EquityCrowdfunding";
 import InvestmentDetails from "@/pages/InvestmentDetails";
 import InvestNow from "@/pages/InvestNow";
 import StartupDetails from "@/pages/StartupDetails";
+import ComprehensiveAnalytics from "@/pages/ComprehensiveAnalytics";
 
 function App() {
   return (
@@ -44,6 +45,7 @@ function App() {
             <Route path="/events" element={<Events />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/statistics" element={<Statistics />} />
+            <Route path="/comprehensive-analytics" element={<ComprehensiveAnalytics />} />
             <Route path="/investment-journey" element={<InvestmentJourney />} />
             <Route path="/start-investment-journey" element={<StartInvestmentJourney />} />
             <Route path="/host-event" element={<HostEvent />} />
