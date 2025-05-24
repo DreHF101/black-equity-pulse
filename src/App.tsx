@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -18,6 +17,7 @@ import InvestmentCalculator from '@/pages/InvestmentCalculator';
 import Contribute from '@/pages/Contribute';
 import SubmitProject from '@/pages/SubmitProject';
 import Contact from '@/pages/Contact';
+import ForumGuidelines from '@/pages/ForumGuidelines';
 
 const queryClient = new QueryClient();
 
@@ -42,6 +42,7 @@ function App() {
             <Route path="/contribute" element={<Contribute />} />
             <Route path="/submit-project" element={<SubmitProject />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/forum-guidelines" element={<ForumGuidelines />} />
           </Routes>
           <Footer />
         </div>

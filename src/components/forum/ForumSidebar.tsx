@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -27,9 +26,11 @@ const ForumSidebar = ({ recentTopics }: ForumSidebarProps) => {
               <li>Report posts that violate community standards</li>
             </ul>
           </div>
-          <Button className="w-full" variant="outline">
-            <PenLine className="mr-2 h-4 w-4" />
-            Read Full Guidelines
+          <Button asChild className="w-full" variant="outline">
+            <Link to="/forum-guidelines">
+              <PenLine className="mr-2 h-4 w-4" />
+              Read Full Guidelines
+            </Link>
           </Button>
         </CardContent>
       </Card>

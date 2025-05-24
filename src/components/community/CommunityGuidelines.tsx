@@ -1,6 +1,6 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Link } from "react-router-dom";
 
 const CommunityGuidelines = () => {
   return (
@@ -38,8 +38,10 @@ const CommunityGuidelines = () => {
               </p>
             </div>
             <div className="pt-2">
-              <Button variant="outline">
-                Read Full Community Guidelines
+              <Button asChild variant="outline">
+                <Link to="/forum-guidelines">
+                  Read Full Community Guidelines
+                </Link>
               </Button>
             </div>
           </div>
