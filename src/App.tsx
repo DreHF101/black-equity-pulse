@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -32,6 +33,7 @@ import AllInvestments from "./pages/AllInvestments";
 import StartupDetails from "./pages/StartupDetails";
 import NotFound from "./pages/NotFound";
 import HostEvent from "./pages/HostEvent";
+import AllProjects from "./pages/AllProjects";
 
 // Import new resource pages
 import TermSheets from "./pages/resources/TermSheets";
@@ -86,6 +88,7 @@ const App = () => (
               <Route path="/investments/all" element={<AllInvestments />} />
               <Route path="/investments/startups" element={<AllInvestments />} />
               <Route path="/investments/startup/:id" element={<StartupDetails />} />
+              <Route path="/investments/projects" element={<AllProjects />} />
               
               {/* Resource pages */}
               <Route path="/investments/resources/term-sheets" element={<TermSheets />} />

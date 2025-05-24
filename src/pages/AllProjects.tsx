@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Plus, BarChart3, Users, TrendingUp, Target } from "lucide-react";
+import { ArrowLeft, Plus, BarChart3, Users, TrendingUp, Target, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -28,12 +28,20 @@ const AllProjects = () => {
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Investments
         </Link>
-        <Button className="bg-green-700 hover:bg-green-800" asChild>
-          <Link to="/submit-project">
-            <Plus className="h-4 w-4 mr-2" />
-            Submit New Project
-          </Link>
-        </Button>
+        <div className="flex gap-3">
+          <Button className="bg-blue-700 hover:bg-blue-800" asChild>
+            <Link to="/start-investment-journey">
+              <Play className="h-4 w-4 mr-2" />
+              Start Assessment
+            </Link>
+          </Button>
+          <Button className="bg-green-700 hover:bg-green-800" asChild>
+            <Link to="/submit-project">
+              <Plus className="h-4 w-4 mr-2" />
+              Submit New Project
+            </Link>
+          </Button>
+        </div>
       </div>
 
       <div className="max-w-6xl mx-auto mb-8 text-center">
@@ -42,6 +50,21 @@ const AllProjects = () => {
           Empowering the Black community through data-driven insights, investment opportunities, 
           and crowdfunding initiatives. Together, we can close the wealth gap by 2040.
         </p>
+        
+        {/* Call to Action for Assessment */}
+        <div className="bg-gradient-to-r from-blue-50 to-green-50 border border-blue-200 rounded-lg p-6 mb-8">
+          <h2 className="text-2xl font-bold mb-3">Ready to Start Your Investment Journey?</h2>
+          <p className="text-gray-700 mb-4">
+            Take our comprehensive assessment to get personalized investment recommendations 
+            and join the movement to build generational wealth in the Black community.
+          </p>
+          <Button className="bg-blue-700 hover:bg-blue-800" size="lg" asChild>
+            <Link to="/start-investment-journey">
+              <Play className="h-5 w-5 mr-2" />
+              Begin Investment Assessment
+            </Link>
+          </Button>
+        </div>
         
         {/* Mission Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
@@ -166,7 +189,10 @@ const AllProjects = () => {
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           <Button className="bg-green-700 hover:bg-green-800" size="lg" asChild>
-            <Link to="/invest-now">Start Investing Now</Link>
+            <Link to="/investments/invest-now">Start Investing Now</Link>
+          </Button>
+          <Button className="bg-blue-700 hover:bg-blue-800" size="lg" asChild>
+            <Link to="/start-investment-journey">Take Investment Assessment</Link>
           </Button>
           <Button variant="outline" size="lg" asChild>
             <Link to="/statistics">View Full Statistics</Link>
