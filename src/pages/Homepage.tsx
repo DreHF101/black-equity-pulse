@@ -229,7 +229,7 @@ const Homepage = () => {
         </div>
       </section>
 
-      {/* Featured Charts Section */}
+      {/* Featured Charts Section - Enhanced with 3 Charts */}
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
@@ -239,24 +239,31 @@ const Homepage = () => {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8 mb-8">
             {policeStopsChart && (
-              <div>
+              <div className="lg:col-span-1">
                 <StatisticChart chartData={policeStopsChart} />
               </div>
             )}
             {educationChart && (
-              <div>
+              <div className="lg:col-span-1">
                 <StatisticChart chartData={educationChart} />
+              </div>
+            )}
+            {wealthChart && (
+              <div className="lg:col-span-1 xl:col-span-1">
+                <StatisticChart chartData={wealthChart} />
               </div>
             )}
           </div>
           
-          {wealthChart && (
-            <div className="max-w-4xl mx-auto">
-              <StatisticChart chartData={wealthChart} />
-            </div>
-          )}
+          <div className="text-center">
+            <Button asChild className="bg-blue-700 hover:bg-blue-800 text-white font-semibold">
+              <Link to="/comprehensive-analytics">
+                View Comprehensive Analytics <BarChart3 className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
 
