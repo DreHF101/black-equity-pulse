@@ -31,9 +31,9 @@ const ForumHeader = ({
   return (
     <div className="bg-gradient-to-r from-green-800 to-green-700 text-white p-8 rounded-lg mb-8">
       <div className="max-w-5xl mx-auto">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4">{title}</h1>
+        <h1 className="text-3xl md:text-4xl font-bold mb-4 text-white">{title}</h1>
         {description && (
-          <p className="text-green-50 mb-6 md:text-lg max-w-3xl">{description}</p>
+          <p className="text-white mb-6 md:text-lg max-w-3xl">{description}</p>
         )}
         
         <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
@@ -43,7 +43,7 @@ const ForumHeader = ({
               <Input
                 type="search"
                 placeholder="Search forum discussions..."
-                className="pl-10 w-full bg-white text-gray-800"
+                className="pl-10 w-full bg-white text-gray-800 placeholder:text-gray-500"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -51,19 +51,22 @@ const ForumHeader = ({
           </form>
           
           <div className="flex gap-2">
-            <Button variant="outline" className="border-2 border-white text-white hover:bg-green-800/70">
+            <Button 
+              variant="outline" 
+              className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-green-800 font-medium"
+            >
               <Filter className="mr-2 h-4 w-4" />
-              Filter
+              <span className="text-current">Filter</span>
             </Button>
             
             {showNewTopicButton && (
               <Button 
                 variant="white" 
                 onClick={() => navigate('/forum/new')}
-                className="bg-white text-green-800 hover:bg-green-50"
+                className="bg-white text-green-800 hover:bg-gray-100 font-medium"
               >
                 <PlusCircle className="mr-2 h-4 w-4" />
-                New Topic
+                <span className="text-green-800">New Topic</span>
               </Button>
             )}
           </div>
