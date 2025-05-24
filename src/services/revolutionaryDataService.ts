@@ -1,3 +1,4 @@
+
 import { ChartData } from "@/types/charts";
 
 export class RevolutionaryDataService {
@@ -274,15 +275,15 @@ export class RevolutionaryDataService {
           datasets: [
             {
               name: 'Wealth Gap (Ratio)',
-              data: [6.0, 5.7, 5.3, 4.8, 4.0, 3.0, 2.0, 1.0]
+              data: [1:6, 1:5.7, 1:5.3, 1:4.8, 1:4.0, 1:3.0, 1:2.0, 1:1]
             },
             {
               name: 'Current Trajectory',
-              data: [6.0, 5.8, 5.5, 5.2, 4.8, 4.3, 3.5, 2.8]
+              data: [1:6, 1:5.8, 1:5.5, 1:5.2, 1:4.8, 1:4.3, 1:3.5, 1:2.8]
             },
             {
               name: 'Revolutionary Target',
-              data: [6.0, 5.5, 4.8, 4.0, 3.0, 2.2, 1.5, 1.0]
+              data: [1:6, 1:5.5, 1:4.8, 1:4.0, 1:3.0, 1:2.2, 1:1.5, 1:1]
             }
           ]
         },
