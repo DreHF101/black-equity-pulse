@@ -17,6 +17,7 @@ import ActionPlan from '@/pages/ActionPlan';
 import InvestmentCalculator from '@/pages/InvestmentCalculator';
 import Contribute from '@/pages/Contribute';
 import SubmitProject from '@/pages/SubmitProject';
+import Contact from '@/pages/Contact';
 
 const queryClient = new QueryClient();
 
@@ -40,6 +41,7 @@ function App() {
             <Route path="/investment-calculator" element={<InvestmentCalculator />} />
             <Route path="/contribute" element={<Contribute />} />
             <Route path="/submit-project" element={<SubmitProject />} />
+            <Route path="/contact" element={<Contact />} />
           </Routes>
           <Footer />
         </div>
