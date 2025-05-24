@@ -26,7 +26,7 @@ import Contribute from "./pages/Contribute";
 import EducationSponsorship from "./pages/EducationSponsorship";
 import SubmitProject from "./pages/SubmitProject";
 import Volunteer from "./pages/Volunteer";
-import InvestmentJourney from "./pages/InvestmentJourney";
+import StartInvestmentJourney from "./pages/StartInvestmentJourney";
 import InvestNow from "./pages/InvestNow";
 import AllInvestments from "./pages/AllInvestments";
 import StartupDetails from "./pages/StartupDetails";
@@ -77,7 +77,7 @@ const App = () => (
               <Route path="/education-sponsorship" element={<EducationSponsorship />} />
               <Route path="/submit-project" element={<SubmitProject />} />
               <Route path="/volunteer" element={<Volunteer />} />
-              <Route path="/start-investment-journey" element={<InvestmentJourney />} />
+              <Route path="/start-investment-journey" element={<StartInvestmentJourney />} />
               <Route path="/investments/invest-now" element={<InvestNow />} />
               <Route path="/investments/all" element={<AllInvestments />} />
               <Route path="/investments/startups" element={<AllInvestments />} />

@@ -36,12 +36,6 @@ const JourneyTabs = ({
   
   return (
     <div className="w-full">
-      <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded">
-        <p className="text-sm text-yellow-800">
-          <strong>Tabs Debug:</strong> Active Tab: {activeTab} | Assessment Complete: {completionStatus.assessment ? 'Yes' : 'No'}
-        </p>
-      </div>
-      
       <Tabs defaultValue="assessment" value={activeTab} onValueChange={onTabChange} className="w-full">
         <TabsList className="grid w-full max-w-5xl mx-auto grid-cols-2 md:grid-cols-5 mb-8">
           <TabsTrigger value="assessment" className="relative">
@@ -87,11 +81,6 @@ const JourneyTabs = ({
         </TabsList>
         
         <TabsContent value="assessment" className="space-y-8">
-          <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded">
-            <p className="text-sm text-green-800">
-              ✅ Assessment tab content is rendering. Form should be visible below:
-            </p>
-          </div>
           <InvestmentAssessmentForm onComplete={onAssessmentComplete} />
         </TabsContent>
         

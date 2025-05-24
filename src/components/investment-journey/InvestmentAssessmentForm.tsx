@@ -15,8 +15,6 @@ interface InvestmentAssessmentFormProps {
 }
 
 const InvestmentAssessmentForm = ({ onComplete }: InvestmentAssessmentFormProps) => {
-  console.log("InvestmentAssessmentForm rendering...");
-  
   const {
     currentStep,
     totalSteps,
@@ -30,10 +28,7 @@ const InvestmentAssessmentForm = ({ onComplete }: InvestmentAssessmentFormProps)
     handleCompleteAssessment
   } = useAssessmentForm({ onComplete });
 
-  console.log("Form state:", { currentStep, totalSteps, progress, formData });
-
   const renderStep = () => {
-    console.log("Rendering step:", currentStep);
     switch (currentStep) {
       case 1:
         return <PersonalInfoStep formData={formData} updateField={updateField} />;
@@ -53,13 +48,7 @@ const InvestmentAssessmentForm = ({ onComplete }: InvestmentAssessmentFormProps)
   };
 
   return (
-    <div className="max-w-2xl mx-auto border border-gray-300 rounded-lg p-6 bg-white">
-      <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded">
-        <p className="text-sm text-blue-800">
-          <strong>Form Debug:</strong> Current Step: {currentStep}/{totalSteps} | Progress: {Math.round(progress)}%
-        </p>
-      </div>
-      
+    <div className="max-w-2xl mx-auto border border-gray-300 rounded-lg p-6 bg-white shadow-lg">
       <div className="mb-8">
         <div className="flex justify-between text-sm text-gray-600 mb-2">
           <span>Step {currentStep} of {totalSteps}</span>
