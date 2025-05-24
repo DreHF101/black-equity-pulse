@@ -58,6 +58,7 @@ export const navigationItems = [
     href: "/investments",
     subItems: [
       { label: "Investment Opportunities", href: "/investments" },
+      { label: "All Investments", href: "/investments/all" },
       { label: "Direct Investment", href: "/direct-investment" },
       { label: "Community Fund", href: "/community-fund" },
       { label: "Equity Crowdfunding", href: "/equity-crowdfunding" },

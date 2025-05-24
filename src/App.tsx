@@ -21,6 +21,13 @@ import SubmitProject from "@/pages/SubmitProject";
 import SubmitIdea from "@/pages/SubmitIdea";
 import EducationSponsorship from "@/pages/EducationSponsorship";
 import Sources from "@/pages/Sources";
+import Investments from "@/pages/Investments";
+import AllInvestmentOpportunities from "@/pages/AllInvestmentOpportunities";
+import DirectInvestment from "@/pages/DirectInvestment";
+import EquityCrowdfunding from "@/pages/EquityCrowdfunding";
+import InvestmentDetails from "@/pages/InvestmentDetails";
+import InvestNow from "@/pages/InvestNow";
+import StartupDetails from "@/pages/StartupDetails";
 
 function App() {
   return (
@@ -48,6 +55,20 @@ function App() {
             <Route path="/education-sponsorship" element={<EducationSponsorship />} />
             <Route path="/sources" element={<Sources />} />
             <Route path="/data-sources" element={<Sources />} />
+            
+            {/* Investment Routes */}
+            <Route path="/investments" element={<Investments />} />
+            <Route path="/investments/all" element={<AllInvestmentOpportunities />} />
+            <Route path="/investments/:id" element={<InvestmentDetails />} />
+            <Route path="/investments/startups" element={<EquityCrowdfunding />} />
+            <Route path="/investments/startups/:id" element={<StartupDetails />} />
+            <Route path="/direct-investment" element={<DirectInvestment />} />
+            <Route path="/equity-crowdfunding" element={<EquityCrowdfunding />} />
+            <Route path="/invest-now" element={<InvestNow />} />
+            
+            {/* Missing Investment Pages */}
+            <Route path="/community-fund" element={<Investments />} />
+            <Route path="/explore-funds" element={<Investments />} />
           </Routes>
         </main>
         <Footer />

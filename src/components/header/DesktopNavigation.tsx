@@ -25,7 +25,11 @@ import {
   DollarSign,
   Lightbulb,
   ChevronDown,
-  Database
+  Database,
+  TrendingUp,
+  Coins,
+  Target,
+  PiggyBank
 } from "lucide-react";
 
 // Map of icons for each subcategory
@@ -40,8 +44,14 @@ const getIcon = (title: string) => {
     "Health": UserCircle,
     
     // Investments subcategories
-    "Opportunities": Briefcase,
-    "Wealth Gap": BarChart3,
+    "Investment Opportunities": TrendingUp,
+    "All Investments": BarChart3,
+    "Direct Investment": DollarSign,
+    "Community Fund": PiggyBank,
+    "Equity Crowdfunding": Coins,
+    "Explore Funds": Target,
+    "View Startups": Briefcase,
+    "Wealth Gap Statistics": BarChart3,
     "Financial Education": BookOpen,
     "Community Funding": Users,
     

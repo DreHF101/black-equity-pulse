@@ -17,7 +17,11 @@ import {
   Heart,
   DollarSign,
   Lightbulb,
-  Database
+  Database,
+  TrendingUp,
+  Coins,
+  Target,
+  PiggyBank
 } from "lucide-react";
 import { useState } from "react";
 
@@ -38,8 +42,14 @@ const getIcon = (title: string) => {
     "Health": UserCircle,
     
     // Investments subcategories
-    "Opportunities": Briefcase,
-    "Wealth Gap": BarChart3,
+    "Investment Opportunities": TrendingUp,
+    "All Investments": BarChart3,
+    "Direct Investment": DollarSign,
+    "Community Fund": PiggyBank,
+    "Equity Crowdfunding": Coins,
+    "Explore Funds": Target,
+    "View Startups": Briefcase,
+    "Wealth Gap Statistics": BarChart3,
     "Financial Education": BookOpen,
     "Community Funding": Users,
     
@@ -127,22 +137,6 @@ const MobileNavigation = ({ isMenuOpen, setIsMenuOpen }: MobileNavigationProps) 
             )}
           </div>
         ))}
-        
-        <Link 
-          to="/about" 
-          className="block py-2 font-medium text-lg"
-          onClick={() => setIsMenuOpen(false)}
-        >
-          About
-        </Link>
-        
-        <Link 
-          to="/contribute" 
-          className="block py-2 font-medium text-lg"
-          onClick={() => setIsMenuOpen(false)}
-        >
-          Contribute
-        </Link>
         
         <div className="pt-4 flex flex-col space-y-2">
           <Button variant="outline" className="w-full justify-center">
