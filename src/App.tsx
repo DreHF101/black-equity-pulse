@@ -34,6 +34,7 @@ import StartupDetails from "./pages/StartupDetails";
 import NotFound from "./pages/NotFound";
 import HostEvent from "./pages/HostEvent";
 import AllProjects from "./pages/AllProjects";
+import ActionPlan from "./pages/ActionPlan";
 
 // Import new resource pages
 import TermSheets from "./pages/resources/TermSheets";
@@ -84,6 +85,7 @@ const App = () => (
               <Route path="/submit-project" element={<SubmitProject />} />
               <Route path="/volunteer" element={<Volunteer />} />
               <Route path="/start-investment-journey" element={<StartInvestmentJourney />} />
+              <Route path="/action-plan" element={<ActionPlan />} />
               <Route path="/investments/invest-now" element={<InvestNow />} />
               <Route path="/investments/all" element={<AllInvestments />} />
               <Route path="/investments/startups" element={<AllInvestments />} />
